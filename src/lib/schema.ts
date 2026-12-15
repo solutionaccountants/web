@@ -33,6 +33,7 @@ export function accountingServiceSchema(): WithContext<AccountingService> {
     "@id": BUSINESS_ID,
     name: siteConfig.name,
     url: siteConfig.url,
+    logo: absoluteUrl("/logo.png"),
     description: siteConfig.description,
     email: siteConfig.email,
     telephone: filled(siteConfig.phone),
