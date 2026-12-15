@@ -15,7 +15,7 @@ const STATUS_STYLES: Record<
 > = {
   "on-track": {
     label: "On track",
-    pill: "border-emerald-300 bg-emerald-50 text-accent-strong",
+    pill: "border-accent/40 bg-accent/10 text-accent-strong",
     icon: CheckIcon,
   },
   review: {

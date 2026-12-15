@@ -6,13 +6,15 @@
  * Light surfaces (paper, stone):
  *   ink #0F172A        17.85 on paper, 17.06 on stone
  *   muted #475569       7.58 on paper,  7.24 on stone
- *   accent #047857      5.48 on paper,  5.24 on stone (also white on accent)
+ *   accent #44725D      5.51 on paper,  5.27 on stone (also white on accent)
+ *   accent-strong #2F4629  10.35 on paper,  9.89 on stone
+ *   Accent and accent-strong are the two greens in the logo.
  *   info #1D4ED8        6.70 on paper,  6.41 on stone (also white on info)
  *
  * Dark surface (ink): use the on-dark tokens. Accent and info fail on ink.
  *   on-dark #F8FAFC             17.06 on ink
  *   on-dark-muted #CBD5E1       12.02 on ink
- *   on-dark-accent #6EE7B7      11.71 on ink
+ *   on-dark-accent #A7CDB9      10.27 on ink (a light tint of accent)
  *
  * line is for decorative borders only, never for text.
  */
@@ -22,12 +24,12 @@
   --color-stone: #f8fafc;
   --color-line: #e2e8f0;
   --color-muted: #475569;
-  --color-accent: #047857;
-  --color-accent-strong: #065f46;
+  --color-accent: #44725d;
+  --color-accent-strong: #2f4629;
   --color-info: #1d4ed8;
   --color-on-dark: #f8fafc;
   --color-on-dark-muted: #cbd5e1;
-  --color-on-dark-accent: #6ee7b7;
+  --color-on-dark-accent: #a7cdb9;
 }
 
 @theme inline {

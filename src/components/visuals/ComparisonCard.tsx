@@ -76,7 +76,7 @@ export function ComparisonCard() {
         <ul className="mt-6 space-y-6">
           {ROWS.map((row) => (
             <li key={row.topic} className="flex gap-3">
-              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-accent-strong">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent-strong">
                 <CheckIcon className="size-3.5" />
               </span>
               <div>
