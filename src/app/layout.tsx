@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0F172A",
+  themeColor: "#2F4629",
 };
 
 export default function RootLayout({
@@ -47,7 +47,7 @@ export default function RootLayout({
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only z-50 rounded-md bg-ink px-4 py-3 font-semibold text-on-dark focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
+          className="sr-only z-50 rounded-md bg-accent-strong px-4 py-3 font-semibold text-on-dark focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
         >
           Skip to main content
         </a>

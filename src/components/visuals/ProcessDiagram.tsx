@@ -42,7 +42,7 @@ export function ProcessDiagram() {
           >
             <span
               aria-hidden="true"
-              className="flex size-12 items-center justify-center rounded-full bg-ink font-heading text-lg font-bold text-on-dark ring-8 ring-stone md:mx-auto"
+              className="flex size-12 items-center justify-center rounded-full bg-accent-strong font-heading text-lg font-bold text-on-dark ring-8 ring-stone md:mx-auto"
             >
               {index + 1}
             </span>

@@ -131,7 +131,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-label="Where and how we work" className="bg-ink">
+      <section aria-label="Where and how we work" className="bg-accent-strong">
         <div data-surface="dark" className="container-page py-6">
           <ul className="grid gap-4 text-on-dark lg:grid-cols-3 lg:gap-8">
             {TRUST_ITEMS.map(({ icon: Icon, text }) => (

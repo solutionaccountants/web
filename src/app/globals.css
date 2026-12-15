@@ -11,10 +11,10 @@
  *   Accent and accent-strong are the two greens in the logo.
  *   info #1D4ED8        6.70 on paper,  6.41 on stone (also white on info)
  *
- * Dark surface (ink): use the on-dark tokens. Accent and info fail on ink.
- *   on-dark #F8FAFC             17.06 on ink
- *   on-dark-muted #CBD5E1       12.02 on ink
- *   on-dark-accent #A7CDB9      10.27 on ink (a light tint of accent)
+ * Dark surface (accent-strong): use the on-dark tokens. Ink and accent fail here.
+ *   on-dark #F8FAFC              9.89 on accent-strong
+ *   on-dark-muted #CBD5E1        6.97 on accent-strong
+ *   on-dark-accent #A7CDB9       5.95 on accent-strong (a light tint of accent)
  *
  * line is for decorative borders only, never for text.
  */

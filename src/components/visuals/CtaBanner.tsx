@@ -21,7 +21,7 @@ export function CtaBanner({
     <section
       data-surface="dark"
       aria-labelledby="cta-banner-heading"
-      className="bg-ink text-on-dark"
+      className="bg-accent-strong text-on-dark"
     >
       <div className="container-page flex flex-col gap-8 py-14 sm:py-16 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-2xl">

@@ -70,7 +70,7 @@ export function DiagnosticPreviewCard() {
     <figure className="m-0 overflow-hidden rounded-2xl border border-line bg-paper shadow-xl shadow-ink/10">
       <div
         data-surface="dark"
-        className="flex items-start justify-between gap-4 bg-ink px-5 py-4 text-on-dark"
+        className="flex items-start justify-between gap-4 bg-accent-strong px-5 py-4 text-on-dark"
       >
         <div>
           <p className="font-heading text-lg font-bold">

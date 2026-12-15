@@ -21,7 +21,7 @@ export function Footer() {
     .join(" ");
 
   return (
-    <footer data-surface="dark" className="bg-ink text-on-dark">
+    <footer data-surface="dark" className="bg-accent-strong text-on-dark">
       <div className="container-page grid gap-10 py-14 md:grid-cols-3">
         <div>
           <h2 className="text-lg">{siteConfig.name}</h2>
