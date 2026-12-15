@@ -114,7 +114,7 @@ export default function HomePage() {
           preload
           placeholder="blur"
           decoding="sync"
-          className="object-cover"
+          className="object-cover max-md:object-left"
         />
         <div
           aria-hidden="true"
