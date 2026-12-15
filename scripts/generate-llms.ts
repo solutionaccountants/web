@@ -34,6 +34,7 @@ const sections = [
     `Email: ${siteConfig.email}`,
     ...(phone ? [`Phone: ${phone}`] : []),
     ...(hours ? [`Hours: ${hours}`] : []),
+    `Google Business Profile: ${siteConfig.googleProfileUrl}`,
     ...(bookingUrl ? [`Book a meeting: ${bookingUrl}`] : []),
   ])}`,
   `## Service areas\n\n${bullets(serviceAreas)}`,

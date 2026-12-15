@@ -37,6 +37,8 @@ export function accountingServiceSchema(): WithContext<AccountingService> {
     description: siteConfig.description,
     email: siteConfig.email,
     telephone: filled(siteConfig.phone),
+    hasMap: siteConfig.googleProfileUrl,
+    sameAs: [siteConfig.googleProfileUrl],
     address: {
       "@type": "PostalAddress",
       streetAddress: filled(address.streetAddress),

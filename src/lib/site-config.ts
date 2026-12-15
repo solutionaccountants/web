@@ -36,6 +36,8 @@ export interface SiteConfig {
   /** Office hours as shown to visitors, for example "Monday to Friday, 9 to 5". */
   hours: string;
   bookingUrl: string;
+  /** Google Business Profile, used for directions and in the JSON-LD. */
+  googleProfileUrl: string;
   serviceAreas: readonly string[];
   targetClients: readonly string[];
   cta: NavLink;
@@ -53,16 +55,17 @@ export const siteConfig: SiteConfig = {
     "Our Park City accounting team handles monthly bookkeeping, tax planning, advisory, and payroll for businesses across Summit County and the Greater Salt Lake Area.",
 
   address: {
-    streetAddress: "[INSERT PARK CITY STREET ADDRESS]",
+    streetAddress: "1090 Center Drive",
     city: "Park City",
     state: "UT",
-    postalCode: "[INSERT ZIP]",
+    postalCode: "84098",
     country: "US",
   },
-  phone: "[INSERT 435/801 PHONE]",
-  email: "hello@solutionaccountants.com",
+  phone: "(435) 625-3200",
+  email: "info@solutionaccountants.com",
   hours: "[INSERT OFFICE HOURS]",
-  bookingUrl: "[INSERT BOOKING URL]",
+  bookingUrl: "https://calendly.com/solution-accountants/30min",
+  googleProfileUrl: "https://maps.app.goo.gl/4tgGmC3yaEP7fCys8",
 
   serviceAreas: [
     "Park City",

@@ -79,6 +79,9 @@ export default function ContactPage() {
                   )}
                   {address.city}, {address.state} {postalCode}
                 </address>
+                <a href={siteConfig.googleProfileUrl} className={linkClass}>
+                  View on Google Maps
+                </a>
               </Detail>
               {phone && (
                 <Detail term="Phone">
