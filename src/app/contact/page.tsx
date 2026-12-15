@@ -5,7 +5,7 @@ import { LeadForm } from "@/components/LeadForm";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { ServiceAreaCard } from "@/components/ServiceAreaCard";
-import { absoluteUrl, filled, siteConfig, telHref } from "@/lib/site-config";
+import { absoluteUrl, siteConfig } from "@/lib/site-config";
 
 const TITLE = "Contact Our Park City Accountants";
 const DESCRIPTION =
@@ -38,11 +38,7 @@ function Detail({ term, children }: { term: string; children: ReactNode }) {
 
 export default function ContactPage() {
   const { address, email } = siteConfig;
-  // Rows whose config value is still a placeholder are left out.
-  const street = filled(address.streetAddress);
-  const postalCode = filled(address.postalCode);
-  const phone = filled(siteConfig.phone);
-  const hours = filled(siteConfig.hours);
+  const { phone, hours } = siteConfig;
 
   return (
     <>
@@ -52,7 +48,7 @@ export default function ContactPage() {
         title="Contact our Park City accounting team"
         intro="Ask a question, tell us what you need help with, or start with a free review. A member of our team will follow up with you."
         answerQuestion="How can you reach Solution Accountants?"
-        answer={`Send a message with the form on this page or email ${email}${phone ? `, or call ${phone}` : ""}. Our team is based in Park City, Utah, and works with clients in Summit County, Heber City, and the Greater Salt Lake Area.`}
+        answer={`Send a message with the form on this page or email ${email}, or call ${phone}. Our team is based in Park City, Utah, and works with clients in Summit County, Heber City, and the Greater Salt Lake Area.`}
         cta={{ label: "Send Us a Message", href: "#message" }}
         secondaryCta={{ label: siteConfig.cta.label, href: siteConfig.cta.href }}
       />
@@ -71,31 +67,40 @@ export default function ContactPage() {
             <dl className="mt-5 space-y-5">
               <Detail term="Office">
                 <address className="not-italic">
-                  {street && (
-                    <>
-                      {street}
-                      <br />
-                    </>
-                  )}
-                  {address.city}, {address.state} {postalCode}
+                  {address.streetAddress}
+                  <br />
+                  {address.city}, {address.state} {address.postalCode}
                 </address>
-                <a href={siteConfig.googleProfileUrl} className={linkClass}>
-                  View on Google Maps
+                <a
+                  href={siteConfig.googleBusinessProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  Get Directions on Google Maps
                 </a>
               </Detail>
-              {phone && (
-                <Detail term="Phone">
-                  <a href={telHref(phone)} className={linkClass}>
-                    {phone}
-                  </a>
-                </Detail>
-              )}
+              <Detail term="Phone">
+                <a href={siteConfig.phoneHref} className={linkClass}>
+                  {phone}
+                </a>
+              </Detail>
               <Detail term="Email">
                 <a href={`mailto:${email}`} className={linkClass}>
                   {email}
                 </a>
               </Detail>
-              {hours && <Detail term="Hours">{hours}</Detail>}
+              <Detail term="Hours">{hours}</Detail>
+              <Detail term="Book a call">
+                <a
+                  href={siteConfig.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  Book a 30-Minute Call
+                </a>
+              </Detail>
             </dl>
           </div>
         </div>

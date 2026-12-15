@@ -173,8 +173,12 @@ const INDUSTRIES: readonly Industry[] = [
     ],
     services: [
       {
+        slug: "individual-high-earner-tax",
+        reason: "Multi-state returns, equity pay, and year-round projections",
+      },
+      {
         slug: "tax-planning-preparation",
-        reason: "Complex personal returns and year-round projections",
+        reason: "Business and personal returns planned together",
       },
       {
         slug: "business-accounting-advisory",
@@ -197,7 +201,7 @@ export default function IndustriesPage() {
         title="Accounting for the businesses and households that drive Park City and the Salt Lake Valley"
         intro="Each kind of business has its own cash flow pattern, tax questions, and paperwork. We build our services around those patterns, so you spend less time explaining your business and more time running it."
         answerQuestion="Which industries do we serve?"
-        answer="We focus on four groups across Park City, Summit County, and the Salt Lake Valley: hospitality and short-term rentals, real estate and construction, professional and local service businesses, and high-earning individuals and founders. Our four accounting services are set up to handle the seasonal income, project work, and multi-entity taxes each group faces."
+        answer="We focus on four groups across Park City, Summit County, and the Salt Lake Valley: hospitality and short-term rentals, real estate and construction, professional and local service businesses, and high-earning individuals and founders. Our accounting services are set up to handle the seasonal income, project work, and multi-entity taxes each group faces."
       />
 
       <nav

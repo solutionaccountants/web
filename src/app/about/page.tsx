@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { FeatureGrid, type Feature } from "@/components/FeatureGrid";
 import { ItemList } from "@/components/ItemList";
 import { PageHero } from "@/components/PageHero";
@@ -105,7 +106,41 @@ export default function AboutPage() {
         heading="Where we work"
         intro="We are a local team that knows the region's seasons, industries, and tax requirements. Cloud accounting keeps us connected between conversations, wherever in the area you operate."
         aside={<ServiceAreaCard />}
-      />
+      >
+        <p className="text-lg text-ink">
+          Visit our office in the Kimball Junction and Newpark area of Park
+          City at {siteConfig.address.streetAddress}, {siteConfig.address.city},{" "}
+          {siteConfig.address.state} {siteConfig.address.postalCode}.{" "}
+          <a
+            href={siteConfig.googleBusinessProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong"
+          >
+            Get directions on Google Maps
+          </a>
+        </p>
+      </Section>
+
+      <Section
+        id="local-resources"
+        tone="stone"
+        heading="Local pages and a free Utah tax guide"
+        intro="Learn how we work in your part of the region, and read the guide we wrote for Utah business owners."
+      >
+        <ul className="flex flex-wrap gap-x-8 gap-y-3 text-lg">
+          {[...siteConfig.locations, ...siteConfig.resources].map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="inline-flex min-h-11 items-center font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <CtaBanner
         title="See how we work before you commit to anything"

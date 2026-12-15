@@ -78,7 +78,7 @@ const FAQS: readonly Faq[] = [
   {
     question: "What is included in the Free Tax & Books Review?",
     answer:
-      "We inspect four areas: your prior-year return, your entity structure including S-Corp efficiency, the reconciliation health of your QuickBooks or Xero file, and whether your Utah quarterly tax payments match your actual profit. You receive a plain-English summary of what we found and what we recommend. The review is free and carries no obligation.",
+      "We inspect four areas: your prior-year return, your entity structure including S-Corp efficiency, the reconciliation health of your QuickBooks or Xero file, and whether your estimated tax payments match your actual profit. You receive a plain-English summary of what we found and what we recommend. The review is free and carries no obligation.",
   },
   {
     question: "Do you support both QuickBooks and Xero?",
@@ -175,20 +175,30 @@ export default function HomePage() {
 
       <section aria-labelledby="services-heading" className="bg-paper">
         <div className="container-page py-16 sm:py-20">
-          <div className="max-w-2xl">
-            <h2 id="services-heading" className="text-3xl sm:text-4xl">
-              Four services that cover your books, taxes, and growth
-            </h2>
-            <p className="mt-4 text-lg text-muted">
-              Every engagement starts with clean books and a tax plan. From
-              there, we add the support your business needs.
-            </p>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <h2 id="services-heading" className="text-3xl sm:text-4xl">
+                One team for your books, taxes, and growth
+              </h2>
+              <p className="mt-4 text-lg text-muted">
+                Start with year-round support, or with the problem in front of
+                you: books that have fallen behind, or a personal return that
+                has outgrown one state.
+              </p>
+            </div>
+            <Link
+              href="/pricing"
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 font-semibold text-accent underline decoration-2 underline-offset-4 hover:text-accent-strong"
+            >
+              See flat-fee pricing
+              <ArrowRightIcon />
+            </Link>
           </div>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {siteConfig.services.map((service) => (
               <li
                 key={service.slug}
-                className="group relative flex flex-col rounded-2xl border border-line bg-paper p-6 transition-shadow focus-within:shadow-lg hover:shadow-lg sm:p-8"
+                className="group relative flex flex-col rounded-2xl border border-line bg-paper p-6 transition-shadow focus-within:shadow-lg hover:shadow-lg"
               >
                 <h3 className="text-xl">
                   <Link
@@ -199,7 +209,7 @@ export default function HomePage() {
                   </Link>
                 </h3>
                 <p className="mt-3 text-muted">{service.summary}</p>
-                <ul className="mt-5 space-y-2 text-sm text-ink">
+                <ul className="mt-5 flex-1 space-y-2 text-sm text-ink">
                   {service.deliverables.slice(0, 3).map((item) => (
                     <li key={item} className="flex gap-2">
                       <span

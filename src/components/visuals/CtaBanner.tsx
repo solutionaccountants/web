@@ -32,6 +32,7 @@ export function CtaBanner({
         </div>
         <Link
           href={href}
+          {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-md bg-on-dark-accent px-6 py-3 text-center text-lg font-bold text-ink transition-colors hover:bg-on-dark"
         >
           {label}

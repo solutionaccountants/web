@@ -4,16 +4,19 @@ import { ArrowRightIcon } from "@/components/visuals/icons";
 import { siteConfig } from "@/lib/site-config";
 
 interface RelatedServicesProps {
-  /** Slug of the page being viewed. It is left out of the list. */
+  /** Slug of the page being viewed. It is never linked to itself. */
   currentSlug: string;
-  /** One sentence per other service, keyed by slug: how it connects here. */
+  /**
+   * One sentence per related service, keyed by slug: how it connects here.
+   * Only services with a reason are shown.
+   */
   reasons: Readonly<Record<string, string>>;
 }
 
-/** Cross-links from a service page to the other three, with the reason why. */
+/** Cross-links from a service page to the related ones, with the reason why. */
 export function RelatedServices({ currentSlug, reasons }: RelatedServicesProps) {
   const others = siteConfig.services.filter(
-    (service) => service.slug !== currentSlug,
+    ({ slug }) => slug !== currentSlug && slug in reasons,
   );
 
   return (
@@ -21,9 +24,11 @@ export function RelatedServices({ currentSlug, reasons }: RelatedServicesProps) 
       id="related-services"
       tone="stone"
       heading="How this connects to our other services"
-      intro="Our four services share one set of numbers. Each one is stronger when the others are in place."
+      intro="Our services share one set of numbers. Each one is stronger when the others are in place."
     >
-      <ul className="grid gap-6 md:grid-cols-3">
+      <ul
+        className={`grid gap-6 ${others.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3"}`}
+      >
         {others.map((service) => (
           <li
             key={service.slug}
@@ -38,7 +43,7 @@ export function RelatedServices({ currentSlug, reasons }: RelatedServicesProps) 
               </Link>
             </h3>
             <p className="mt-3 flex-1 leading-relaxed text-muted">
-              {reasons[service.slug] ?? service.summary}
+              {reasons[service.slug]}
             </p>
             <span
               aria-hidden="true"

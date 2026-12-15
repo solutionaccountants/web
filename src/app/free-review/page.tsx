@@ -8,7 +8,7 @@ import { CtaBanner } from "@/components/visuals/CtaBanner";
 import { DiagnosticPreviewCard } from "@/components/visuals/DiagnosticPreviewCard";
 import { FaqSection } from "@/components/visuals/FaqSection";
 import type { Faq } from "@/lib/schema";
-import { absoluteUrl, filled, siteConfig } from "@/lib/site-config";
+import { absoluteUrl, siteConfig } from "@/lib/site-config";
 
 const PATH = siteConfig.cta.href;
 const TITLE = "Free Tax & Books Review in Park City";
@@ -28,11 +28,11 @@ export const metadata: Metadata = {
   },
 };
 
-// Until bookingUrl is filled in, the booking buttons lead to the form instead.
-const bookingUrl = filled(siteConfig.bookingUrl);
-const BOOKING = bookingUrl
-  ? { label: "Book Your Review Online", href: bookingUrl }
-  : { label: "Request Your Free Review", href: "#request" };
+const bookingUrl = siteConfig.bookingUrl;
+const BOOKING = {
+  label: "Schedule Your 30-Minute Review on Calendly",
+  href: bookingUrl,
+};
 
 const WHAT_WE_REVIEW: readonly Feature[] = [
   {
@@ -101,11 +101,7 @@ export default function FreeReviewPage() {
         answerQuestion="What is the Free Tax & Books Review?"
         answer="It is a no-cost diagnostic from our Park City accounting team. We review last year's tax return, the health of your QuickBooks or Xero ledger, your entity structure, and obvious missed deductions. You receive a concise written summary that you keep whether you hire us or not."
         cta={BOOKING}
-        secondaryCta={
-          bookingUrl
-            ? { label: "Send us a request instead", href: "#request" }
-            : { label: "See what we review", href: "#what-we-review" }
-        }
+        secondaryCta={{ label: "Send us a request instead", href: "#request" }}
       />
 
       <Section
@@ -143,11 +139,14 @@ export default function FreeReviewPage() {
               Zero pressure, zero obligation
             </h3>
             <ItemList items={NO_PRESSURE} />
-            {bookingUrl && (
-              <a href={bookingUrl} className="btn-primary mt-6 w-full">
-                {BOOKING.label}
-              </a>
-            )}
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary mt-6 w-full"
+            >
+              {BOOKING.label}
+            </a>
           </aside>
         </div>
       </Section>

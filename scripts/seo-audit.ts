@@ -6,7 +6,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import ts from "typescript";
-import { absoluteUrl, isPlaceholder, siteConfig, sitePages } from "../src/lib/site-config";
+import { absoluteUrl, siteConfig, sitePages } from "../src/lib/site-config";
 
 const ROOT = process.cwd();
 const REQUIRED_FILES = [
@@ -221,16 +221,18 @@ for (const file of textFiles.filter((name) => /\.tsx?$/.test(name))) {
   }
 }
 
-const { address, phone, hours, bookingUrl } = siteConfig;
-const unfilled = [
-  address.streetAddress,
-  address.postalCode,
-  phone,
-  hours,
-  bookingUrl,
-].filter(isPlaceholder);
-if (unfilled.length > 0) {
-  console.warn(`Warning: site-config.ts placeholders to fill in: ${unfilled.join(", ")}`);
+// Unfinished placeholders and the retired email address must not ship.
+const FORBIDDEN_STRINGS = [["[", "INSERT"].join(""), ["hello", "solutionaccountants.com"].join("@")];
+for (const file of [...textFiles.filter((name) => name.startsWith("src/")), "public/llms.txt"]) {
+  if (!existsSync(path.join(ROOT, file))) continue;
+  const text = read(file);
+  for (const needle of FORBIDDEN_STRINGS) {
+    let index = text.indexOf(needle);
+    while (index !== -1) {
+      errors.push(`${file}:${text.slice(0, index).split("\n").length} contains forbidden string "${needle}"`);
+      index = text.indexOf(needle, index + needle.length);
+    }
+  }
 }
 
 if (errors.length > 0) {

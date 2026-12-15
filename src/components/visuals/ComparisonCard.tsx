@@ -1,12 +1,20 @@
 import { CheckIcon, CrossIcon } from "./icons";
 
-interface Row {
+export interface ComparisonRow {
   topic: string;
   reactive: string;
   proactive: string;
 }
 
-const ROWS: readonly Row[] = [
+interface ComparisonCardProps {
+  /** Heading for the approach we argue against, on the left. */
+  reactiveTitle?: string;
+  /** Heading for our approach, on the right. */
+  proactiveTitle?: string;
+  rows?: readonly ComparisonRow[];
+}
+
+const YEAR_ROUND_ROWS: readonly ComparisonRow[] = [
   {
     topic: "Tax surprises",
     reactive:
@@ -37,8 +45,12 @@ const ROWS: readonly Row[] = [
   },
 ];
 
-/** Two-column contrast of year-end filing versus year-round accounting. */
-export function ComparisonCard() {
+/** Two-column contrast. Defaults to year-end filing versus year-round accounting. */
+export function ComparisonCard({
+  reactiveTitle = "Reactive Year-End Filing",
+  proactiveTitle = "Proactive Year-Round Accounting with Solution Accountants",
+  rows = YEAR_ROUND_ROWS,
+}: ComparisonCardProps) {
   return (
     <div className="grid overflow-hidden rounded-2xl border border-line bg-paper shadow-lg shadow-ink/5 md:grid-cols-2">
       <section aria-labelledby="comparison-reactive" className="bg-stone p-6 sm:p-8">
@@ -46,10 +58,10 @@ export function ComparisonCard() {
           id="comparison-reactive"
           className="font-heading text-xl font-bold text-muted"
         >
-          Reactive Year-End Filing
+          {reactiveTitle}
         </h3>
         <ul className="mt-6 space-y-6">
-          {ROWS.map((row) => (
+          {rows.map((row) => (
             <li key={row.topic} className="flex gap-3">
               <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-800">
                 <CrossIcon className="size-3.5" />
@@ -71,10 +83,10 @@ export function ComparisonCard() {
           id="comparison-proactive"
           className="font-heading text-xl font-bold text-accent-strong"
         >
-          Proactive Year-Round Accounting with Solution Accountants
+          {proactiveTitle}
         </h3>
         <ul className="mt-6 space-y-6">
-          {ROWS.map((row) => (
+          {rows.map((row) => (
             <li key={row.topic} className="flex gap-3">
               <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent-strong">
                 <CheckIcon className="size-3.5" />

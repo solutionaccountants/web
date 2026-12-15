@@ -4,7 +4,7 @@
 
 ## Location and contact
 
-- Office: 1090 Center Drive, Park City, UT 84098
+- Office: 1090 Center Dr, Park City, UT 84098
 - Website: https://solutionaccountants.com
 - Email: info@solutionaccountants.com
 - Phone: (435) 625-3200
@@ -24,6 +24,7 @@
 - Small and mid-sized businesses
 - Owner-operated companies
 - Self-employed professionals
+- High-earning individuals, founders, and investors
 
 ## Services
 
@@ -63,6 +64,61 @@ We run payroll on schedule and keep federal and Utah filings on track.
 - Year-end W-2 and 1099 preparation
 - Utah sales tax filings
 
+### [Bookkeeping Cleanup & Catch-Up](https://solutionaccountants.com/services/bookkeeping-cleanup)
+
+We bring QuickBooks or Xero files that are months behind back to reconciled, tax-ready books for a fixed project fee.
+
+- Diagnostic of your file with a fixed quote upfront
+- Month-by-month historical reconciliations
+- Correction of duplicates and misposted transactions
+- Tax-ready financial statements and a monthly close handoff
+
+### [High-Earner & Multi-State Individual Tax](https://solutionaccountants.com/services/individual-high-earner-tax)
+
+We plan and prepare complex personal returns for founders, executives, and investors with income from several states or entities.
+
+- Federal, Utah, and other state individual returns
+- RSU, stock option, and bonus tax projections
+- K-1 tracking across partnerships and S-Corps
+- Rental and short-term rental property reporting
+
+## Local pages
+
+Our office is in Park City, Utah. These pages cover how we serve each part of our region.
+
+- [Park City & Summit County](https://solutionaccountants.com/locations/park-city): Bookkeeping, tax, and advisory for seasonal hospitality, short-term rentals, local service businesses, and multi-state high earners in Park City, Old Town, Kimball Junction, the Snyderville Basin, and Deer Valley.
+- [Heber City & Midway](https://solutionaccountants.com/locations/heber-city): Job costing, contractor 1099 compliance, payroll, and tax planning for trades, custom home builders, and family-owned businesses in Heber City, Midway, and Wasatch County.
+- [Salt Lake City & the Wasatch Front](https://solutionaccountants.com/locations/salt-lake-city): Multi-entity LLC and S-Corp accounting, Utah PTET planning, equity compensation tax, and cloud-first QuickBooks and Xero advisory for Salt Lake City, Sugar House, Millcreek, Holladay, Draper, and Sandy.
+
+## Resources
+
+- [Utah Small Business Tax & Bookkeeping Guide](https://solutionaccountants.com/resources/utah-business-tax-guide): The 2026 Utah flat income tax rate, the PTET election, S-Corp versus LLC, a quarterly tax and year-end close calendar, and five signs your QuickBooks or Xero file needs a cleanup.
+
+## Pricing
+
+We charge flat fees agreed in writing before work begins. There are no hourly invoices for quick questions. Full details: https://solutionaccountants.com/pricing
+
+### Monthly Bookkeeping & Reporting
+
+One flat monthly fee, set by transaction volume, number of accounts, and number of entities.
+
+- Essentials: starting at $450/mo. Flat monthly fee. Best for: Owner-operated businesses with one entity and simple activity.
+- Growth: starting at $950/mo. Flat monthly fee. Best for: Growing businesses with staff, more accounts, or seasonal swings.
+- Custom / Multi-Entity: Custom quote. Flat fee quoted after your free review. Best for: Owners with several companies, properties, or locations.
+
+### Bookkeeping Cleanup & Catch-Up
+
+A fixed-scope project to bring your books current, quoted upfront after the Free Tax & Books Review.
+
+- Fixed-Scope Cleanup Project: starting at $1,250 one-time. Quoted upfront after the Free Tax & Books Review. Best for: Businesses 3 to 18 months behind on QuickBooks or Xero.
+
+### Proactive Tax & Advisory Bundles
+
+Planning and preparation priced together, so asking a question before a decision never costs extra.
+
+- Business Tax + Planning: starting at $350/mo. Or one annual flat fee. Best for: S-Corps, partnerships, and LLCs that want a plan before year end.
+- Complex Individual & Multi-State Tax: starting at $1,200/year. Flat annual fee, quoted by complexity. Best for: Founders, executives, and investors with more than a W-2.
+
 ## Free Tax & Books Review
 
 Our Park City team reviews last year's tax return, QuickBooks or Xero ledger health, entity structure, and obvious missed deductions. You receive a written summary to keep whether you hire us or not. There is no cost and no obligation. Request one: https://solutionaccountants.com/free-review
@@ -72,6 +128,7 @@ Our Park City team reviews last year's tax return, QuickBooks or Xero ledger hea
 - [Home](https://solutionaccountants.com)
 - [Free Tax & Books Review](https://solutionaccountants.com/free-review)
 - [Services](https://solutionaccountants.com/services)
+- [Pricing](https://solutionaccountants.com/pricing)
 - [Industries](https://solutionaccountants.com/industries)
 - [About](https://solutionaccountants.com/about)
 - [Contact](https://solutionaccountants.com/contact)
@@ -79,5 +136,11 @@ Our Park City team reviews last year's tax return, QuickBooks or Xero ledger hea
 - [Proactive Tax Planning & Preparation](https://solutionaccountants.com/services/tax-planning-preparation)
 - [Business Accounting & Advisory](https://solutionaccountants.com/services/business-accounting-advisory)
 - [Payroll & Compliance Solutions](https://solutionaccountants.com/services/payroll-compliance)
+- [Bookkeeping Cleanup & Catch-Up](https://solutionaccountants.com/services/bookkeeping-cleanup)
+- [High-Earner & Multi-State Individual Tax](https://solutionaccountants.com/services/individual-high-earner-tax)
+- [Park City & Summit County](https://solutionaccountants.com/locations/park-city)
+- [Heber City & Midway](https://solutionaccountants.com/locations/heber-city)
+- [Salt Lake City & the Wasatch Front](https://solutionaccountants.com/locations/salt-lake-city)
+- [Utah Small Business Tax & Bookkeeping Guide](https://solutionaccountants.com/resources/utah-business-tax-guide)
 - [Privacy Policy](https://solutionaccountants.com/privacy-policy)
 - [Terms of Service](https://solutionaccountants.com/terms)

@@ -86,12 +86,17 @@ export function PageHero({
               <p className="mt-6 max-w-2xl text-lg text-muted">{intro}</p>
             )}
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <Link href={cta.href} className="btn-primary">
+              <Link
+                href={cta.href}
+                {...(cta.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="btn-primary"
+              >
                 {cta.label}
               </Link>
               {secondaryCta && (
                 <Link
                   href={secondaryCta.href}
+                  {...(secondaryCta.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-accent"
                 >
                   {secondaryCta.label}

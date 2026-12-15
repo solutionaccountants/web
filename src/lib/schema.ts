@@ -1,5 +1,6 @@
 import type {
   AccountingService,
+  Article,
   BreadcrumbList,
   FAQPage,
   Service as ServiceSchema,
@@ -7,7 +8,6 @@ import type {
 } from "schema-dts";
 import {
   absoluteUrl,
-  filled,
   siteConfig,
   type Service,
 } from "@/lib/site-config";
@@ -22,7 +22,7 @@ const areaServed = siteConfig.serviceAreas.map((name) => ({
 
 /**
  * The firm itself. AccountingService is a schema.org subtype of LocalBusiness,
- * so this one node covers both. Unfilled placeholders are left out.
+ * so this one node covers both.
  */
 export function accountingServiceSchema(): WithContext<AccountingService> {
   const { address } = siteConfig;
@@ -36,16 +36,16 @@ export function accountingServiceSchema(): WithContext<AccountingService> {
     logo: absoluteUrl("/logo.png"),
     description: siteConfig.description,
     email: siteConfig.email,
-    telephone: filled(siteConfig.phone),
+    telephone: siteConfig.phoneSchema,
     openingHours: siteConfig.openingHours,
-    hasMap: siteConfig.googleProfileUrl,
-    sameAs: [siteConfig.googleProfileUrl],
+    hasMap: siteConfig.googleBusinessProfileUrl,
+    sameAs: [siteConfig.googleBusinessProfileUrl],
     address: {
       "@type": "PostalAddress",
-      streetAddress: filled(address.streetAddress),
+      streetAddress: address.streetAddress,
       addressLocality: address.city,
       addressRegion: address.state,
-      postalCode: filled(address.postalCode),
+      postalCode: address.postalCode,
       addressCountry: address.country,
     },
     areaServed,
@@ -113,5 +113,87 @@ export function faqSchema(faqs: readonly Faq[]): WithContext<FAQPage> {
       name: faq.question,
       acceptedAnswer: { "@type": "Answer" as const, text: faq.answer },
     })),
+  };
+}
+
+export interface LocationSchemaInput {
+  /** Site path of the location page. */
+  path: string;
+  /** Short place name, such as "Heber City". */
+  name: string;
+  description: string;
+  /** Places served from this page. Counties and regions use "AdministrativeArea". */
+  areas: readonly { name: string; type?: "City" | "AdministrativeArea" }[];
+}
+
+/**
+ * A location page's own AccountingService node. It points at the firm's main
+ * node as its parent and uses the real Park City office address, because we
+ * serve these areas from that office and do not claim one elsewhere.
+ */
+export function locationSchema(
+  input: LocationSchemaInput,
+): WithContext<AccountingService> {
+  const { address } = siteConfig;
+
+  return {
+    "@context": CONTEXT,
+    "@type": "AccountingService",
+    "@id": `${absoluteUrl(input.path)}#service`,
+    name: `${siteConfig.name} in ${input.name}, ${address.state}`,
+    url: absoluteUrl(input.path),
+    description: input.description,
+    email: siteConfig.email,
+    telephone: siteConfig.phoneSchema,
+    openingHours: siteConfig.openingHours,
+    hasMap: siteConfig.googleBusinessProfileUrl,
+    parentOrganization: { "@type": "AccountingService", "@id": BUSINESS_ID },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: address.streetAddress,
+      addressLocality: address.city,
+      addressRegion: address.state,
+      postalCode: address.postalCode,
+      addressCountry: address.country,
+    },
+    areaServed: input.areas.map((area) => ({
+      "@type": area.type ?? "City",
+      name: `${area.name}, ${address.state}`,
+    })),
+  };
+}
+
+export interface ArticleSchemaInput {
+  path: string;
+  headline: string;
+  description: string;
+  /** ISO dates, for example "2026-12-15". */
+  datePublished: string;
+  dateModified: string;
+}
+
+/** Article written and published by the firm, as shown on the page. */
+export function articleSchema(
+  input: ArticleSchemaInput,
+): WithContext<Article> {
+  return {
+    "@context": CONTEXT,
+    "@type": "Article",
+    "@id": `${absoluteUrl(input.path)}#article`,
+    mainEntityOfPage: absoluteUrl(input.path),
+    url: absoluteUrl(input.path),
+    headline: input.headline,
+    description: input.description,
+    datePublished: input.datePublished,
+    dateModified: input.dateModified,
+    inLanguage: "en-US",
+    author: { "@type": "Organization", "@id": BUSINESS_ID, name: siteConfig.name },
+    publisher: {
+      "@type": "Organization",
+      "@id": BUSINESS_ID,
+      name: siteConfig.name,
+      logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png") },
+    },
+    about: ["Utah small business tax", "Bookkeeping", "Pass-through entity tax"],
   };
 }

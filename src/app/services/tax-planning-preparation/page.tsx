@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { FeatureGrid, type Feature } from "@/components/FeatureGrid";
 import { ItemList } from "@/components/ItemList";
 import { JsonLd } from "@/components/JsonLd";
@@ -9,7 +10,12 @@ import { CtaBanner } from "@/components/visuals/CtaBanner";
 import { FaqSection } from "@/components/visuals/FaqSection";
 import { TaxCalendarCard } from "@/components/visuals/TaxCalendarCard";
 import { serviceSchema, type Faq } from "@/lib/schema";
-import { absoluteUrl, getService, siteConfig } from "@/lib/site-config";
+import {
+  absoluteUrl,
+  getService,
+  siteConfig,
+  UTAH_INCOME_TAX,
+} from "@/lib/site-config";
 
 const service = getService("tax-planning-preparation");
 const TITLE = "Park City Tax Planning & Preparation";
@@ -52,6 +58,14 @@ const RETURNS: readonly Feature[] = [
   },
 ];
 
+const PTET_FACTS: readonly string[] = [
+  "Open to S-Corps and partnerships, including LLCs taxed as either one",
+  "Not open to single-member LLCs that are disregarded for tax",
+  "Covers every individual owner: no one can opt out",
+  "Cannot be reversed or refunded once made for the year",
+  "Needs both the TC-75 report and the payment by the last day of the entity's tax year, December 31 for most",
+];
+
 const YEAR_ROUND: readonly Feature[] = [
   {
     title: "Year-round tax minimization",
@@ -59,7 +73,7 @@ const YEAR_ROUND: readonly Feature[] = [
   },
   {
     title: "Estimated tax projections",
-    body: "We project what you will owe from your current books, then set federal and Utah quarterly payments to match your real profit. No guessing, and no surprise in April.",
+    body: "We project what you will owe from your current books, then set federal quarterly payments and Utah prepayments to match your real profit. No guessing, and no surprise in April.",
   },
   {
     title: "Audit support",
@@ -90,7 +104,7 @@ const FAQS: readonly Faq[] = [
   {
     question: "How are quarterly estimated payments decided?",
     answer:
-      "We project your income and tax for both federal and Utah from your current books, then set payments to match. As a general rule, paying at least 90 percent of this year's tax, or 100 percent of last year's tax (110 percent for higher-income taxpayers), avoids underpayment penalties. We weigh those rules against your cash flow.",
+      "We project your income and tax for both federal and Utah from your current books, then set payments to match. As a general rule, paying at least 90 percent of this year's tax, or 100 percent of last year's tax (110 percent for higher-income taxpayers), avoids federal underpayment penalties. Utah does not require individuals to pay quarterly, but the balance is due in April, so we plan for both and weigh the timing against your cash flow.",
   },
   {
     question: "Do you prepare both business and personal returns?",
@@ -129,8 +143,64 @@ export default function TaxPlanningPage() {
       </Section>
 
       <Section
-        id="tax-calendar"
+        id="utah-tax"
         tone="stone"
+        heading={`Utah's ${UTAH_INCOME_TAX.rate} flat tax and the pass-through election`}
+        intro="Two Utah rules that matter most to owners of profitable S-Corps and partnerships."
+        aside={
+          <div className="rounded-2xl border border-t-4 border-line border-t-accent bg-paper p-6 shadow-sm sm:p-8">
+            <h3 className="mb-5 text-xl">
+              The Utah election (TC-75) at a glance
+            </h3>
+            <ItemList items={PTET_FACTS} variant="dot" />
+            <Link href={siteConfig.cta.href} className="btn-primary mt-8 w-full">
+              Ask Us to Check Your Eligibility
+            </Link>
+          </div>
+        }
+      >
+        <div className="space-y-8 leading-relaxed text-muted">
+          <div>
+            <h3 className="text-xl text-ink">One flat rate</h3>
+            <p className="mt-2">
+              {`For ${UTAH_INCOME_TAX.year}, Utah taxes income at a flat ${UTAH_INCOME_TAX.rate}, for individuals and corporations alike. Profit from an S-Corp or partnership normally passes through to the owners, who pay that tax on their personal returns.`}
+            </p>
+          </div>
+          <div>
+            <h3 className="text-xl text-ink">Why the election can help</h3>
+            <p className="mt-2">
+              Federal law caps the state and local tax (SALT) an individual can
+              deduct. For 2026 the cap is $40,400 for most filers, and it
+              shrinks for households with income above $505,000. With the Utah
+              pass-through entity tax (PTET) election, the business pays the
+              Utah tax instead, generally deducts it as a business expense, and
+              the owners claim a Utah credit for what was paid.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-xl text-ink">Why it needs a projection first</h3>
+            <p className="mt-2">
+              The election does not help everyone, and the amount is based on
+              an estimate of the full year. We run the numbers from your
+              current books before year end, then file only if the savings are
+              real.
+            </p>
+          </div>
+          <p>
+            Want the full picture? Read our{" "}
+            <Link
+              href="/resources/utah-business-tax-guide"
+              className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+            >
+              {`${UTAH_INCOME_TAX.year} Utah Tax Guide`}
+            </Link>{" "}
+            for the PTET deadline, S-Corp savings, and a year-end calendar.
+          </p>
+        </div>
+      </Section>
+
+      <Section
+        id="tax-calendar"
         heading="A tax calendar that runs all year"
         intro="Four checkpoints, one in each quarter, so decisions get made while they can still change your tax bill."
         aside={<TaxCalendarCard />}
@@ -141,6 +211,7 @@ export default function TaxPlanningPage() {
 
       <Section
         id="year-round"
+        tone="stone"
         heading="What we do between filings"
         intro="The return is the last step. The savings come from the work before it."
       >
@@ -149,7 +220,6 @@ export default function TaxPlanningPage() {
 
       <Section
         id="signs"
-        tone="stone"
         heading="Signs it is time for proactive tax planning"
         intro="If any of these fit, a plan is likely to save more than it costs."
       >
@@ -161,6 +231,8 @@ export default function TaxPlanningPage() {
       <RelatedServices
         currentSlug={service.slug}
         reasons={{
+          "individual-high-earner-tax":
+            "If you also have equity pay, rentals, or income in other states, we plan your personal return with the same care as the business.",
           bookkeeping:
             "Tax planning only works when profit is known. Our monthly books give us the real year-to-date numbers to plan from.",
           "business-accounting-advisory":

@@ -3,27 +3,27 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
   absoluteUrl,
-  filled,
+  formatPrice,
   siteConfig,
   sitePages,
 } from "../src/lib/site-config";
 
-const { address, cta, serviceAreas, services, targetClients } = siteConfig;
+const {
+  address,
+  cta,
+  locations,
+  pricingTiers,
+  resources,
+  serviceAreas,
+  services,
+  targetClients,
+} = siteConfig;
 
 const bullets = (items: readonly string[]) =>
   items.map((item) => `- ${item}`).join("\n");
 
-const location = [
-  filled(address.streetAddress),
-  address.city,
-  [address.state, filled(address.postalCode)].filter(Boolean).join(" "),
-]
-  .filter(Boolean)
-  .join(", ");
-
-const phone = filled(siteConfig.phone);
-const hours = filled(siteConfig.hours);
-const bookingUrl = filled(siteConfig.bookingUrl);
+const location = `${address.streetAddress}, ${address.city}, ${address.state} ${address.postalCode}`;
+const { phone, hours, bookingUrl } = siteConfig;
 
 const sections = [
   `# ${siteConfig.name}`,
@@ -32,10 +32,10 @@ const sections = [
     `Office: ${location}`,
     `Website: ${siteConfig.url}`,
     `Email: ${siteConfig.email}`,
-    ...(phone ? [`Phone: ${phone}`] : []),
-    ...(hours ? [`Hours: ${hours}`] : []),
-    `Google Business Profile: ${siteConfig.googleProfileUrl}`,
-    ...(bookingUrl ? [`Book a meeting: ${bookingUrl}`] : []),
+    `Phone: ${phone}`,
+    `Hours: ${hours}`,
+    `Google Business Profile: ${siteConfig.googleBusinessProfileUrl}`,
+    `Book a meeting: ${bookingUrl}`,
   ])}`,
   `## Service areas\n\n${bullets(serviceAreas)}`,
   `## Who we serve\n\n${bullets(targetClients)}`,
@@ -43,6 +43,28 @@ const sections = [
   ...services.map(
     (service) =>
       `### [${service.name}](${absoluteUrl(service.href)})\n\n${service.summary}\n\n${bullets(service.deliverables)}`,
+  ),
+  `## Local pages\n\nOur office is in Park City, Utah. These pages cover how we serve each part of our region.\n\n${locations
+    .map(
+      (place) =>
+        `- [${place.label}](${absoluteUrl(place.href)}): ${place.summary}`,
+    )
+    .join("\n")}`,
+  `## Resources\n\n${resources
+    .map(
+      (resource) =>
+        `- [${resource.label}](${absoluteUrl(resource.href)}): ${resource.summary}`,
+    )
+    .join("\n")}`,
+  `## Pricing\n\nWe charge flat fees agreed in writing before work begins. There are no hourly invoices for quick questions. Full details: ${absoluteUrl("/pricing")}`,
+  ...pricingTiers.map(
+    (group) =>
+      `### ${group.name}\n\n${group.summary}\n\n${bullets(
+        group.tiers.map((tier) => {
+          const price = formatPrice(tier);
+          return `${tier.name}: ${tier.startingAt === null ? price : `starting at ${price}`}. ${tier.priceNote}. Best for: ${tier.bestFor}`;
+        }),
+      )}`,
   ),
   `## ${cta.label}\n\nOur Park City team reviews last year's tax return, QuickBooks or Xero ledger health, entity structure, and obvious missed deductions. You receive a written summary to keep whether you hire us or not. There is no cost and no obligation. Request one: ${absoluteUrl(cta.href)}`,
   `## All pages\n\n${bullets(sitePages.map((page) => `[${page.label}](${absoluteUrl(page.href)})`))}`,

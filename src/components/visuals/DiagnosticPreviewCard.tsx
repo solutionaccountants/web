@@ -55,7 +55,7 @@ const CHECKS: readonly Check[] = [
       "Several months of bank activity are unreconciled, so the reports cannot be trusted yet.",
   },
   {
-    area: "Utah Quarterly Tax Alignment",
+    area: "Estimated Tax Alignment",
     status: "on-track",
     takeaway:
       "Estimated payments line up with year-to-date profit, so April brings no surprise.",
