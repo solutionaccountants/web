@@ -150,11 +150,14 @@ function checkPage(file: string) {
     }
   }
 
+  // <PageHero> renders the page's one h1 (src/components/PageHero.tsx), so it
+  // counts the same as a literal <h1>.
+  const H1_TAGS = ["h1", "PageHero"];
   let h1Count = 0;
   const countH1 = (node: ts.Node) => {
     if (
       (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) &&
-      node.tagName.getText(source) === "h1"
+      H1_TAGS.includes(node.tagName.getText(source))
     ) {
       h1Count += 1;
     }

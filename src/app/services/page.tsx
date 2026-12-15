@@ -1,0 +1,256 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PageHero } from "@/components/PageHero";
+import { Section } from "@/components/Section";
+import { CtaBanner } from "@/components/visuals/CtaBanner";
+import { ArrowRightIcon } from "@/components/visuals/icons";
+import { absoluteUrl, getService, siteConfig } from "@/lib/site-config";
+
+const TITLE = "Accounting Services in Park City, Utah";
+const DESCRIPTION =
+  "Bookkeeping, tax planning, business advisory, and payroll from one Park City team. See how the four services work together and which fits your business.";
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: absoluteUrl("/services") },
+  openGraph: {
+    type: "website",
+    url: absoluteUrl("/services"),
+    siteName: siteConfig.name,
+    title: `${TITLE} | ${siteConfig.name}`,
+    description: DESCRIPTION,
+  },
+};
+
+/** Who each service suits, keyed by slug. Names, links, and deliverables come from site-config. */
+const BEST_FOR: Readonly<Record<string, string>> = {
+  bookkeeping:
+    "Owners who want numbers they can trust, or who need to catch up behind-schedule books.",
+  "tax-planning-preparation":
+    "Owners and high earners who want no surprises in April and a plan to pay less, legitimately.",
+  "business-accounting-advisory":
+    "Owners facing a decision about structure, hiring, pricing, or growth.",
+  "payroll-compliance":
+    "Employers with staff, seasonal teams, or an S-Corp owner who needs a documented salary.",
+};
+
+const MONTHLY_FLOW = [
+  {
+    title: "Payroll runs on schedule",
+    body: "Employees and the owner are paid, and Utah and federal payroll deposits go out. Every payroll posts to the books.",
+  },
+  {
+    title: "The books are reconciled",
+    body: "Bank, card, and loan accounts are matched to statements, and the month closes with a Profit & Loss, Balance Sheet, and Cash Flow statement.",
+  },
+  {
+    title: "Tax projections update",
+    body: "The same closed numbers refresh your year-to-date profit, so estimated payments and planning moves stay current.",
+  },
+  {
+    title: "Advisory turns it into action",
+    body: "Forecasts, margins, and your dashboard use those reports to guide hiring, pricing, structure, and cash decisions.",
+  },
+] as const;
+
+const COMPARISON = [
+  {
+    slug: "bookkeeping",
+    receive:
+      "Reconciled accounts, Profit & Loss, Balance Sheet, Cash Flow statement, and a plain-English summary",
+    cadence: "Every month",
+  },
+  {
+    slug: "tax-planning-preparation",
+    receive:
+      "Federal and Utah returns, tax projections, estimated payment amounts, and audit support",
+    cadence: "Year-round, with quarterly checkpoints and annual returns",
+  },
+  {
+    slug: "business-accounting-advisory",
+    receive:
+      "LLC versus S-Corp analysis, cash flow forecast, margin analysis, and a KPI dashboard",
+    cadence: "Regular review meetings, monthly or quarterly",
+  },
+  {
+    slug: "payroll-compliance",
+    receive:
+      "Payroll runs, federal and Utah payroll filings, owner W-2 pay, and year-end W-2s and 1099s",
+    cadence: "Every pay period, plus quarterly and year-end filings",
+  },
+] as const;
+
+export default function ServicesPage() {
+  return (
+    <>
+      <PageHero
+        trail={[{ name: "Services", path: "/services" }]}
+        eyebrow="Our services"
+        title="Accounting services for Park City and Salt Lake Valley business owners"
+        intro="Four services cover the full accounting cycle: clean books, a tax plan, practical advice, and payroll done right. You can start with one and add the others as the business grows."
+        answerQuestion="What accounting services do we offer?"
+        answer="We offer four connected services: monthly bookkeeping and financial reporting, proactive tax planning and preparation, business accounting and advisory, and payroll and compliance. They share one set of numbers, so your books, payroll, taxes, and decisions always agree."
+      />
+
+      <Section
+        id="pillars"
+        heading="The four pillars of our accounting service"
+        intro="Each one stands on its own. Together they replace a patchwork of separate providers with one team and one set of numbers."
+      >
+        <ul className="grid gap-6 sm:grid-cols-2">
+          {siteConfig.services.map((service) => (
+            <li
+              key={service.slug}
+              className="group relative flex flex-col rounded-2xl border border-line bg-paper p-6 transition-shadow focus-within:shadow-lg hover:shadow-lg sm:p-8"
+            >
+              <h3 className="text-xl">
+                <Link
+                  href={service.href}
+                  className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-offset-8"
+                >
+                  {service.name}
+                </Link>
+              </h3>
+              <p className="mt-3 text-muted">{service.summary}</p>
+              <p className="mt-4 text-sm text-ink">
+                <span className="font-semibold">Best for: </span>
+                {BEST_FOR[service.slug]}
+              </p>
+              <ul className="mt-5 space-y-2 text-sm text-ink">
+                {service.deliverables.map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 size-1.5 shrink-0 rounded-full bg-accent"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <span
+                aria-hidden="true"
+                className="mt-6 inline-flex items-center gap-2 font-semibold text-accent group-hover:text-accent-strong"
+              >
+                Learn more
+                <ArrowRightIcon />
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section
+        id="monthly-system"
+        tone="stone"
+        heading="How the four services work as one monthly system"
+        intro="Each month follows the same loop. The output of one step feeds the next, so no one re-enters numbers and you are never the go-between."
+      >
+        <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {MONTHLY_FLOW.map((step, index) => (
+            <li
+              key={step.title}
+              className="rounded-2xl border border-line bg-paper p-6"
+            >
+              <span
+                aria-hidden="true"
+                className="flex size-9 items-center justify-center rounded-full bg-accent font-bold text-paper"
+              >
+                {index + 1}
+              </span>
+              <h3 className="mt-4 text-lg">
+                <span className="sr-only">{`Step ${index + 1}: `}</span>
+                {step.title}
+              </h3>
+              <p className="mt-2 leading-relaxed text-muted">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-8 max-w-3xl text-lg text-muted">
+          Then the loop starts again. Decisions from the advisory review shape
+          next month&apos;s payroll, books, and tax projections, so the plan
+          stays tied to what is really happening in the business.
+        </p>
+      </Section>
+
+      <Section
+        id="comparison"
+        heading="Quick comparison of what you receive"
+        intro="A side-by-side look at the deliverables, how often they arrive, and who each service suits best."
+      >
+        <div
+          role="region"
+          aria-label="Service comparison table. Scrolls sideways on small screens."
+          tabIndex={0}
+          className="overflow-x-auto rounded-2xl border border-line"
+        >
+          <table className="w-full min-w-[46rem] border-collapse text-left text-sm">
+            <caption className="sr-only">
+              Comparison of our four accounting services by deliverables,
+              frequency, and best fit
+            </caption>
+            <thead className="bg-stone">
+              <tr>
+                <th scope="col" className="px-5 py-4 font-semibold text-ink">
+                  Service
+                </th>
+                <th scope="col" className="px-5 py-4 font-semibold text-ink">
+                  What you receive
+                </th>
+                <th scope="col" className="px-5 py-4 font-semibold text-ink">
+                  How often
+                </th>
+                <th scope="col" className="px-5 py-4 font-semibold text-ink">
+                  Best fit
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {COMPARISON.map((row) => {
+                const service = getService(row.slug);
+                return (
+                  <tr key={row.slug} className="align-top">
+                    <th scope="row" className="px-5 py-4 font-semibold">
+                      <Link
+                        href={service.href}
+                        className="text-accent underline underline-offset-4 hover:text-accent-strong"
+                      >
+                        {service.name}
+                      </Link>
+                    </th>
+                    <td className="px-5 py-4 leading-relaxed text-muted">
+                      {row.receive}
+                    </td>
+                    <td className="px-5 py-4 leading-relaxed text-muted">
+                      {row.cadence}
+                    </td>
+                    <td className="px-5 py-4 leading-relaxed text-muted">
+                      {BEST_FOR[row.slug]}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-6 max-w-3xl text-muted">
+          Not sure which combination fits? Our free review looks at your books,
+          your last return, and your structure, then recommends where to start.
+          If your business is in a particular line of work, see{" "}
+          <Link
+            href="/industries"
+            className="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong"
+          >
+            the industries we serve in Park City and the Salt Lake Valley
+          </Link>
+          .
+        </p>
+      </Section>
+
+      <CtaBanner
+        title="Start with a free review of your taxes and books"
+        description="Our Park City team inspects your prior-year return and current books, then recommends which services would help most. There is no cost and no obligation."
+      />
+    </>
+  );
+}

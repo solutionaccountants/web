@@ -149,6 +149,13 @@ export const siteConfig: SiteConfig = {
   },
 };
 
+/** Looks up one of the four core services by slug. Throws on a typo. */
+export function getService(slug: string): Service {
+  const service = siteConfig.services.find((item) => item.slug === slug);
+  if (!service) throw new Error(`Unknown service slug: ${slug}`);
+  return service;
+}
+
 /** True while a config value is still an unfilled "[INSERT ...]" placeholder. */
 export function isPlaceholder(value: string): boolean {
   return value.startsWith("[INSERT");

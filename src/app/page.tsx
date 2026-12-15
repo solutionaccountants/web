@@ -69,7 +69,7 @@ const INDUSTRIES = [
 
 const FAQS: readonly Faq[] = [
   {
-    question: "Can I switch accountants in the middle of the year?",
+    question: "Can a business switch accountants in the middle of the year?",
     answer:
       "Yes. You do not need to wait for January. We review your prior-year return and your current books, catch up anything that has fallen behind, and take over from where you are today. Switching mid-year is often the best time, because there are still months left to plan your taxes and change the outcome.",
   },
@@ -84,7 +84,7 @@ const FAQS: readonly Faq[] = [
       "Yes. We work in whichever platform you already use, and we can help you set up or move to the one that fits your business. Either way, we reconcile your accounts monthly so your reports stay current and your tax return is built from clean books.",
   },
   {
-    question: "Can an S-Corp really save me money on taxes?",
+    question: "Can an S-Corp really save a business owner money on taxes?",
     answer:
       "For many profitable owner-operated businesses it can, because part of your earnings may be taxed as distributions instead of payroll. It is not right for everyone: you must pay yourself a reasonable salary, and payroll and filing add cost. We model your numbers during the review so you can see whether an S-Corp election is worth it before you decide.",
   },
