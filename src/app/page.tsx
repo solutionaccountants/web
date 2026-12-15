@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import heroDesk from "@/assets/hero-desk.jpg";
 import { ComparisonCard } from "@/components/visuals/ComparisonCard";
 import { CtaBanner } from "@/components/visuals/CtaBanner";
 import { DiagnosticPreviewCard } from "@/components/visuals/DiagnosticPreviewCard";
@@ -98,29 +100,48 @@ const FAQS: readonly Faq[] = [
 export default function HomePage() {
   return (
     <>
-      <section className="bg-stone">
+      <section
+        data-surface="dark"
+        className="relative isolate overflow-hidden bg-accent-strong text-on-dark"
+      >
+        {/* Decorative. The overlay keeps hero text above 4.5:1 over the photo. */}
+        <Image
+          src={heroDesk}
+          alt=""
+          fill
+          sizes="100vw"
+          preload
+          className="-z-20 object-cover brightness-75"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-linear-to-r from-accent-strong/90 to-accent-strong/60 max-lg:bg-accent-strong/80 max-lg:bg-none"
+        />
         <div className="container-page grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-24">
           <div>
-            <p className="text-sm font-semibold tracking-wide text-accent uppercase">
+            <p className="text-sm font-semibold tracking-wide uppercase">
               {siteConfig.tagline}
             </p>
             <h1 className="mt-4 text-4xl sm:text-5xl">
               Year-round accounting and tax planning for Park City and Salt Lake
               Valley business owners
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-muted">
+            <p className="mt-6 max-w-xl text-lg">
               We keep your books current and plan your taxes during the year, so
               you stop guessing what you owe. Our team works with business
               owners and high-earning individuals who want clear numbers and a
               plan, not a surprise in April.
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <Link href={siteConfig.cta.href} className="btn-primary">
+              <Link
+                href={siteConfig.cta.href}
+                className="inline-flex min-h-11 items-center justify-center rounded-md bg-on-dark-accent px-5 py-2.5 text-center font-semibold text-ink transition-colors hover:bg-on-dark"
+              >
                 Book Your Free Tax &amp; Books Review
               </Link>
               <Link
                 href="/services"
-                className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-accent"
+                className="inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-2 underline-offset-4 hover:text-on-dark-accent"
               >
                 Explore Services
                 <ArrowRightIcon />
@@ -131,7 +152,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-label="Where and how we work" className="bg-accent-strong">
+      <section
+        aria-label="Where and how we work"
+        className="border-t border-white/15 bg-accent-strong"
+      >
         <div data-surface="dark" className="container-page py-6">
           <ul className="grid gap-4 text-on-dark lg:grid-cols-3 lg:gap-8">
             {TRUST_ITEMS.map(({ icon: Icon, text }) => (
