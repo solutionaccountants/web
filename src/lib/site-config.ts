@@ -1,0 +1,165 @@
+/**
+ * Single source of truth for brand, contact, navigation, and service data.
+ *
+ * Values in the form "[INSERT ...]" are placeholders. Replace them here and the
+ * whole site picks them up. Until then, isPlaceholder() keeps them out of public
+ * output (footer, JSON-LD, llms.txt), and `npm run audit:seo` lists them.
+ */
+
+export interface NavLink {
+  label: string;
+  href: string;
+}
+
+export interface Service {
+  slug: string;
+  href: string;
+  name: string;
+  summary: string;
+  deliverables: readonly string[];
+}
+
+export interface SiteConfig {
+  name: string;
+  url: string;
+  tagline: string;
+  description: string;
+  address: {
+    streetAddress: string;
+    city: string;
+    state: string;
+    postalCode: string;
+    country: string;
+  };
+  phone: string;
+  email: string;
+  bookingUrl: string;
+  serviceAreas: readonly string[];
+  targetClients: readonly string[];
+  cta: NavLink;
+  nav: readonly NavLink[];
+  legal: readonly NavLink[];
+  services: readonly Service[];
+  credit: NavLink;
+}
+
+export const siteConfig: SiteConfig = {
+  name: "Solution Accountants LLC",
+  url: "https://solutionaccountants.com",
+  tagline: "Park City bookkeeping, tax, and advisory",
+  description:
+    "Our Park City accounting team handles monthly bookkeeping, tax planning, advisory, and payroll for businesses across Summit County and the Greater Salt Lake Area.",
+
+  address: {
+    streetAddress: "[INSERT PARK CITY STREET ADDRESS]",
+    city: "Park City",
+    state: "UT",
+    postalCode: "[INSERT ZIP]",
+    country: "US",
+  },
+  phone: "[INSERT 435/801 PHONE]",
+  email: "hello@solutionaccountants.com",
+  bookingUrl: "[INSERT BOOKING URL]",
+
+  serviceAreas: [
+    "Park City",
+    "Summit County",
+    "Heber City",
+    "Greater Salt Lake Area",
+  ],
+
+  targetClients: [
+    "Small and mid-sized businesses",
+    "Owner-operated companies",
+    "Self-employed professionals",
+  ],
+
+  cta: { label: "Free Tax & Books Review", href: "/free-review" },
+
+  nav: [
+    { label: "Services", href: "/services" },
+    { label: "Industries", href: "/industries" },
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/contact" },
+  ],
+
+  legal: [
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms of Service", href: "/terms-of-service" },
+  ],
+
+  services: [
+    {
+      slug: "bookkeeping",
+      href: "/services/bookkeeping",
+      name: "Monthly Bookkeeping & Financial Reporting",
+      summary:
+        "We keep your books accurate and current, then deliver clear monthly reports you can use to run the business.",
+      deliverables: [
+        "Monthly bank and credit card reconciliations",
+        "Transaction categorization and general ledger maintenance",
+        "Monthly profit and loss, balance sheet, and cash flow statements",
+        "Catch-up and cleanup of prior period books",
+      ],
+    },
+    {
+      slug: "tax-planning-preparation",
+      href: "/services/tax-planning-preparation",
+      name: "Proactive Tax Planning & Preparation",
+      summary:
+        "We plan ahead for federal and Utah taxes during the year, then prepare and file your returns from clean books.",
+      deliverables: [
+        "Federal and Utah business and individual tax returns",
+        "Year-round tax planning and projections",
+        "Quarterly estimated tax calculations",
+        "Entity structure and deduction review",
+      ],
+    },
+    {
+      slug: "business-accounting-advisory",
+      href: "/services/business-accounting-advisory",
+      name: "Business Accounting & Advisory",
+      summary:
+        "We turn your financial data into practical guidance on cash flow, pricing, and growth decisions.",
+      deliverables: [
+        "Cash flow forecasting and budgeting",
+        "Financial performance review meetings",
+        "Key metric tracking and reporting",
+        "Accounting system setup and process improvement",
+      ],
+    },
+    {
+      slug: "payroll-compliance",
+      href: "/services/payroll-compliance",
+      name: "Payroll & Compliance Solutions",
+      summary:
+        "We run payroll on schedule and keep federal and Utah filings on track.",
+      deliverables: [
+        "Payroll processing and direct deposit",
+        "Federal and Utah payroll tax filings",
+        "Year-end W-2 and 1099 preparation",
+        "Utah sales tax filings",
+      ],
+    },
+  ],
+
+  credit: {
+    label: "Website by Metra Networks",
+    href: "https://metranetworks.com",
+  },
+};
+
+/** True while a config value is still an unfilled "[INSERT ...]" placeholder. */
+export function isPlaceholder(value: string): boolean {
+  return value.startsWith("[INSERT");
+}
+
+/** Returns the value, or undefined while it is still a placeholder. */
+export function filled(value: string): string | undefined {
+  return isPlaceholder(value) ? undefined : value;
+}
+
+/** Absolute URL for a site path. The home page has no trailing slash. */
+export function absoluteUrl(path: string): string {
+  return path === "/" ? siteConfig.url : `${siteConfig.url}${path}`;
+}

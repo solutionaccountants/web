@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Contrast ratios are WCAG 2.x values.
+ *
+ * Light surfaces (paper, stone):
+ *   ink #0F172A        17.85 on paper, 17.06 on stone
+ *   muted #475569       7.58 on paper,  7.24 on stone
+ *   accent #047857      5.48 on paper,  5.24 on stone (also white on accent)
+ *   info #1D4ED8        6.70 on paper,  6.41 on stone (also white on info)
+ *
+ * Dark surface (ink): use the on-dark tokens. Accent and info fail on ink.
+ *   on-dark #F8FAFC             17.06 on ink
+ *   on-dark-muted #CBD5E1       12.02 on ink
+ *   on-dark-accent #6EE7B7      11.71 on ink
+ *
+ * line is for decorative borders only, never for text.
+ */
+@theme {
+  --color-ink: #0f172a;
+  --color-paper: #ffffff;
+  --color-stone: #f8fafc;
+  --color-line: #e2e8f0;
+  --color-muted: #475569;
+  --color-accent: #047857;
+  --color-accent-strong: #065f46;
+  --color-info: #1d4ed8;
+  --color-on-dark: #f8fafc;
+  --color-on-dark-muted: #cbd5e1;
+  --color-on-dark-accent: #6ee7b7;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --focus-ring: var(--color-accent);
+  }
+
+  [data-surface="dark"] {
+    --focus-ring: var(--color-on-dark-accent);
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-bold tracking-tight text-balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-5 py-2.5 text-center font-semibold text-paper transition-colors hover:bg-accent-strong;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
