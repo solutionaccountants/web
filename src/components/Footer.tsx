@@ -13,7 +13,7 @@ const linkClass =
   "inline-flex min-h-8 items-center text-on-dark-muted hover:text-on-dark hover:underline";
 
 export function Footer() {
-  const { address, credit } = siteConfig;
+  const { address } = siteConfig;
   const street = filled(address.streetAddress);
   const phone = filled(siteConfig.phone);
   const cityLine = [`${address.city}, ${address.state}`, filled(address.postalCode)]
@@ -90,11 +90,6 @@ export function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <a href={credit.href} rel="noopener" className={linkClass}>
-                {credit.label}
-              </a>
-            </li>
           </ul>
         </div>
       </div>

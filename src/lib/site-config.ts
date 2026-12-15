@@ -46,7 +46,6 @@ export interface SiteConfig {
   nav: readonly NavLink[];
   legal: readonly NavLink[];
   services: readonly Service[];
-  credit: NavLink;
 }
 
 export const siteConfig: SiteConfig = {
@@ -151,11 +150,6 @@ export const siteConfig: SiteConfig = {
       ],
     },
   ],
-
-  credit: {
-    label: "Website by Metra Networks",
-    href: "https://metranetworks.com",
-  },
 };
 
 /**
