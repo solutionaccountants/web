@@ -33,6 +33,8 @@ export interface SiteConfig {
   };
   phone: string;
   email: string;
+  /** Office hours as shown to visitors, for example "Monday to Friday, 9 to 5". */
+  hours: string;
   bookingUrl: string;
   serviceAreas: readonly string[];
   targetClients: readonly string[];
@@ -59,6 +61,7 @@ export const siteConfig: SiteConfig = {
   },
   phone: "[INSERT 435/801 PHONE]",
   email: "hello@solutionaccountants.com",
+  hours: "[INSERT OFFICE HOURS]",
   bookingUrl: "[INSERT BOOKING URL]",
 
   serviceAreas: [
@@ -85,7 +88,7 @@ export const siteConfig: SiteConfig = {
 
   legal: [
     { label: "Privacy Policy", href: "/privacy-policy" },
-    { label: "Terms of Service", href: "/terms-of-service" },
+    { label: "Terms of Service", href: "/terms" },
   ],
 
   services: [
@@ -149,6 +152,18 @@ export const siteConfig: SiteConfig = {
   },
 };
 
+/**
+ * Every public page, once each. The sitemap and llms.txt are built from this,
+ * and `npm run audit:seo` fails if it stops matching the pages in src/app.
+ */
+export const sitePages: readonly NavLink[] = [
+  { label: "Home", href: "/" },
+  siteConfig.cta,
+  ...siteConfig.nav,
+  ...siteConfig.services.map(({ name, href }) => ({ label: name, href })),
+  ...siteConfig.legal,
+];
+
 /** Looks up one of the four core services by slug. Throws on a typo. */
 export function getService(slug: string): Service {
   const service = siteConfig.services.find((item) => item.slug === slug);
@@ -169,4 +184,9 @@ export function filled(value: string): string | undefined {
 /** Absolute URL for a site path. The home page has no trailing slash. */
 export function absoluteUrl(path: string): string {
   return path === "/" ? siteConfig.url : `${siteConfig.url}${path}`;
+}
+
+/** "tel:" link for a phone number as displayed. */
+export function telHref(phone: string): string {
+  return `tel:${phone.replace(/[^\d+]/g, "")}`;
 }

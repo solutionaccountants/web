@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
-import { filled, siteConfig } from "@/lib/site-config";
+import { filled, siteConfig, telHref } from "@/lib/site-config";
 
 // Cached so that reading the clock does not make every page dynamic.
 async function CopyrightYear() {
@@ -30,7 +30,7 @@ export function Footer() {
             <p>{cityLine}</p>
             {phone && (
               <p>
-                <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className={linkClass}>
+                <a href={telHref(phone)} className={linkClass}>
                   {phone}
                 </a>
               </p>

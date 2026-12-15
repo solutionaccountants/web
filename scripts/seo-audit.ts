@@ -6,7 +6,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import ts from "typescript";
-import { isPlaceholder, siteConfig } from "../src/lib/site-config";
+import { absoluteUrl, isPlaceholder, siteConfig, sitePages } from "../src/lib/site-config";
 
 const ROOT = process.cwd();
 const REQUIRED_FILES = [
@@ -31,6 +31,12 @@ const BANNED: [label: string, pattern: RegExp][] = [
   ["cybersecurity", /cyber[\s_-]*security/gi],
   ["managed IT", /\bmanaged[\s_-]+it\b/gi],
   ["IT support", /\bit[\s_-]+support\b/gi],
+];
+
+// Everything else stays a server component, to keep client JavaScript small.
+const CLIENT_COMPONENTS = [
+  "src/components/LeadForm.tsx",
+  "src/components/MobileNav.tsx",
 ];
 
 const errors: string[] = [];
@@ -182,11 +188,45 @@ if (pages.length === 0) errors.push("src/app has no page.tsx files");
 textFiles.forEach(checkText);
 pages.forEach(checkPage);
 
-const { address, phone, bookingUrl } = siteConfig;
+// sitePages feeds the sitemap, llms.txt, and navigation, so it has to match
+// the pages that exist exactly: no dead links and no unlisted pages.
+const routes = pages.map(
+  (file) => file.replace(/^src\/app/, "").replace(/\/page\.tsx$/, "") || "/",
+);
+const listed = sitePages.map((page) => page.href);
+for (const href of listed) {
+  if (!routes.includes(href)) errors.push(`site-config.ts links to ${href}, which has no page`);
+}
+for (const route of routes) {
+  if (!listed.includes(route)) errors.push(`${route} is missing from sitePages in site-config.ts`);
+}
+
+const llms = existsSync(path.join(ROOT, "public/llms.txt"))
+  ? read("public/llms.txt")
+  : "";
+for (const route of routes) {
+  if (!llms.includes(`(${absoluteUrl(route)})`)) {
+    errors.push(`public/llms.txt does not list ${route}. Run npm run generate:llms`);
+  }
+}
+
+for (const file of textFiles.filter((name) => /\.tsx?$/.test(name))) {
+  const text = read(file);
+  // href="/x", href: "/x", and path: "/x", without any #fragment.
+  for (const [, href] of text.matchAll(/\b(?:href=|href: |path: )"(\/[^"#]*)/g)) {
+    if (!routes.includes(href)) errors.push(`${file} links to ${href}, which has no page`);
+  }
+  if (/^\s*["']use client["']/m.test(text) && !CLIENT_COMPONENTS.includes(file)) {
+    errors.push(`${file} should not be a client component`);
+  }
+}
+
+const { address, phone, hours, bookingUrl } = siteConfig;
 const unfilled = [
   address.streetAddress,
   address.postalCode,
   phone,
+  hours,
   bookingUrl,
 ].filter(isPlaceholder);
 if (unfilled.length > 0) {

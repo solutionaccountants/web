@@ -1,7 +1,12 @@
 /** Writes public/llms.txt from src/lib/site-config.ts. */
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { absoluteUrl, filled, siteConfig } from "../src/lib/site-config";
+import {
+  absoluteUrl,
+  filled,
+  siteConfig,
+  sitePages,
+} from "../src/lib/site-config";
 
 const { address, cta, serviceAreas, services, targetClients } = siteConfig;
 
@@ -17,6 +22,7 @@ const location = [
   .join(", ");
 
 const phone = filled(siteConfig.phone);
+const hours = filled(siteConfig.hours);
 const bookingUrl = filled(siteConfig.bookingUrl);
 
 const sections = [
@@ -27,6 +33,7 @@ const sections = [
     `Website: ${siteConfig.url}`,
     `Email: ${siteConfig.email}`,
     ...(phone ? [`Phone: ${phone}`] : []),
+    ...(hours ? [`Hours: ${hours}`] : []),
     ...(bookingUrl ? [`Book a meeting: ${bookingUrl}`] : []),
   ])}`,
   `## Service areas\n\n${bullets(serviceAreas)}`,
@@ -36,7 +43,8 @@ const sections = [
     (service) =>
       `### [${service.name}](${absoluteUrl(service.href)})\n\n${service.summary}\n\n${bullets(service.deliverables)}`,
   ),
-  `## ${cta.label}\n\nRequest a ${cta.label} from our Park City team: ${absoluteUrl(cta.href)}`,
+  `## ${cta.label}\n\nOur Park City team reviews last year's tax return, QuickBooks or Xero ledger health, entity structure, and obvious missed deductions. You receive a written summary to keep whether you hire us or not. There is no cost and no obligation. Request one: ${absoluteUrl(cta.href)}`,
+  `## All pages\n\n${bullets(sitePages.map((page) => `[${page.label}](${absoluteUrl(page.href)})`))}`,
 ];
 
 const content = `${sections.join("\n\n")}\n`;
