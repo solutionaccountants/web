@@ -102,9 +102,10 @@ export default function HomePage() {
     <>
       <section
         data-surface="dark"
-        className="relative isolate overflow-hidden bg-accent-strong text-on-dark"
+        className="relative overflow-hidden bg-accent-strong text-on-dark"
       >
-        {/* Decorative. The overlay keeps hero text above 4.5:1 over the photo. */}
+        {/* Decorative. The file is pre-darkened, and with the overlay that keeps
+            hero text above 4.5:1. Recheck contrast if either one changes. */}
         <Image
           src={heroDesk}
           alt=""
@@ -112,13 +113,14 @@ export default function HomePage() {
           sizes="100vw"
           preload
           placeholder="blur"
-          className="-z-20 object-cover brightness-75"
+          decoding="sync"
+          className="object-cover"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-linear-to-r from-accent-strong/90 to-accent-strong/60 max-lg:bg-accent-strong/80 max-lg:bg-none"
+          className="absolute inset-0 bg-linear-to-r from-accent-strong/50 via-accent-strong/45 to-accent-strong/10 max-lg:bg-accent-strong/45 max-lg:bg-none"
         />
-        <div className="container-page grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-24">
+        <div className="container-page relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-24">
           <div>
             <p className="text-sm font-semibold tracking-wide uppercase">
               {siteConfig.tagline}
