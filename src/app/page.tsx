@@ -1,27 +1,291 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ComparisonCard } from "@/components/visuals/ComparisonCard";
+import { CtaBanner } from "@/components/visuals/CtaBanner";
+import { DiagnosticPreviewCard } from "@/components/visuals/DiagnosticPreviewCard";
+import { FaqSection } from "@/components/visuals/FaqSection";
+import {
+  ArrowRightIcon,
+  BookIcon,
+  CalendarIcon,
+  PinIcon,
+} from "@/components/visuals/icons";
+import { ProcessDiagram } from "@/components/visuals/ProcessDiagram";
+import type { Faq } from "@/lib/schema";
 import { siteConfig } from "@/lib/site-config";
 
+const TITLE = `Park City Accountants for Tax Planning & Bookkeeping | ${siteConfig.name}`;
+const DESCRIPTION =
+  "Year-round bookkeeping and proactive tax planning for Park City and Salt Lake Valley business owners and high earners. Start with a free tax and books review.";
+
 export const metadata: Metadata = {
-  title: { absolute: `Park City Accounting, Tax & Bookkeeping | ${siteConfig.name}` },
-  description: siteConfig.description,
-  alternates: { canonical: "/" },
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: siteConfig.url },
+  openGraph: {
+    type: "website",
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
+
+const TRUST_ITEMS = [
+  {
+    icon: PinIcon,
+    text: "Park City, Summit County, Heber City & Greater Salt Lake Area",
+  },
+  { icon: BookIcon, text: "QuickBooks & Xero support" },
+  { icon: CalendarIcon, text: "Year-round proactive service" },
+] as const;
+
+const INDUSTRIES = [
+  {
+    name: "Hospitality & Short-Term Rentals",
+    description:
+      "Seasonal revenue, platform payouts, and lodging and sales tax filings, organized so owners see what each property earns.",
+    link: "See how we support hospitality and rentals",
+  },
+  {
+    name: "Real Estate & Construction",
+    description:
+      "Job costing, progress billing, and entity planning for builders, investors, and agents working across many projects.",
+    link: "See how we support real estate and construction",
+  },
+  {
+    name: "Local Service Businesses",
+    description:
+      "Clean monthly books, payroll, and estimated tax planning for the shops, studios, and trades that keep the valley running.",
+    link: "See how we support local service businesses",
+  },
+  {
+    name: "High-Earning Individuals",
+    description:
+      "Proactive federal and Utah tax planning for executives, self-employed professionals, and investors with more than one income source.",
+    link: "See how we support high-earning individuals",
+  },
+] as const;
+
+const FAQS: readonly Faq[] = [
+  {
+    question: "Can I switch accountants in the middle of the year?",
+    answer:
+      "Yes. You do not need to wait for January. We review your prior-year return and your current books, catch up anything that has fallen behind, and take over from where you are today. Switching mid-year is often the best time, because there are still months left to plan your taxes and change the outcome.",
+  },
+  {
+    question: "What is included in the Free Tax & Books Review?",
+    answer:
+      "We inspect four areas: your prior-year return, your entity structure including S-Corp efficiency, the reconciliation health of your QuickBooks or Xero file, and whether your Utah quarterly tax payments match your actual profit. You receive a plain-English summary of what we found and what we recommend. The review is free and carries no obligation.",
+  },
+  {
+    question: "Do you support both QuickBooks and Xero?",
+    answer:
+      "Yes. We work in whichever platform you already use, and we can help you set up or move to the one that fits your business. Either way, we reconcile your accounts monthly so your reports stay current and your tax return is built from clean books.",
+  },
+  {
+    question: "Can an S-Corp really save me money on taxes?",
+    answer:
+      "For many profitable owner-operated businesses it can, because part of your earnings may be taxed as distributions instead of payroll. It is not right for everyone: you must pay yourself a reasonable salary, and payroll and filing add cost. We model your numbers during the review so you can see whether an S-Corp election is worth it before you decide.",
+  },
+  {
+    question: "Do you work with Park City and Salt Lake Valley businesses?",
+    answer:
+      "Yes. Our team is based in Park City and serves Summit County, Heber City, and the Greater Salt Lake Area. We understand the seasonal income, short-term rental activity, and project-based work common across the region, and we handle both federal and Utah filings.",
+  },
+];
 
 export default function HomePage() {
   return (
-    <section className="bg-stone">
-      <div className="container-page py-20 sm:py-28">
-        <h1 className="max-w-3xl text-4xl sm:text-5xl">
-          Accounting, tax, and bookkeeping for Park City businesses
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg text-muted">
-          {siteConfig.description}
-        </p>
-        <Link href={siteConfig.cta.href} className="btn-primary mt-8">
-          {siteConfig.cta.label}
-        </Link>
-      </div>
-    </section>
+    <>
+      <section className="bg-stone">
+        <div className="container-page grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-24">
+          <div>
+            <p className="text-sm font-semibold tracking-wide text-accent uppercase">
+              {siteConfig.tagline}
+            </p>
+            <h1 className="mt-4 text-4xl sm:text-5xl">
+              Year-round accounting and tax planning for Park City and Salt Lake
+              Valley business owners
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-muted">
+              We keep your books current and plan your taxes during the year, so
+              you stop guessing what you owe. Our team works with business
+              owners and high-earning individuals who want clear numbers and a
+              plan, not a surprise in April.
+            </p>
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <Link href={siteConfig.cta.href} className="btn-primary">
+                Book Your Free Tax &amp; Books Review
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-accent"
+              >
+                Explore Services
+                <ArrowRightIcon />
+              </Link>
+            </div>
+          </div>
+          <DiagnosticPreviewCard />
+        </div>
+      </section>
+
+      <section aria-label="Where and how we work" className="bg-ink">
+        <div data-surface="dark" className="container-page py-6">
+          <ul className="grid gap-4 text-on-dark lg:grid-cols-3 lg:gap-8">
+            {TRUST_ITEMS.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-3 font-medium">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-on-dark/10 text-on-dark-accent">
+                  <Icon className="size-5" />
+                </span>
+                {text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="services-heading" className="bg-paper">
+        <div className="container-page py-16 sm:py-20">
+          <div className="max-w-2xl">
+            <h2 id="services-heading" className="text-3xl sm:text-4xl">
+              Four services that cover your books, taxes, and growth
+            </h2>
+            <p className="mt-4 text-lg text-muted">
+              Every engagement starts with clean books and a tax plan. From
+              there, we add the support your business needs.
+            </p>
+          </div>
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+            {siteConfig.services.map((service) => (
+              <li
+                key={service.slug}
+                className="group relative flex flex-col rounded-2xl border border-line bg-paper p-6 transition-shadow focus-within:shadow-lg hover:shadow-lg sm:p-8"
+              >
+                <h3 className="text-xl">
+                  <Link
+                    href={service.href}
+                    className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-offset-8"
+                  >
+                    {service.name}
+                  </Link>
+                </h3>
+                <p className="mt-3 text-muted">{service.summary}</p>
+                <ul className="mt-5 space-y-2 text-sm text-ink">
+                  {service.deliverables.slice(0, 3).map((item) => (
+                    <li key={item} className="flex gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 size-1.5 shrink-0 rounded-full bg-accent"
+                      />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <span
+                  aria-hidden="true"
+                  className="mt-6 inline-flex items-center gap-2 font-semibold text-accent group-hover:text-accent-strong"
+                >
+                  Learn more
+                  <ArrowRightIcon />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="industries-heading" className="bg-stone">
+        <div className="container-page py-16 sm:py-20">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <h2 id="industries-heading" className="text-3xl sm:text-4xl">
+                Who we serve across Park City and the Salt Lake Valley
+              </h2>
+              <p className="mt-4 text-lg text-muted">
+                We focus on the kinds of businesses and households that make
+                this region work.
+              </p>
+            </div>
+            <Link
+              href="/industries"
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 font-semibold text-accent underline decoration-2 underline-offset-4 hover:text-accent-strong"
+            >
+              View all industries
+              <ArrowRightIcon />
+            </Link>
+          </div>
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {INDUSTRIES.map((industry) => (
+              <li
+                key={industry.name}
+                className="group relative flex flex-col rounded-2xl border border-line bg-paper p-6 transition-shadow focus-within:shadow-lg hover:shadow-lg"
+              >
+                <h3 className="text-lg">{industry.name}</h3>
+                <p className="mt-3 flex-1 text-muted">{industry.description}</p>
+                <Link
+                  href="/industries"
+                  className="mt-5 inline-flex items-center gap-2 font-semibold text-accent after:absolute after:inset-0 after:content-[''] group-hover:text-accent-strong focus-visible:outline-offset-8"
+                >
+                  {industry.link}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="switch-heading" className="bg-paper">
+        <div className="container-page py-16 sm:py-20">
+          <div className="max-w-2xl">
+            <h2 id="switch-heading" className="text-3xl sm:text-4xl">
+              Why business owners switch to year-round accounting
+            </h2>
+            <p className="mt-4 text-lg text-muted">
+              Filing once a year tells you what already happened. Working with
+              us all year lets you change what happens next.
+            </p>
+          </div>
+          <div className="mt-10">
+            <ComparisonCard />
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="process-heading" className="bg-stone">
+        <div className="container-page py-16 sm:py-20">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 id="process-heading" className="text-3xl sm:text-4xl">
+              How switching works without the headache
+            </h2>
+            <p className="mt-4 text-lg text-muted">
+              Three clear steps, in plain English, with no surprises about scope
+              or cost.
+            </p>
+          </div>
+          <div className="mt-12">
+            <ProcessDiagram />
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-heading" className="bg-paper">
+        <div className="container-page py-16 sm:py-20">
+          <div className="mx-auto max-w-3xl">
+            <h2 id="faq-heading" className="text-3xl sm:text-4xl">
+              Questions Park City business owners ask us
+            </h2>
+            <p className="mt-4 mb-10 text-lg text-muted">
+              Straight answers to the questions we hear most before someone
+              switches accountants.
+            </p>
+            <FaqSection faqs={FAQS} />
+          </div>
+        </div>
+      </section>
+
+      <CtaBanner />
+    </>
   );
 }
