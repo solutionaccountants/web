@@ -111,6 +111,7 @@ export default function HomePage() {
           fill
           sizes="100vw"
           preload
+          placeholder="blur"
           className="-z-20 object-cover brightness-75"
         />
         <div
