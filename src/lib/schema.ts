@@ -37,6 +37,7 @@ export function accountingServiceSchema(): WithContext<AccountingService> {
     description: siteConfig.description,
     email: siteConfig.email,
     telephone: filled(siteConfig.phone),
+    openingHours: siteConfig.openingHours,
     hasMap: siteConfig.googleProfileUrl,
     sameAs: [siteConfig.googleProfileUrl],
     address: {

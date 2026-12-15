@@ -35,6 +35,8 @@ export interface SiteConfig {
   email: string;
   /** Office hours as shown to visitors, for example "Monday to Friday, 9 to 5". */
   hours: string;
+  /** The same hours in schema.org format, for the JSON-LD. Change both together. */
+  openingHours: string;
   bookingUrl: string;
   /** Google Business Profile, used for directions and in the JSON-LD. */
   googleProfileUrl: string;
@@ -63,7 +65,8 @@ export const siteConfig: SiteConfig = {
   },
   phone: "(435) 625-3200",
   email: "info@solutionaccountants.com",
-  hours: "[INSERT OFFICE HOURS]",
+  hours: "Monday to Friday, 8 AM to 6 PM",
+  openingHours: "Mo-Fr 08:00-18:00",
   bookingUrl: "https://calendly.com/solution-accountants/30min",
   googleProfileUrl: "https://maps.app.goo.gl/4tgGmC3yaEP7fCys8",
 
