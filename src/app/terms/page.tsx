@@ -47,7 +47,7 @@ const SECTIONS: readonly LegalSection[] = [
   },
   {
     id: "free-review",
-    heading: "Free Tax & Books Review",
+    heading: "Free Tax and Books Review",
     paragraphs: [
       "The free review is a limited, high-level look at the information you choose to share. It is not an audit, a tax return, or a formal opinion, and it may not find every error or opportunity. It carries no cost and no obligation. We may decline or reschedule a request.",
     ],

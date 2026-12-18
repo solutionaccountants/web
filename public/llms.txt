@@ -1,6 +1,6 @@
 # Solution Accountants LLC
 
-> Our Park City accounting team handles monthly bookkeeping, tax planning, advisory, and payroll for businesses across Summit County and the Greater Salt Lake Area.
+> Our Park City, Utah accounting team handles monthly bookkeeping, tax planning, advisory, and payroll for businesses across Summit County, the Wasatch Back, and the Salt Lake Valley.
 
 ## Location and contact
 
@@ -15,9 +15,15 @@
 ## Service areas
 
 - Park City
-- Summit County
+- Kimball Junction
+- Snyderville
+- Deer Valley
 - Heber City
-- Greater Salt Lake Area
+- Summit County
+- Salt Lake City
+- Draper
+- Lehi
+- Salt Lake Valley
 
 ## Who we serve
 
@@ -108,9 +114,9 @@ One flat monthly fee, set by transaction volume, number of accounts, and number 
 
 ### Bookkeeping Cleanup & Catch-Up
 
-A fixed-scope project to bring your books current, quoted upfront after the Free Tax & Books Review.
+A fixed-scope project to bring your books current, quoted upfront after the Free Tax and Books Review.
 
-- Fixed-Scope Cleanup Project: starting at $1,250 one-time. Quoted upfront after the Free Tax & Books Review. Best for: Businesses 3 to 18 months behind on QuickBooks or Xero.
+- Fixed-Scope Cleanup Project: starting at $1,250 one-time. Quoted upfront after the Free Tax and Books Review. Best for: Businesses 3 to 18 months behind on QuickBooks or Xero.
 
 ### Proactive Tax & Advisory Bundles
 
@@ -119,14 +125,14 @@ Planning and preparation priced together, so asking a question before a decision
 - Business Tax + Planning: starting at $350/mo. Or one annual flat fee. Best for: S-Corps, partnerships, and LLCs that want a plan before year end.
 - Complex Individual & Multi-State Tax: starting at $1,200/year. Flat annual fee, quoted by complexity. Best for: Founders, executives, and investors with more than a W-2.
 
-## Free Tax & Books Review
+## Free Tax and Books Review
 
 Our Park City team reviews last year's tax return, QuickBooks or Xero ledger health, entity structure, and obvious missed deductions. You receive a written summary to keep whether you hire us or not. There is no cost and no obligation. Request one: https://solutionaccountants.com/free-review
 
 ## All pages
 
 - [Home](https://solutionaccountants.com)
-- [Free Tax & Books Review](https://solutionaccountants.com/free-review)
+- [Free Tax and Books Review](https://solutionaccountants.com/free-review)
 - [Services](https://solutionaccountants.com/services)
 - [Pricing](https://solutionaccountants.com/pricing)
 - [Industries](https://solutionaccountants.com/industries)

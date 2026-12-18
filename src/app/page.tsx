@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 const TRUST_ITEMS = [
   {
     icon: PinIcon,
-    text: "Park City, Summit County, Heber City & Greater Salt Lake Area",
+    text: "Park City, Summit County, Heber City & Salt Lake Valley",
   },
   { icon: BookIcon, text: "QuickBooks & Xero support" },
   { icon: CalendarIcon, text: "Year-round proactive service" },
@@ -76,7 +76,7 @@ const FAQS: readonly Faq[] = [
       "Yes. You do not need to wait for January. We review your prior-year return and your current books, catch up anything that has fallen behind, and take over from where you are today. Switching mid-year is often the best time, because there are still months left to plan your taxes and change the outcome.",
   },
   {
-    question: "What is included in the Free Tax & Books Review?",
+    question: "What is included in the Free Tax and Books Review?",
     answer:
       "We inspect four areas: your prior-year return, your entity structure including S-Corp efficiency, the reconciliation health of your QuickBooks or Xero file, and whether your estimated tax payments match your actual profit. You receive a plain-English summary of what we found and what we recommend. The review is free and carries no obligation.",
   },
@@ -93,7 +93,7 @@ const FAQS: readonly Faq[] = [
   {
     question: "Do you work with Park City and Salt Lake Valley businesses?",
     answer:
-      "Yes. Our team is based in Park City and serves Summit County, Heber City, and the Greater Salt Lake Area. We understand the seasonal income, short-term rental activity, and project-based work common across the region, and we handle both federal and Utah filings.",
+      "Yes. Our team is based in Park City and serves Summit County, Heber City, and the Salt Lake Valley. We understand the seasonal income, short-term rental activity, and project-based work common across the region, and we handle both federal and Utah filings.",
   },
 ];
 

@@ -14,7 +14,7 @@ interface CtaBannerProps {
 export function CtaBanner({
   title = "Find out where your taxes and books really stand",
   description = "Our Park City team inspects your prior-year return and current books, then walks you through the results in plain English. There is no cost and no obligation.",
-  label = "Book Your Free Tax & Books Review",
+  label = "Book Your Free Tax and Books Review",
   href = siteConfig.cta.href,
 }: CtaBannerProps) {
   return (

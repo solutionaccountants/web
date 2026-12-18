@@ -15,31 +15,49 @@ import {
 const CONTEXT = "https://schema.org";
 const BUSINESS_ID = `${siteConfig.url}/#business`;
 
-const areaServed = siteConfig.serviceAreas.map((name) => ({
-  "@type": "Place" as const,
-  name: `${name}, ${siteConfig.address.state}`,
+const areaServed = siteConfig.areaServed.map((area) => ({
+  "@type": area.type,
+  name: `${area.name}, ${siteConfig.address.state}`,
 }));
 
+const geo = {
+  "@type": "GeoCoordinates" as const,
+  latitude: siteConfig.geo.latitude,
+  longitude: siteConfig.geo.longitude,
+};
+
 /**
- * The firm itself. AccountingService is a schema.org subtype of LocalBusiness,
- * so this one node covers both.
+ * A JSON-LD node with more than one @type. schema-dts types allow only one,
+ * so the node is checked as its first type and then given the full list.
  */
-export function accountingServiceSchema(): WithContext<AccountingService> {
+export type MultiTypeNode = Omit<WithContext<AccountingService>, "@type"> & {
+  "@type": readonly string[];
+};
+
+/**
+ * The firm itself, typed as both AccountingService and LocalBusiness. Both are
+ * schema.org subtypes of Organization, so this node is also the firm's
+ * Organization entity, and articles point at it by @id.
+ */
+export function accountingServiceSchema(): MultiTypeNode {
   const { address } = siteConfig;
 
-  return {
+  const node: WithContext<AccountingService> = {
     "@context": CONTEXT,
     "@type": "AccountingService",
     "@id": BUSINESS_ID,
     name: siteConfig.name,
+    legalName: siteConfig.name,
     url: siteConfig.url,
     logo: absoluteUrl("/logo.png"),
+    image: absoluteUrl("/logo.png"),
     description: siteConfig.description,
+    disambiguatingDescription: `${siteConfig.name} is a bookkeeping, tax, and advisory firm at ${address.streetAddress}, ${address.city}, Utah, in the United States.`,
     email: siteConfig.email,
     telephone: siteConfig.phoneSchema,
     openingHours: siteConfig.openingHours,
     hasMap: siteConfig.googleBusinessProfileUrl,
-    sameAs: [siteConfig.googleBusinessProfileUrl],
+    sameAs: [...siteConfig.sameAs],
     address: {
       "@type": "PostalAddress",
       streetAddress: address.streetAddress,
@@ -48,6 +66,7 @@ export function accountingServiceSchema(): WithContext<AccountingService> {
       postalCode: address.postalCode,
       addressCountry: address.country,
     },
+    geo,
     areaServed,
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -62,6 +81,8 @@ export function accountingServiceSchema(): WithContext<AccountingService> {
       })),
     },
   };
+
+  return { ...node, "@type": ["AccountingService", "LocalBusiness"] };
 }
 
 export function serviceSchema(service: Service): WithContext<ServiceSchema> {
@@ -156,6 +177,7 @@ export function locationSchema(
       postalCode: address.postalCode,
       addressCountry: address.country,
     },
+    geo,
     areaServed: input.areas.map((area) => ({
       "@type": area.type ?? "City",
       name: `${area.name}, ${address.state}`,

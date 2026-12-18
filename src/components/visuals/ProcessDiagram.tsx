@@ -6,7 +6,7 @@ interface Step {
 
 const STEPS: readonly Step[] = [
   {
-    title: "Free Tax & Books Review",
+    title: "Free Tax and Books Review",
     description:
       "We inspect your prior-year return and your current books, then explain what we find in plain English.",
     outputs: ["Prior-year return check", "Books health snapshot"],

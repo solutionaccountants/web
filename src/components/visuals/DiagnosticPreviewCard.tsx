@@ -62,7 +62,7 @@ const CHECKS: readonly Check[] = [
   },
 ];
 
-/** A static, illustrative scorecard of what the Free Tax & Books Review inspects. */
+/** A static, illustrative scorecard of what the Free Tax and Books Review inspects. */
 export function DiagnosticPreviewCard() {
   const flagged = CHECKS.filter((check) => check.status !== "on-track").length;
 

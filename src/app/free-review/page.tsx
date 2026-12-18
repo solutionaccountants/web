@@ -11,7 +11,7 @@ import type { Faq } from "@/lib/schema";
 import { absoluteUrl, siteConfig } from "@/lib/site-config";
 
 const PATH = siteConfig.cta.href;
-const TITLE = "Free Tax & Books Review in Park City";
+const TITLE = "Free Tax and Books Review in Park City";
 const DESCRIPTION =
   "Our Park City team reviews last year's tax return, your QuickBooks or Xero file, and your entity structure, then gives you a written summary to keep. Free.";
 
@@ -96,9 +96,9 @@ export default function FreeReviewPage() {
       <PageHero
         trail={[{ name: siteConfig.cta.label, path: PATH }]}
         eyebrow="Prior-Year Tax Return & Books Diagnostic"
-        title="Free Tax & Books Review for Park City business owners"
+        title="Free Tax and Books Review for Park City business owners"
         intro="Find out what last year's return and your current books are really telling you. We do the checking, explain it in plain English, and leave you with a written summary."
-        answerQuestion="What is the Free Tax & Books Review?"
+        answerQuestion="What is the Free Tax and Books Review?"
         answer="It is a no-cost diagnostic from our Park City accounting team. We review last year's tax return, the health of your QuickBooks or Xero ledger, your entity structure, and obvious missed deductions. You receive a concise written summary that you keep whether you hire us or not."
         cta={BOOKING}
         secondaryCta={{ label: "Send us a request instead", href: "#request" }}

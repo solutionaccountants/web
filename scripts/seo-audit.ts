@@ -1,12 +1,14 @@
 /**
- * Scans src/ and public/llms.txt and exits non-zero on any violation.
+ * Scans src/ and public/ and exits non-zero on any violation. The punctuation
+ * rule also covers scripts/ and next.config.ts. This file is skipped, since it
+ * has to spell out what it looks for.
  * Pages are parsed with the TypeScript compiler, so comments and strings that
  * merely mention an <h1> or a metadata field do not affect the result.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import ts from "typescript";
-import { absoluteUrl, siteConfig, sitePages } from "../src/lib/site-config";
+import { absoluteUrl, sitePages } from "../src/lib/site-config";
 
 const ROOT = process.cwd();
 const REQUIRED_FILES = [
@@ -17,20 +19,37 @@ const REQUIRED_FILES = [
 const REQUIRED_METADATA = ["title", "description", "alternates.canonical"];
 const TEXT_FILE = /\.(tsx?|jsx?|mjs|cjs|css|mdx?|json|txt|svg|html)$/;
 
-// The literal character, plus escapes that render as one.
+// The literal characters, plus escapes that render as one.
 const EM_DASH = /\u2014|&mdash;|&#8212;|&#x2014;|\\u2014|\\u\{2014\}/gi;
+const EN_DASH = /\u2013|&ndash;|&#8211;|&#x2013;|\\u2013|\\u\{2013\}/gi;
 
-// These terms may appear here only: this is the list the audit enforces.
-// Word boundaries on the last two keep phrases like "audit support" legal.
+// A double hyphen used as a dash in prose: "word-{2}word" or "word -{2} word".
+// CSS custom properties ("-{2}brand", "var(-{2}brand)") start after a space,
+// quote, or bracket and run straight into a letter, so they pass.
+const DOUBLE_HYPHEN = /(?<![\s(\[{"'`:,])-{2}|-{2}(?![a-zA-Z])/g;
+
+const PUNCTUATION: [label: string, pattern: RegExp][] = [
+  ["an em-dash", EM_DASH],
+  ["an en-dash", EN_DASH],
+  ["a double hyphen", DOUBLE_HYPHEN],
+];
+
+// The firm serves Park City, Utah, only, and offers accounting only. These
+// terms may appear here and as legacy redirect sources in next.config.ts.
+// Word boundaries on the "it" terms keep phrases like "audit support" legal.
 const BANNED: [label: string, pattern: RegExp][] = [
   ["Texas", /texas/gi],
+  ["Austin", /\baustin\b/gi],
   ["McKinney", /mckinney/gi],
   ["Frisco", /frisco/gi],
   ["Dallas", /dallas/gi],
   ["Collin County", /collin[\s_-]*county/gi],
   ["cybersecurity", /cyber[\s_-]*security/gi],
+  ["Metra Networks", /metra[\s_-]*networks/gi],
   ["managed IT", /\bmanaged[\s_-]+it\b/gi],
+  ["IT services", /\bit[\s_-]+services?\b/gi],
   ["IT support", /\bit[\s_-]+support\b/gi],
+  ["networking", /\bnetworking\b/gi],
 ];
 
 // Everything else stays a server component, to keep client JavaScript small.
@@ -57,17 +76,25 @@ function walk(dir: string): string[] {
 
 const read = (file: string) => readFileSync(path.join(ROOT, file), "utf8");
 
+const lineOf = (text: string, index: number) =>
+  text.slice(0, index).split("\n").length;
+
+function checkPunctuation(file: string) {
+  const text = read(file);
+  for (const [label, pattern] of PUNCTUATION) {
+    for (const match of text.matchAll(pattern)) {
+      errors.push(`${file}:${lineOf(text, match.index)} contains ${label}`);
+    }
+  }
+}
+
 function checkText(file: string) {
   const text = read(file);
-  const lineOf = (index: number) => text.slice(0, index).split("\n").length;
-
-  for (const match of text.matchAll(EM_DASH)) {
-    errors.push(`${file}:${lineOf(match.index)} contains an em-dash`);
-  }
+  checkPunctuation(file);
   for (const [label, pattern] of BANNED) {
     for (const match of text.matchAll(pattern)) {
       errors.push(
-        `${file}:${lineOf(match.index)} contains banned keyword "${label}"`,
+        `${file}:${lineOf(text, match.index)} contains banned keyword "${label}"`,
       );
     }
   }
@@ -175,10 +202,15 @@ function checkPage(file: string) {
   }
 }
 
-const textFiles = walk("src").filter((file) => TEXT_FILE.test(file));
-if (existsSync(path.join(ROOT, "public/llms.txt"))) {
-  textFiles.push("public/llms.txt");
-}
+const textFiles = [...walk("src"), ...walk("public")].filter((file) =>
+  TEXT_FILE.test(file),
+);
+const tooling = [...walk("scripts"), "next.config.ts"].filter(
+  (file) =>
+    TEXT_FILE.test(file) &&
+    file !== "scripts/seo-audit.ts" &&
+    existsSync(path.join(ROOT, file)),
+);
 const pages = textFiles.filter((file) => /^src\/app\/(.+\/)?page\.tsx$/.test(file));
 
 for (const file of REQUIRED_FILES) {
@@ -186,6 +218,7 @@ for (const file of REQUIRED_FILES) {
 }
 if (pages.length === 0) errors.push("src/app has no page.tsx files");
 textFiles.forEach(checkText);
+tooling.forEach(checkPunctuation);
 pages.forEach(checkPage);
 
 // sitePages feeds the sitemap, llms.txt, and navigation, so it has to match
@@ -242,5 +275,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `SEO audit passed: ${textFiles.length} files and ${pages.length} page(s) checked, 0 errors.`,
+  `SEO audit passed: ${textFiles.length + tooling.length} files and ${pages.length} page(s) checked, 0 errors.`,
 );

@@ -98,7 +98,7 @@ const FAQS: readonly Faq[] = [
   },
   {
     question: "Is the cleanup fee fixed before work starts?",
-    answer: `Yes. Cleanup projects start at ${startingPrice} as a one-time fee. After the Free Tax & Books Review, we quote a fixed project fee for a written scope, and work begins only when you approve it. If we uncover something outside that scope, we stop and agree on it with you first.`,
+    answer: `Yes. Cleanup projects start at ${startingPrice} as a one-time fee. After the Free Tax and Books Review, we quote a fixed project fee for a written scope, and work begins only when you approve it. If we uncover something outside that scope, we stop and agree on it with you first.`,
   },
 ];
 

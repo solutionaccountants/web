@@ -262,7 +262,7 @@ export default function UtahBusinessTaxGuidePage() {
         intro="Clear answers to the Utah tax and bookkeeping questions Park City and Salt Lake business owners ask us most, with the numbers and dates to act on."
         answerQuestion="What should a Utah business owner know for 2026?"
         answer={`Utah taxes income at a flat ${RATE}. S-Corps and partnerships can elect to pay that tax at the entity level through the PTET election by December 31. An S-Corp election tends to save self-employment tax once net profit is consistently near $80,000 to $100,000, and federal estimated payments are due April 15, June 15, September 15, and January 15.`}
-        cta={{ label: "Book Your Free Tax & Books Review", href: "/free-review" }}
+        cta={{ label: "Book Your Free Tax and Books Review", href: "/free-review" }}
       />
 
       <Section

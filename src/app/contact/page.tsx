@@ -48,7 +48,7 @@ export default function ContactPage() {
         title="Contact our Park City accounting team"
         intro="Ask a question, tell us what you need help with, or start with a free review. A member of our team will follow up with you."
         answerQuestion="How can you reach Solution Accountants?"
-        answer={`Send a message with the form on this page or email ${email}, or call ${phone}. Our team is based in Park City, Utah, and works with clients in Summit County, Heber City, and the Greater Salt Lake Area.`}
+        answer={`Send a message with the form on this page or email ${email}, or call ${phone}. Our team is based in Park City, Utah, and works with clients in Summit County, Heber City, and the Salt Lake Valley.`}
         cta={{ label: "Send Us a Message", href: "#message" }}
         secondaryCta={{ label: siteConfig.cta.label, href: siteConfig.cta.href }}
       />

@@ -6,6 +6,48 @@ const nextConfig: NextConfig = {
   // The managed AGENTS.md rules block contains em-dashes, which this repo bans.
   agentRules: false,
   poweredByHeader: false,
+  // URLs never end in a slash. The built-in slash redirect is a 308 that runs
+  // before ours, which would chain "/about-us/" through "/about-us" to
+  // "/about". The rules below handle slashes instead, in one 301 hop.
+  trailingSlash: false,
+  skipTrailingSlashRedirect: true,
+  async redirects() {
+    // Paths from the retired WordPress site that are still indexed. They are
+    // kept only as redirect sources, so old links land on a live page.
+    // ":path*" also matches zero segments, so "/old" and "/old/a/b" both match.
+    const legacy: [source: string, destination: string][] = [
+      ["/about-us", "/about"],
+      ["/contact-us", "/contact"],
+      ["/mckinney/:path*", "/"],
+      ["/frisco/:path*", "/"],
+      ["/it-services/:path*", "/services"],
+      ["/bookkeeping-services", "/services/bookkeeping"],
+      ["/tax-services", "/services/tax-planning-preparation"],
+    ];
+    return [
+      // One canonical host: https://solutionaccountants.com. Vercel already
+      // upgrades http to https before a request reaches this app.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.solutionaccountants.com" }],
+        destination: "https://solutionaccountants.com/:path*",
+        statusCode: 301,
+      },
+      ...legacy.flatMap(([source, destination]) =>
+        [source, `${source}/`].map((from) => ({
+          source: from,
+          destination,
+          statusCode: 301 as const,
+        })),
+      ),
+      // Any other path with a trailing slash goes to the same path without it.
+      {
+        source: "/:path+/",
+        destination: "/:path+",
+        statusCode: 301,
+      },
+    ];
+  },
   async headers() {
     return [
       {

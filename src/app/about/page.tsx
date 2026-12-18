@@ -56,7 +56,7 @@ export default function AboutPage() {
         title="A Park City accounting team that works with you all year"
         intro="We built our firm around a simple idea: business owners deserve to know where they stand every month, not once a year."
         answerQuestion="Who is Solution Accountants?"
-        answer="Solution Accountants LLC is an accounting firm based in Park City, Utah. Our team provides monthly bookkeeping, proactive tax planning and preparation, business advisory, and payroll for business owners and high-earning individuals in Park City, Summit County, Heber City, and the Greater Salt Lake Area."
+        answer="Solution Accountants LLC is an accounting firm based in Park City, Utah. Our team provides monthly bookkeeping, proactive tax planning and preparation, business advisory, and payroll for business owners and high-earning individuals in Park City, Summit County, Heber City, and the Salt Lake Valley."
         secondaryCta={{ label: "Contact our team", href: "/contact" }}
       />
 
@@ -144,7 +144,7 @@ export default function AboutPage() {
 
       <CtaBanner
         title="See how we work before you commit to anything"
-        description="Our Free Tax & Books Review shows you what we look for and how we explain it. You keep the written summary whether you hire us or not."
+        description="Our Free Tax and Books Review shows you what we look for and how we explain it. You keep the written summary whether you hire us or not."
       />
     </>
   );

@@ -72,8 +72,10 @@ const sections = [
 
 const content = `${sections.join("\n\n")}\n`;
 
-if (content.includes("\u2014")) {
-  console.error("llms.txt not written: site-config.ts contains an em-dash.");
+// Em-dash and en-dash, by code point, so this file contains neither.
+const DASHES = [0x2014, 0x2013].map((code) => String.fromCharCode(code));
+if (DASHES.some((dash) => content.includes(dash))) {
+  console.error("llms.txt not written: site-config.ts contains a dash character.");
   process.exit(1);
 }
 

@@ -118,7 +118,7 @@ const FAQS: readonly Faq[] = [
   {
     question: "Which Park City neighborhoods and Summit County towns do you serve?",
     answer:
-      "Our office is in Park City, and we serve clients in Old Town, Park Meadows, Prospector, Kimball Junction, the Snyderville Basin, Pinebrook, Jeremy Ranch, Summit Park, Deer Valley, Empire Pass, Kamas, Oakley, and Coalville. Books live in cloud accounting, so we work the same way anywhere in Summit County, and we also serve Heber City and the Greater Salt Lake Area.",
+      "Our office is in Park City, and we serve clients in Old Town, Park Meadows, Prospector, Kimball Junction, the Snyderville Basin, Pinebrook, Jeremy Ranch, Summit Park, Deer Valley, Empire Pass, Kamas, Oakley, and Coalville. Books live in cloud accounting, so we work the same way anywhere in Summit County, and we also serve Heber City and the Salt Lake Valley.",
   },
   {
     question: "How do you handle cash flow for a seasonal Park City business?",
@@ -138,7 +138,7 @@ const FAQS: readonly Faq[] = [
   {
     question: "What does a Park City accounting engagement cost?",
     answer:
-      "We charge flat fees agreed in writing before work starts, and our pricing page lists the starting points for monthly bookkeeping, cleanup projects, and tax planning. The Free Tax & Books Review shows what a fair fee looks like for your situation before you commit to anything.",
+      "We charge flat fees agreed in writing before work starts, and our pricing page lists the starting points for monthly bookkeeping, cleanup projects, and tax planning. The Free Tax and Books Review shows what a fair fee looks like for your situation before you commit to anything.",
   },
 ];
 

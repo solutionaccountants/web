@@ -99,7 +99,7 @@ const FAQS: readonly Faq[] = [
   },
   {
     question: "How is cleanup priced before monthly service starts?",
-    answer: `Cleanup is a separate one-time project starting at ${price("cleanup-project").replace(" one-time", "")}. After the Free Tax & Books Review, we quote a fixed fee based on how many months and accounts are behind. Once the books are current, you move to a flat monthly fee, so old problems never inflate your ongoing price.`,
+    answer: `Cleanup is a separate one-time project starting at ${price("cleanup-project").replace(" one-time", "")}. After the Free Tax and Books Review, we quote a fixed fee based on how many months and accounts are behind. Once the books are current, you move to a flat monthly fee, so old problems never inflate your ongoing price.`,
   },
   {
     question: "Can we bundle bookkeeping and tax with one firm?",

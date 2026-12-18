@@ -39,7 +39,7 @@ export function PageHero({
   intro,
   answerQuestion,
   answer,
-  cta = { label: "Book Your Free Tax & Books Review", href: siteConfig.cta.href },
+  cta = { label: "Book Your Free Tax and Books Review", href: siteConfig.cta.href },
   secondaryCta,
 }: PageHeroProps) {
   const crumbs = [HOME, ...trail];

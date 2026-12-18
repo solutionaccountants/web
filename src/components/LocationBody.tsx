@@ -103,7 +103,7 @@ export function LocationBody({
             <h3 className="mb-5 text-xl">{signalsTitle}</h3>
             <ItemList items={signals} variant="dot" />
             <Link href={siteConfig.cta.href} className="btn-primary mt-8 w-full">
-              Get Your Free Tax & Books Review
+              Get Your Free Tax and Books Review
             </Link>
           </div>
         }

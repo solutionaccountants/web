@@ -67,7 +67,14 @@ export interface Resource {
   summary: string;
 }
 
+/** A place named in the JSON-LD areaServed list. */
+export interface ServedArea {
+  name: string;
+  type: "City" | "AdministrativeArea";
+}
+
 export interface SiteConfig {
+  /** Legal name, used everywhere the firm is named. */
   name: string;
   url: string;
   tagline: string;
@@ -79,6 +86,8 @@ export interface SiteConfig {
     postalCode: string;
     country: string;
   };
+  /** Office coordinates, taken from the Google Business Profile pin. */
+  geo: { latitude: number; longitude: number };
   phone: string;
   /** "tel:" link for the phone number. */
   phoneHref: string;
@@ -92,7 +101,16 @@ export interface SiteConfig {
   bookingUrl: string;
   /** Google Business Profile, used for directions and in the JSON-LD. */
   googleBusinessProfileUrl: string;
+  /**
+   * Official profiles of this firm, for the JSON-LD sameAs list. They tie the
+   * site to Solution Accountants LLC of Park City, Utah, USA, and keep search
+   * engines from confusing it with any other firm that shares the name.
+   */
+  sameAs: readonly string[];
+  /** Places shown to visitors, in the footer, service area card, and llms.txt. */
   serviceAreas: readonly string[];
+  /** Cities and counties listed in the JSON-LD areaServed. */
+  areaServed: readonly ServedArea[];
   targetClients: readonly string[];
   cta: NavLink;
   nav: readonly NavLink[];
@@ -116,7 +134,7 @@ export const siteConfig: SiteConfig = {
   url: "https://solutionaccountants.com",
   tagline: "Park City bookkeeping, tax, and advisory",
   description:
-    "Our Park City accounting team handles monthly bookkeeping, tax planning, advisory, and payroll for businesses across Summit County and the Greater Salt Lake Area.",
+    "Our Park City, Utah accounting team handles monthly bookkeeping, tax planning, advisory, and payroll for businesses across Summit County, the Wasatch Back, and the Salt Lake Valley.",
 
   address: {
     streetAddress: "1090 Center Dr",
@@ -125,6 +143,7 @@ export const siteConfig: SiteConfig = {
     postalCode: "84098",
     country: "US",
   },
+  geo: { latitude: 40.7193744, longitude: -111.539098 },
   phone: "(435) 625-3200",
   phoneHref: "tel:+14356253200",
   phoneSchema: "+1-435-625-3200",
@@ -134,11 +153,33 @@ export const siteConfig: SiteConfig = {
   bookingUrl: "https://calendly.com/solution-accountants/30min",
   googleBusinessProfileUrl: "https://maps.app.goo.gl/4tgGmC3yaEP7fCys8",
 
+  // Add the LinkedIn company page (and any other official profile) here once
+  // it exists. List only profiles the firm controls.
+  sameAs: [
+    "https://www.google.com/maps?cid=17727958270254970679",
+    "https://www.google.com/search?kgmid=/g/11w_wk42tn",
+  ],
+
   serviceAreas: [
     "Park City",
-    "Summit County",
+    "Kimball Junction",
+    "Snyderville",
+    "Deer Valley",
     "Heber City",
-    "Greater Salt Lake Area",
+    "Summit County",
+    "Salt Lake City",
+    "Draper",
+    "Lehi",
+    "Salt Lake Valley",
+  ],
+
+  areaServed: [
+    { name: "Park City", type: "City" },
+    { name: "Heber City", type: "City" },
+    { name: "Salt Lake City", type: "City" },
+    { name: "Summit County", type: "AdministrativeArea" },
+    { name: "Wasatch County", type: "AdministrativeArea" },
+    { name: "Salt Lake County", type: "AdministrativeArea" },
   ],
 
   targetClients: [
@@ -148,7 +189,7 @@ export const siteConfig: SiteConfig = {
     "High-earning individuals, founders, and investors",
   ],
 
-  cta: { label: "Free Tax & Books Review", href: "/free-review" },
+  cta: { label: "Free Tax and Books Review", href: "/free-review" },
 
   nav: [
     { label: "Services", href: "/services" },
@@ -356,14 +397,14 @@ export const siteConfig: SiteConfig = {
       id: "cleanup",
       name: "Bookkeeping Cleanup & Catch-Up",
       summary:
-        "A fixed-scope project to bring your books current, quoted upfront after the Free Tax & Books Review.",
+        "A fixed-scope project to bring your books current, quoted upfront after the Free Tax and Books Review.",
       tiers: [
         {
           id: "cleanup-project",
           name: "Fixed-Scope Cleanup Project",
           startingAt: 1250,
           period: " one-time",
-          priceNote: "Quoted upfront after the Free Tax & Books Review",
+          priceNote: "Quoted upfront after the Free Tax and Books Review",
           bestFor: "Businesses 3 to 18 months behind on QuickBooks or Xero.",
           scope: [
             "Quote based on months behind, accounts, and transaction volume",
