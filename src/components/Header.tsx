@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MobileNav } from "@/components/MobileNav";
-import { siteConfig } from "@/lib/site-config";
+import { ServicesMenu } from "@/components/ServicesMenu";
+import { serviceMenu, siteConfig } from "@/lib/site-config";
 
 export function Header() {
   return (
@@ -21,7 +22,10 @@ export function Header() {
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-8">
-            {siteConfig.nav.map((link) => (
+            {siteConfig.nav.map((link) =>
+              link.href === "/services" ? (
+                <ServicesMenu key={link.href} hub={link} links={serviceMenu} />
+              ) : (
               <li key={link.href}>
                 <Link
                   href={link.href}
@@ -30,7 +34,8 @@ export function Header() {
                   {link.label}
                 </Link>
               </li>
-            ))}
+              ),
+            )}
           </ul>
         </nav>
 
@@ -41,7 +46,7 @@ export function Header() {
               {siteConfig.cta.label}
             </Link>
           </div>
-          <MobileNav links={siteConfig.nav} cta={siteConfig.cta} />
+          <MobileNav links={siteConfig.nav} serviceLinks={serviceMenu} cta={siteConfig.cta} />
         </div>
       </div>
     </header>

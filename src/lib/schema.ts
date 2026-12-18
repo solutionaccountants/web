@@ -9,6 +9,7 @@ import type {
 import {
   absoluteUrl,
   siteConfig,
+  type PricingTier,
   type Service,
 } from "@/lib/site-config";
 
@@ -85,16 +86,53 @@ export function accountingServiceSchema(): MultiTypeNode {
   return { ...node, "@type": ["AccountingService", "LocalBusiness"] };
 }
 
-export function serviceSchema(service: Service): WithContext<ServiceSchema> {
+const BILLING_UNIT: Readonly<Record<PricingTier["period"], string | undefined>> = {
+  "/mo": "MON",
+  "/year": "ANN",
+  " one-time": undefined,
+};
+
+/** A starting-price Offer for a tier. Tiers without a price are left out. */
+function offerOf(tier: PricingTier) {
+  if (tier.startingAt === null) return [];
+  const unitCode = BILLING_UNIT[tier.period];
+  return [
+    {
+      "@type": "Offer" as const,
+      name: tier.name,
+      url: absoluteUrl("/pricing"),
+      priceCurrency: "USD",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification" as const,
+        minPrice: tier.startingAt,
+        priceCurrency: "USD",
+        ...(unitCode ? { unitCode } : {}),
+      },
+    },
+  ];
+}
+
+/**
+ * A service page's Service node. Its provider points at the firm's
+ * AccountingService node by @id. Pass the pricing tiers shown on the page to
+ * add their starting prices as offers.
+ */
+export function serviceSchema(
+  service: Service,
+  tiers: readonly PricingTier[] = [],
+): WithContext<ServiceSchema> {
+  const offers = tiers.flatMap(offerOf);
   return {
     "@context": CONTEXT,
     "@type": "Service",
+    "@id": `${absoluteUrl(service.href)}#service`,
     name: service.name,
     serviceType: service.name,
     description: service.summary,
     url: absoluteUrl(service.href),
     provider: { "@type": "AccountingService", "@id": BUSINESS_ID },
     areaServed,
+    ...(offers.length > 0 ? { offers } : {}),
   };
 }
 

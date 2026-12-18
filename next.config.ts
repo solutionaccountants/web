@@ -23,6 +23,12 @@ const nextConfig: NextConfig = {
       ["/it-services/:path*", "/services"],
       ["/bookkeeping-services", "/services/bookkeeping"],
       ["/tax-services", "/services/tax-planning-preparation"],
+      // Short keyword slugs for existing pages. Each topic has one live URL,
+      // so these never create a second page competing for the same search.
+      ["/services/quickbooks-cleanup", "/services/bookkeeping-cleanup"],
+      ["/services/fractional-cfo", "/services/business-accounting-advisory"],
+      ["/services/tax-planning", "/services/tax-planning-preparation"],
+      ["/services/utah-tax-planning", "/services/tax-planning-preparation"],
     ];
     return [
       // One canonical host: https://solutionaccountants.com. Vercel already

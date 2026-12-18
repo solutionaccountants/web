@@ -40,13 +40,13 @@ const BEST_FOR: Readonly<Record<string, string>> = {
   bookkeeping:
     "Owners who want numbers they can trust, or who need to catch up behind-schedule books.",
   "tax-planning-preparation":
-    "Owners and high earners who want no surprises in April and a plan to pay less, legitimately.",
+    "S-Corp and partnership owners who want Utah PTET modeled, multi-state filings handled, and no surprises in April.",
   "business-accounting-advisory":
-    "Owners facing a decision about structure, hiring, pricing, or growth.",
+    "Established owners who need a cash forecast, KPI dashboard, or lender reporting without hiring a full-time CFO.",
   "payroll-compliance":
     "Employers with staff, seasonal teams, or an S-Corp owner who needs a documented salary.",
   "bookkeeping-cleanup":
-    "Owners 3 to 18 months behind, facing a tax deadline, a loan application, or a bookkeeper who left.",
+    "Owners with a messy or months-behind QuickBooks file, facing a tax deadline, a loan, or a bookkeeper who left.",
   "individual-high-earner-tax":
     "Founders, executives, and investors with equity pay, several K-1s, rentals, or income in more than one state.",
 };
@@ -80,14 +80,14 @@ const COMPARISON = [
   {
     slug: "tax-planning-preparation",
     receive:
-      "Federal and Utah returns, tax projections, estimated payment amounts, and audit support",
+      "Federal and Utah returns, Utah PTET modeling, multi-state filings, and estimated payment amounts",
     cadence: "Year-round, with quarterly checkpoints and annual returns",
   },
   {
     slug: "business-accounting-advisory",
     receive:
-      "LLC versus S-Corp analysis, cash flow forecast, margin analysis, and a KPI dashboard",
-    cadence: "Regular review meetings, monthly or quarterly",
+      "13-week cash flow forecast, KPI dashboard, margin analysis, and lender or investor reporting",
+    cadence: "Weekly forecast updates and a monthly review meeting",
   },
   {
     slug: "payroll-compliance",
@@ -98,7 +98,7 @@ const COMPARISON = [
   {
     slug: "bookkeeping-cleanup",
     receive:
-      "Reconciled prior months, corrected errors, tax-ready statements, and a monthly close plan",
+      "Six-step QuickBooks diagnostic, reconciled prior months, corrected errors, and CPA-ready statements",
     cadence: "One-time project with a fixed fee",
   },
   {
@@ -164,7 +164,7 @@ export default function ServicesPage() {
         intro="Clean books, a tax plan, practical advice, and payroll done right. Start with the year-round support you need, or with one urgent project, and add the rest as the business grows."
         answerQuestion="What accounting services do we offer?"
         secondaryCta={{ label: "See pricing", href: "/pricing" }}
-        answer="We offer monthly bookkeeping, proactive tax planning and preparation, business advisory, and payroll, all working from one set of numbers. We also take on two focused needs: bookkeeping cleanup for businesses that are behind, and multi-state tax for high-earning individuals."
+        answer="We offer monthly bookkeeping, Utah tax planning with PTET and multi-state compliance, fractional CFO and cash flow advisory, and payroll, all working from one set of numbers. We also take on two focused needs: QuickBooks cleanup for businesses that are behind, and multi-state tax for high-earning individuals."
       />
 
       <Section
@@ -285,7 +285,7 @@ export default function ServicesPage() {
             href="/pricing"
             className="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong"
           >
-            flat-fee pricing
+            transparent pricing and monthly packages
           </Link>
           .{" "}
           If your business is in a particular line of work, see{" "}

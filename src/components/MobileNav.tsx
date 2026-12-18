@@ -6,10 +6,12 @@ import type { NavLink } from "@/lib/site-config";
 
 interface MobileNavProps {
   links: readonly NavLink[];
+  /** Service pages, listed under the Services link. */
+  serviceLinks: readonly NavLink[];
   cta: NavLink;
 }
 
-export function MobileNav({ links, cta }: MobileNavProps) {
+export function MobileNav({ links, serviceLinks, cta }: MobileNavProps) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
@@ -64,6 +66,21 @@ export function MobileNav({ links, cta }: MobileNavProps) {
               >
                 {link.label}
               </Link>
+              {link.href === "/services" && (
+                <ul className="pb-2 pl-4">
+                  {serviceLinks.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={close}
+                        className="flex min-h-11 items-center text-muted hover:text-accent"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
           <li className="pt-4 sm:hidden">

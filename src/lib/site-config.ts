@@ -129,6 +129,269 @@ export interface SiteConfig {
  */
 export const UTAH_INCOME_TAX = { rate: "4.45%", year: 2026 } as const;
 
+/*
+ * ===================== EDIT PRICING HERE =====================
+ * PRICING_TIERS is the one place to change a starting rate. Every figure
+ * flows from here to /pricing, the package comparison table, the service
+ * pages, the pricing FAQs and their structured data, and llms.txt.
+ *
+ * To change a rate:
+ *   1. Edit startingAt (whole dollars, no "$" or commas).
+ *   2. Use startingAt: null for a "Custom quote" card.
+ *   3. Never change an id: pages look tiers up by id.
+ *   4. Run npm run generate:llms, or npm run build, to refresh llms.txt.
+ *
+ * The five headline packages and their current starting rates:
+ *   Personal Tax Filing & Planning ............. individual-tax, $175/mo
+ *   Business Tax Compliance & Strategy ......... business-tax-planning, $325/mo
+ *   Monthly Bookkeeping & QuickBooks Management  bookkeeping-essentials, $450/mo
+ *   QuickBooks Cleanup & Catch-Up .............. cleanup-project, $1,200 one-time
+ *   Fractional CFO & Cash Flow Advisory ........ fractional-cfo, $2,500/mo
+ * ==============================================================
+ */
+export const PRICING_TIERS: readonly PricingGroup[] = [
+  {
+    id: "bookkeeping",
+    name: "Monthly Bookkeeping & QuickBooks Management",
+    summary:
+      "One flat monthly fee, set by transaction volume, number of accounts, and number of entities.",
+    tiers: [
+      {
+        id: "bookkeeping-essentials",
+        name: "Monthly Bookkeeping & QuickBooks Management",
+        // Owner-set starting rate for monthly bookkeeping.
+        startingAt: 450,
+        period: "/mo",
+        priceNote: "Flat monthly fee",
+        bestFor: "Owner-operated businesses with one entity and steady activity.",
+        scope: [
+          "Bank and credit card reconciliations in QuickBooks or Xero",
+          "Monthly Profit & Loss and Balance Sheet",
+          "Utah sales tax readiness each filing period",
+          "Tax-ready books at year end",
+        ],
+        serviceSlug: "bookkeeping",
+      },
+      {
+        id: "bookkeeping-growth",
+        name: "Growth Bookkeeping",
+        startingAt: 950,
+        period: "/mo",
+        priceNote: "Flat monthly fee",
+        bestFor: "Growing businesses with staff, more accounts, or seasonal swings.",
+        scope: [
+          "Moderate to high monthly transaction volume",
+          "Bank, card, loan, and payroll reconciliations in QuickBooks or Xero",
+          "Accrual and cash reporting with a Cash Flow statement",
+          "Quarterly check-in that feeds your tax projections",
+        ],
+        serviceSlug: "bookkeeping",
+        badge: "For growing teams",
+      },
+      {
+        id: "bookkeeping-custom",
+        name: "Custom / Multi-Entity",
+        startingAt: null,
+        period: "/mo",
+        priceNote: "Flat fee quoted after your free review",
+        bestFor: "Owners with several companies, properties, or locations.",
+        scope: [
+          "Transaction volume scoped across every entity",
+          "Separate QuickBooks or Xero books and intercompany reconciliations",
+          "Reporting by entity, property, location, or job",
+          "Tax coordination across all related returns and K-1s",
+        ],
+        serviceSlug: "bookkeeping",
+      },
+    ],
+  },
+  {
+    id: "cleanup",
+    name: "QuickBooks Cleanup & Catch-Up",
+    summary:
+      "A fixed-fee project to bring your books current, quoted upfront after the Free Tax and Books Review.",
+    tiers: [
+      {
+        id: "cleanup-project",
+        name: "QuickBooks Cleanup & Catch-Up",
+        // Owner-set starting fee for a cleanup project.
+        startingAt: 1200,
+        period: " one-time",
+        priceNote: "Fixed fee quoted upfront after the Free Tax and Books Review",
+        bestFor: "Businesses months behind, or with a QuickBooks file no one trusts.",
+        scope: [
+          "Quote based on months behind and number of accounts",
+          "Historical bank, card, and loan reconciliations",
+          "Duplicates, undeposited funds, and miscoded items corrected",
+          "Tax-ready statements for your return or your lender",
+        ],
+        serviceSlug: "bookkeeping-cleanup",
+      },
+    ],
+  },
+  {
+    id: "tax",
+    name: "Tax Filing & Year-Round Strategy",
+    summary:
+      "Planning and preparation priced together, so asking a question before a decision never costs extra.",
+    tiers: [
+      {
+        id: "individual-tax",
+        name: "Personal Tax Filing & Planning",
+        // Owner-set starting rate for personal tax.
+        startingAt: 175,
+        period: "/mo",
+        priceNote: "Or one annual engagement fee",
+        bestFor:
+          "Park City executives, equity holders, and filers with income in more than one state.",
+        scope: [
+          "Federal, Utah, and other state individual returns",
+          "RSU, stock option, and K-1 reporting and projections",
+          "Rental and short-term rental property schedules",
+          "Estimated payment plan for the year ahead",
+        ],
+        serviceSlug: "individual-high-earner-tax",
+      },
+      {
+        id: "business-tax-planning",
+        name: "Business Tax Compliance & Year-Round Strategy",
+        // Owner-set starting rate for business tax.
+        startingAt: 325,
+        period: "/mo",
+        priceNote: "Or one annual engagement fee",
+        bestFor: "S-Corps, partnerships, and LLCs that want a plan before year end.",
+        scope: [
+          "Form 1120-S or 1065 business return, with owner K-1s",
+          "Quarterly estimated tax projections",
+          "Utah PTET election modeling before December 31",
+          "Direct coordination with your QuickBooks or Xero books",
+        ],
+        serviceSlug: "tax-planning-preparation",
+        badge: "Most requested",
+      },
+    ],
+  },
+  {
+    id: "advisory",
+    name: "Fractional CFO & Cash Flow Advisory",
+    summary:
+      "Senior financial leadership on a flat monthly fee, for owners who need forecasts and decisions, not just reports.",
+    tiers: [
+      {
+        id: "fractional-cfo",
+        name: "Fractional CFO & Cash Flow Advisory",
+        // Owner-set starting rate for fractional CFO work.
+        startingAt: 2500,
+        period: "/mo",
+        priceNote: "Flat monthly fee, scoped in writing",
+        bestFor: "Established businesses planning growth, financing, or a major decision.",
+        scope: [
+          "13-week rolling cash flow forecast",
+          "KPI dashboard with a monthly review meeting",
+          "Pricing and margin analysis",
+          "Entity, capital, lender, and investor strategy",
+        ],
+        serviceSlug: "business-accounting-advisory",
+      },
+    ],
+  },
+];
+
+/** The promise behind every price. Shown on /pricing and the service pages. */
+export const ENGAGEMENT_PROMISE =
+  "Every engagement begins with a Free Tax and Books Review and a fixed, written scope, so there is never a surprise hourly bill.";
+
+/**
+ * Every service page, in the order the menus list them. Names double as the
+ * anchor text in the header, footer, and services hub, so keep them specific.
+ */
+export const SERVICE_OFFERS: readonly Service[] = [
+  {
+    slug: "bookkeeping",
+    href: "/services/bookkeeping",
+    name: "Monthly Bookkeeping & Financial Reporting",
+    summary:
+      "We keep your books accurate and current, then deliver clear monthly reports you can use to run the business.",
+    deliverables: [
+      "Monthly bank and credit card reconciliations",
+      "Transaction categorization and general ledger maintenance",
+      "Monthly profit and loss, balance sheet, and cash flow statements",
+      "Utah sales tax readiness and tax-ready books at year end",
+    ],
+    kind: "core",
+  },
+  {
+    slug: "tax-planning-preparation",
+    href: "/services/tax-planning-preparation",
+    name: "Utah Tax Planning, PTET & Multi-State Compliance",
+    summary:
+      "We plan federal and Utah taxes during the year, model the Utah PTET election, and file business and multi-state returns from clean books.",
+    deliverables: [
+      "Federal and Utah business returns, including 1120-S, 1065, and K-1s",
+      "Utah PTET election modeling and SALT cap planning",
+      "Quarterly estimated tax projections",
+      "Multi-state residency, nexus, and S-Corp salary reviews",
+    ],
+    kind: "core",
+  },
+  {
+    slug: "business-accounting-advisory",
+    href: "/services/business-accounting-advisory",
+    name: "Fractional CFO & Cash Flow Advisory",
+    summary:
+      "We act as your part-time CFO: 13-week cash flow forecasts, KPI dashboards, margin analysis, and lender-ready reporting.",
+    deliverables: [
+      "13-week rolling cash flow forecasting",
+      "KPI dashboards and monthly review meetings",
+      "Pricing and margin analysis",
+      "Entity, capital, lender, and investor reporting",
+    ],
+    kind: "core",
+  },
+  {
+    slug: "payroll-compliance",
+    href: "/services/payroll-compliance",
+    name: "Payroll & Compliance Solutions",
+    summary:
+      "We run payroll on schedule and keep federal and Utah filings on track.",
+    deliverables: [
+      "Payroll processing and direct deposit",
+      "Federal and Utah payroll tax filings",
+      "Year-end W-2 and 1099 preparation",
+      "Utah sales tax filings",
+    ],
+    kind: "core",
+  },
+  {
+    slug: "bookkeeping-cleanup",
+    href: "/services/bookkeeping-cleanup",
+    name: "QuickBooks Cleanup & Catch-Up Bookkeeping",
+    summary:
+      "We repair messy QuickBooks or Xero files and catch up months of books to reconciled, tax-ready numbers for a fixed project fee.",
+    deliverables: [
+      "Six-step diagnostic with a fixed quote upfront",
+      "Month-by-month bank and credit card reconciliations",
+      "Duplicate, undeposited funds, and owner-draw corrections",
+      "CPA-ready year-end statements and a monthly close handoff",
+    ],
+    kind: "focused",
+  },
+  {
+    slug: "individual-high-earner-tax",
+    href: "/services/individual-high-earner-tax",
+    name: "High-Earner & Multi-State Individual Tax",
+    summary:
+      "We plan and prepare complex personal returns for founders, executives, and investors with income from several states or entities.",
+    deliverables: [
+      "Federal, Utah, and other state individual returns",
+      "RSU, stock option, and bonus tax projections",
+      "K-1 tracking across partnerships and S-Corps",
+      "Rental and short-term rental property reporting",
+    ],
+    kind: "focused",
+  },
+];
+
 export const siteConfig: SiteConfig = {
   name: "Solution Accountants LLC",
   url: "https://solutionaccountants.com",
@@ -204,92 +467,7 @@ export const siteConfig: SiteConfig = {
     { label: "Terms of Service", href: "/terms" },
   ],
 
-  services: [
-    {
-      slug: "bookkeeping",
-      href: "/services/bookkeeping",
-      name: "Monthly Bookkeeping & Financial Reporting",
-      summary:
-        "We keep your books accurate and current, then deliver clear monthly reports you can use to run the business.",
-      deliverables: [
-        "Monthly bank and credit card reconciliations",
-        "Transaction categorization and general ledger maintenance",
-        "Monthly profit and loss, balance sheet, and cash flow statements",
-        "Catch-up and cleanup of prior period books",
-      ],
-      kind: "core",
-    },
-    {
-      slug: "tax-planning-preparation",
-      href: "/services/tax-planning-preparation",
-      name: "Proactive Tax Planning & Preparation",
-      summary:
-        "We plan ahead for federal and Utah taxes during the year, then prepare and file your returns from clean books.",
-      deliverables: [
-        "Federal and Utah business and individual tax returns",
-        "Year-round tax planning and projections",
-        "Quarterly estimated tax calculations",
-        "Entity structure and deduction review",
-      ],
-      kind: "core",
-    },
-    {
-      slug: "business-accounting-advisory",
-      href: "/services/business-accounting-advisory",
-      name: "Business Accounting & Advisory",
-      summary:
-        "We turn your financial data into practical guidance on cash flow, pricing, and growth decisions.",
-      deliverables: [
-        "Cash flow forecasting and budgeting",
-        "Financial performance review meetings",
-        "Key metric tracking and reporting",
-        "Accounting system setup and process improvement",
-      ],
-      kind: "core",
-    },
-    {
-      slug: "payroll-compliance",
-      href: "/services/payroll-compliance",
-      name: "Payroll & Compliance Solutions",
-      summary:
-        "We run payroll on schedule and keep federal and Utah filings on track.",
-      deliverables: [
-        "Payroll processing and direct deposit",
-        "Federal and Utah payroll tax filings",
-        "Year-end W-2 and 1099 preparation",
-        "Utah sales tax filings",
-      ],
-      kind: "core",
-    },
-    {
-      slug: "bookkeeping-cleanup",
-      href: "/services/bookkeeping-cleanup",
-      name: "Bookkeeping Cleanup & Catch-Up",
-      summary:
-        "We bring QuickBooks or Xero files that are months behind back to reconciled, tax-ready books for a fixed project fee.",
-      deliverables: [
-        "Diagnostic of your file with a fixed quote upfront",
-        "Month-by-month historical reconciliations",
-        "Correction of duplicates and misposted transactions",
-        "Tax-ready financial statements and a monthly close handoff",
-      ],
-      kind: "focused",
-    },
-    {
-      slug: "individual-high-earner-tax",
-      href: "/services/individual-high-earner-tax",
-      name: "High-Earner & Multi-State Individual Tax",
-      summary:
-        "We plan and prepare complex personal returns for founders, executives, and investors with income from several states or entities.",
-      deliverables: [
-        "Federal, Utah, and other state individual returns",
-        "RSU, stock option, and bonus tax projections",
-        "K-1 tracking across partnerships and S-Corps",
-        "Rental and short-term rental property reporting",
-      ],
-      kind: "focused",
-    },
-  ],
+  services: SERVICE_OFFERS,
 
   locations: [
     {
@@ -326,135 +504,8 @@ export const siteConfig: SiteConfig = {
     },
   ],
 
-  /*
-   * ======================= EDIT PRICING HERE =======================
-   * These figures appear on /pricing, on the service pages, in the pricing
-   * FAQs and their structured data, and in llms.txt. Confirm every number
-   * before launch. To change one:
-   *   1. Edit startingAt (whole dollars, no "$" or commas).
-   *   2. Use startingAt: null for a "Custom quote" card.
-   *   3. Run npm run generate:llms, or npm run build, to refresh llms.txt.
-   * Scope bullets describe transaction volume in words. Add exact limits here
-   * if the firm decides to publish them.
-   * =================================================================
-   */
-  pricingTiers: [
-    {
-      id: "bookkeeping",
-      name: "Monthly Bookkeeping & Reporting",
-      summary:
-        "One flat monthly fee, set by transaction volume, number of accounts, and number of entities.",
-      tiers: [
-        {
-          id: "bookkeeping-essentials",
-          name: "Essentials",
-          startingAt: 450,
-          period: "/mo",
-          priceNote: "Flat monthly fee",
-          bestFor: "Owner-operated businesses with one entity and simple activity.",
-          scope: [
-            "Light, steady monthly transaction volume",
-            "Bank and credit card reconciliations in QuickBooks or Xero",
-            "Monthly Profit & Loss and Balance Sheet",
-            "Tax-ready books at year end",
-          ],
-          serviceSlug: "bookkeeping",
-        },
-        {
-          id: "bookkeeping-growth",
-          name: "Growth",
-          startingAt: 950,
-          period: "/mo",
-          priceNote: "Flat monthly fee",
-          bestFor: "Growing businesses with staff, more accounts, or seasonal swings.",
-          scope: [
-            "Moderate to high monthly transaction volume",
-            "Bank, card, loan, and payroll reconciliations in QuickBooks or Xero",
-            "Accrual and cash reporting with a Cash Flow statement",
-            "Quarterly check-in that feeds your tax projections",
-          ],
-          serviceSlug: "bookkeeping",
-          badge: "For growing teams",
-        },
-        {
-          id: "bookkeeping-custom",
-          name: "Custom / Multi-Entity",
-          startingAt: null,
-          period: "/mo",
-          priceNote: "Flat fee quoted after your free review",
-          bestFor: "Owners with several companies, properties, or locations.",
-          scope: [
-            "Transaction volume scoped across every entity",
-            "Separate QuickBooks or Xero books and intercompany reconciliations",
-            "Reporting by entity, property, location, or job",
-            "Tax coordination across all related returns and K-1s",
-          ],
-          serviceSlug: "bookkeeping",
-        },
-      ],
-    },
-    {
-      id: "cleanup",
-      name: "Bookkeeping Cleanup & Catch-Up",
-      summary:
-        "A fixed-scope project to bring your books current, quoted upfront after the Free Tax and Books Review.",
-      tiers: [
-        {
-          id: "cleanup-project",
-          name: "Fixed-Scope Cleanup Project",
-          startingAt: 1250,
-          period: " one-time",
-          priceNote: "Quoted upfront after the Free Tax and Books Review",
-          bestFor: "Businesses 3 to 18 months behind on QuickBooks or Xero.",
-          scope: [
-            "Quote based on months behind, accounts, and transaction volume",
-            "Historical bank, card, and loan reconciliations",
-            "Duplicates, miscoded items, and opening balances corrected",
-            "Tax-ready statements for your return or your lender",
-          ],
-          serviceSlug: "bookkeeping-cleanup",
-        },
-      ],
-    },
-    {
-      id: "tax-advisory",
-      name: "Proactive Tax & Advisory Bundles",
-      summary:
-        "Planning and preparation priced together, so asking a question before a decision never costs extra.",
-      tiers: [
-        {
-          id: "business-tax-planning",
-          name: "Business Tax + Planning",
-          startingAt: 350,
-          period: "/mo",
-          priceNote: "Or one annual flat fee",
-          bestFor: "S-Corps, partnerships, and LLCs that want a plan before year end.",
-          scope: [
-            "Federal and Utah business return preparation",
-            "Year-round projections and estimated payment planning",
-            "Utah pass-through entity election (TC-75) review before year end",
-            "Direct coordination with your QuickBooks or Xero books",
-          ],
-          serviceSlug: "tax-planning-preparation",
-        },
-        {
-          id: "individual-tax",
-          name: "Complex Individual & Multi-State Tax",
-          startingAt: 1200,
-          period: "/year",
-          priceNote: "Flat annual fee, quoted by complexity",
-          bestFor: "Founders, executives, and investors with more than a W-2.",
-          scope: [
-            "Federal, Utah, and other state individual returns",
-            "RSU, stock option, and K-1 reporting",
-            "Rental and short-term rental property schedules",
-            "Estimated payment plan for the year ahead",
-          ],
-          serviceSlug: "individual-high-earner-tax",
-        },
-      ],
-    },
-  ],
+  // Starting rates live in PRICING_TIERS, above.
+  pricingTiers: PRICING_TIERS,
 };
 
 /**
@@ -469,6 +520,15 @@ export const sitePages: readonly NavLink[] = [
   ...siteConfig.locations.map(({ label, href }) => ({ label, href })),
   ...siteConfig.resources.map(({ label, href }) => ({ label, href })),
   ...siteConfig.legal,
+];
+
+/**
+ * Links for the header services menu, the mobile menu, and the footer:
+ * every service page by its full, keyword-specific name, then pricing.
+ */
+export const serviceMenu: readonly NavLink[] = [
+  ...siteConfig.services.map(({ name, href }) => ({ label: name, href })),
+  { label: "Transparent Pricing & Monthly Packages", href: "/pricing" },
 ];
 
 /** Looks up a service by slug. Throws on a typo. */

@@ -56,6 +56,7 @@ const BANNED: [label: string, pattern: RegExp][] = [
 const CLIENT_COMPONENTS = [
   "src/components/LeadForm.tsx",
   "src/components/MobileNav.tsx",
+  "src/components/ServicesMenu.tsx",
 ];
 
 const errors: string[] = [];

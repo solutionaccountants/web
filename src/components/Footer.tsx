@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
-import { siteConfig } from "@/lib/site-config";
+import { serviceMenu, siteConfig } from "@/lib/site-config";
 
 // Cached so that reading the clock does not make every page dynamic.
 async function CopyrightYear() {
@@ -56,10 +56,10 @@ export function Footer() {
             Services
           </h2>
           <ul className="mt-4 space-y-1">
-            {siteConfig.services.map((service) => (
-              <li key={service.slug}>
-                <Link href={service.href} className={linkClass}>
-                  {service.name}
+            {serviceMenu.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className={linkClass}>
+                  {link.label}
                 </Link>
               </li>
             ))}

@@ -1,120 +1,159 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { DataTable } from "@/components/DataTable";
 import { FeatureGrid, type Feature } from "@/components/FeatureGrid";
 import { ItemList } from "@/components/ItemList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { PricingCards } from "@/components/PricingCards";
+import { Prose, TextLink } from "@/components/Prose";
 import { RelatedServices } from "@/components/RelatedServices";
 import { Section } from "@/components/Section";
 import { CtaBanner } from "@/components/visuals/CtaBanner";
 import { FaqSection } from "@/components/visuals/FaqSection";
+import { InlineCta } from "@/components/visuals/InlineCta";
 import { TaxCalendarCard } from "@/components/visuals/TaxCalendarCard";
 import { serviceSchema, type Faq } from "@/lib/schema";
 import {
   absoluteUrl,
+  ENGAGEMENT_PROMISE,
+  formatPrice,
+  getPricingTier,
   getService,
   siteConfig,
   UTAH_INCOME_TAX,
 } from "@/lib/site-config";
 
+// This page also answers /services/tax-planning and
+// /services/utah-tax-planning, which 301-redirect here (next.config.ts), so
+// no second Utah tax planning page competes with it in search.
 const service = getService("tax-planning-preparation");
-const TITLE = "Park City Tax Planning & Preparation";
-const DESCRIPTION =
-  "Year-round federal and Utah tax planning, estimated tax projections, and return preparation for S-Corps, LLCs, partnerships, and high earners in Park City.";
+const businessTier = getPricingTier("business-tax-planning");
+const personalTier = getPricingTier("individual-tax");
+const businessPrice = formatPrice(businessTier);
+const personalPrice = formatPrice(personalTier);
+const { rate: RATE, year: YEAR } = UTAH_INCOME_TAX;
+
+/*
+ * Federal SALT deduction cap for 2026 under the 2025 federal tax law, for
+ * single and joint filers (married filing separately is half). The cap drops
+ * by 30 percent of MAGI above the threshold, down to the floor. Check these
+ * each January, since both figures are indexed for inflation.
+ */
+const SALT = {
+  cap: "$40,400",
+  threshold: "$505,000",
+  floor: "$10,000",
+  floorAt: "$606,333",
+};
+
+const TITLE = "Utah Tax Planning, PTET & Multi-State Tax | Park City, UT";
+const DESCRIPTION = `Utah tax planning in Park City: ${RATE} PTET election modeling, SALT cap strategy, and multi-state returns for S-Corps and high earners. From ${personalPrice}.`;
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: absoluteUrl(service.href) },
   openGraph: {
     type: "website",
     url: absoluteUrl(service.href),
     siteName: siteConfig.name,
-    title: `${TITLE} | ${siteConfig.name}`,
+    title: TITLE,
     description: DESCRIPTION,
   },
 };
 
-const RETURNS: readonly Feature[] = [
-  {
-    title: "S-Corp returns",
-    body: "Federal and Utah S-Corp returns, plus the K-1s the owners need for their personal returns. We also check that owner salary and distributions are set up so the structure really saves money.",
-  },
-  {
-    title: "LLC returns",
-    body: "An LLC can be taxed in several different ways. We confirm how yours is treated, file the right return, and tell you if a different setup would fit better.",
-  },
-  {
-    title: "Corporate returns",
-    body: "C-Corporation returns prepared from reconciled books, with attention to deductions, owner compensation, and the timing of income and expenses at year end.",
-  },
-  {
-    title: "Partnership returns",
-    body: "Federal and Utah partnership returns with a K-1 for each partner, backed by clear records of each partner's share, so every personal return starts from accurate numbers.",
-  },
-  {
-    title: "Complex individual returns",
-    body: "Returns for owners and high earners with business income, K-1s from several entities, rental property, stock compensation, or income in more than one place. We prepare yours alongside the business returns so nothing is counted twice or missed.",
-  },
-];
+const UTAH_FACTS = [
+  [
+    `Utah individual income tax rate (${YEAR})`,
+    `${RATE} flat, down from 4.5% in 2025. Set by ${YEAR} S.B. 60, retroactive to January 1, ${YEAR}.`,
+  ],
+  [`Utah corporate income tax rate (${YEAR})`, `${RATE} flat, under the same ${YEAR} S.B. 60 rate cut.`],
+  [
+    "Utah pass-through entity tax (PTET)",
+    `An elective ${RATE} entity-level tax under Utah Code 59-10-1403.2, extended by ${YEAR} H.B. 77.`,
+  ],
+  [
+    "Who can elect PTET",
+    "S-Corps and partnerships, including LLCs taxed as either. Single-member LLCs disregarded for tax cannot elect.",
+  ],
+  [
+    "How and when PTET is paid",
+    "Paid through the Utah Taxpayer Access Point (TAP) with the TC-75 SALT Report by the last day of the tax year: December 31 for calendar-year entities.",
+  ],
+  [
+    `Federal SALT deduction cap (${YEAR})`,
+    `${SALT.cap}, reduced by 30% of modified AGI above ${SALT.threshold}, down to ${SALT.floor} at about ${SALT.floorAt} of MAGI.`,
+  ],
+] as const;
 
-const PTET_FACTS: readonly string[] = [
+const PTET_RULES: readonly string[] = [
   "Open to S-Corps and partnerships, including LLCs taxed as either one",
   "Not open to single-member LLCs that are disregarded for tax",
   "Covers every individual owner: no one can opt out",
   "Cannot be reversed or refunded once made for the year",
-  "Needs both the TC-75 report and the payment by the last day of the entity's tax year, December 31 for most",
+  "Needs the TC-75 SALT Report and payment through TAP by December 31 for most entities",
 ];
 
-const YEAR_ROUND: readonly Feature[] = [
+const MULTI_STATE: readonly Feature[] = [
   {
-    title: "Year-round tax minimization",
-    body: "We look for legitimate savings all year: how you pay yourself, what you buy and when, retirement contributions, and available credits. Many of the best moves only work if they are made before December 31.",
+    title: "Multi-state residency planning",
+    body: "Many Park City residents split time with California, New York, or another high-tax state. Utah generally presumes you are domiciled here if you claim the primary residential property tax exemption on a Utah home. Residency planning documents where you live and files part-year or nonresident returns correctly.",
   },
   {
-    title: "Estimated tax projections",
-    body: "We project what you will owe from your current books, then set federal quarterly payments and Utah prepayments to match your real profit. No guessing, and no surprise in April.",
+    title: "Second homes and short-term rental nexus",
+    body: "A Park City or Deer Valley rental owned by a nonresident creates Utah-source income and a Utah nonresident return. A Utah resident who owns a rental in another state may owe that state a return too. Each rental also brings sales and lodging tax duties.",
   },
   {
-    title: "Audit support",
-    body: "If the IRS or the Utah State Tax Commission sends a notice or asks for documents, we help you understand it, gather the support, and prepare the response. Returns built from reconciled books come with the paper trail already in place.",
+    title: "RSU and equity compensation planning",
+    body: "RSUs are taxed as wages when they vest, and employers often withhold federal tax at a flat 22 percent, which can fall short for high earners. When you moved states during the vesting period, many states share the income by workdays. Projections catch the gap before April.",
+  },
+  {
+    title: "S-Corp reasonable compensation reviews",
+    body: "An S-Corp owner who works in the business must take a reasonable salary before distributions. Too low invites IRS scrutiny; too high wastes payroll tax. A reasonable compensation review sets a salary you can support with market data and documents why.",
   },
 ];
 
-const SIGNS: readonly string[] = [
-  "You find out what you owe only after the return is finished",
-  "Your quarterly estimated payments are a guess or a round number",
-  "Your LLC is profitable and no one has checked whether an S-Corp fits",
-  "Your return depends on K-1s from several entities and is late every year",
-  "You received a tax notice and are not sure what it means or what to do",
-];
-
-const HOW_ITEMS: readonly string[] = [
-  "We plan from current numbers, not last year's return",
-  "Business and personal returns are prepared together",
-  "You hear from us before deadlines, not after",
+const RETURNS: readonly Feature[] = [
+  {
+    title: "S-Corp returns (Form 1120-S)",
+    body: "Federal and Utah S-Corp returns with the K-1s each owner needs, prepared from reconciled books, with owner salary and distributions checked against the plan.",
+  },
+  {
+    title: "Partnership returns (Form 1065)",
+    body: "Federal and Utah partnership returns with a K-1 for each partner, backed by clear capital account records so every personal return starts from accurate numbers.",
+  },
+  {
+    title: "Complex individual returns",
+    body: "Federal, Utah, and other state returns for owners and high earners with K-1s, rental property, equity compensation, or income in more than one state.",
+  },
 ];
 
 const FAQS: readonly Faq[] = [
   {
-    question: "When should a business start tax planning?",
-    answer:
-      "Now, and every quarter after that. Planning pays off most before year end, because many savings depend on choices made before December 31. If the year is already far along, we can still review your situation, then lay out a calendar for the year ahead.",
+    question: `What is the Utah income tax rate for ${YEAR}?`,
+    answer: `Utah's income tax rate for ${YEAR} is a flat ${RATE} for individuals and corporations. ${YEAR} S.B. 60 lowered it from 4.5%, retroactive to January 1, ${YEAR}. The elective pass-through entity tax uses the same ${RATE} rate.`,
   },
   {
-    question: "How are quarterly estimated payments decided?",
-    answer:
-      "We project your income and tax for both federal and Utah from your current books, then set payments to match. As a general rule, paying at least 90 percent of this year's tax, or 100 percent of last year's tax (110 percent for higher-income taxpayers), avoids federal underpayment penalties. Utah does not require individuals to pay quarterly, but the balance is due in April, so we plan for both and weigh the timing against your cash flow.",
+    question: "Should my S-Corp or partnership make the Utah PTET election?",
+    answer: `Often yes, if the owners itemize and already reach the federal SALT cap. The entity pays Utah tax at ${RATE} and generally deducts it on the federal return, while the owners claim a Utah credit for their share. It does not help every owner, so we model it from current books before December 31.`,
   },
   {
-    question: "Do you prepare both business and personal returns?",
-    answer:
-      "Yes. We prepare S-Corp, LLC, corporate, and partnership returns, along with the personal returns of the owners. Preparing them together means K-1 numbers, owner pay, and personal deductions all agree.",
+    question: `How does the ${YEAR} SALT cap affect Park City business owners?`,
+    answer: `For ${YEAR}, individuals can deduct up to ${SALT.cap} of state and local taxes. The cap shrinks once modified AGI passes ${SALT.threshold} and returns to ${SALT.floor} at about ${SALT.floorAt}. High-earning pass-through owners lose most of the deduction, which is why the PTET election is especially valuable for them.`,
   },
   {
-    question: "What happens if we receive an IRS or Utah tax notice?",
+    question: "Do I owe Utah tax on a Park City rental if I live in another state?",
     answer:
-      "Send it to us as soon as it arrives. We read it with you, explain what it is asking, pull the support from your books, and prepare a response. Notices carry deadlines, so early is always better than late.",
+      "Generally yes. Rental income from Utah property is Utah-source income, so a nonresident owner usually files a Utah nonresident return. Short-term rentals also carry sales and lodging tax obligations, and your home state may tax the same income with a credit for the Utah tax.",
+  },
+  {
+    question: "How much does Utah tax planning cost?",
+    answer: `Personal Tax Filing & Planning starts at ${personalPrice}, and Business Tax Compliance & Year-Round Strategy starts at ${businessPrice}, each with an annual engagement option. ${ENGAGEMENT_PROMISE}`,
+  },
+  {
+    question: "When is the deadline to make the Utah PTET election?",
+    answer:
+      "The PTET payment and the TC-75 SALT Report must be submitted through the Utah Taxpayer Access Point by the last day of the entity's tax year, which is December 31 for calendar-year S-Corps and partnerships. Missing it means waiting a full year, so modeling should start in the fall.",
   },
 ];
 
@@ -127,104 +166,142 @@ export default function TaxPlanningPage() {
           { name: service.name, path: service.href },
         ]}
         eyebrow={service.name}
-        title="Proactive tax planning and preparation for Park City business owners and high earners"
-        intro="Filing a return tells you what already happened. Planning during the year lets you change what happens next. We do both, for your business and for you personally, at the federal and Utah levels."
-        answerQuestion="What is proactive tax planning?"
-        answer="Proactive tax planning means we estimate your tax during the year, while there is still time to change the result, instead of only filing a return after the year ends. Our Park City team prepares federal and Utah returns for S-Corps, LLCs, corporations, partnerships, and complex individuals, and uses your current books to keep estimated payments and decisions on track."
-        secondaryCta={{ label: "See all services", href: "/services" }}
+        title="Utah tax planning, PTET elections, and multi-state compliance for Park City owners and high earners"
+        intro={`Utah tax planning estimates your federal and Utah tax during the year, while there is still time to change it. We model the ${RATE} Utah PTET election, plan around the ${YEAR} SALT cap, and file multi-state returns for S-Corps, partnerships, executives, and investors in Park City and the Salt Lake Valley. Plans start at ${personalPrice} after a Free Tax and Books Review.`}
+        answerQuestion="What does Utah tax planning cost, and how does it start?"
+        answer={`Personal Tax Filing & Planning starts at ${personalPrice}, and Business Tax Compliance & Year-Round Strategy starts at ${businessPrice}, with an annual option for each. It starts with a Free Tax and Books Review of your last return and current books, followed by a fixed, written scope.`}
+        secondaryCta={{ label: "Compare tax planning packages", href: "/pricing" }}
       />
 
       <Section
+        id="utah-tax-facts"
+        heading={`${YEAR} Utah tax facts every Park City owner should know`}
+        intro={`Utah taxes individual and corporate income at a flat ${RATE} for ${YEAR}, and S-Corps and partnerships can elect to pay that tax at the entity level. This table summarizes the Utah and federal figures that drive ${YEAR} tax planning.`}
+      >
+        <DataTable
+          caption={`${YEAR} Utah income tax, PTET, and federal SALT cap summary`}
+          columns={["Tax item", `${YEAR} rule`]}
+          rows={UTAH_FACTS}
+          minWidth="min-w-[36rem]"
+        />
+        <p className="mt-6 max-w-3xl text-sm text-muted">
+          Figures reflect Utah and federal law as of {YEAR}. Rates and
+          thresholds can change each legislative session, so every plan is
+          confirmed against current law before you act.
+        </p>
+      </Section>
+
+      <Section
+        id="ptet"
+        tone="stone"
+        heading="How the Utah PTET election works for S-Corps and partnerships"
+        intro={`The Utah pass-through entity tax (PTET) lets an S-Corp or partnership pay Utah income tax at ${RATE} on behalf of its owners. The entity generally deducts that tax on its federal return, which works around the federal SALT cap.`}
+        aside={
+          <div className="rounded-2xl border border-t-4 border-line border-t-accent bg-paper p-6 shadow-sm sm:p-8">
+            <h3 className="mb-5 text-xl">Utah PTET election rules at a glance</h3>
+            <ItemList items={PTET_RULES} variant="dot" />
+          </div>
+        }
+      >
+        <Prose>
+          <h3>Why PTET saves federal tax</h3>
+          <p>
+            Without the election, Utah tax on pass-through profit is paid by
+            each owner and counts toward the federal SALT deduction cap.
+            With the election, the S-Corp or partnership pays the Utah tax,
+            deducts it as a business expense, and each owner claims a Utah
+            credit for their share. The federal deduction moves from the
+            capped personal return to the uncapped business return.
+          </p>
+          <h3>{`Why the ${YEAR} SALT cap makes PTET more valuable`}</h3>
+          <p>
+            {`For ${YEAR}, the federal SALT cap is ${SALT.cap}, but it drops by 30% of modified AGI above ${SALT.threshold} and returns to ${SALT.floor} at about ${SALT.floorAt}. High-earning pass-through owners in Park City and the Salt Lake Valley often land in that phase-down range, where PTET recovers a deduction they would otherwise lose.`}
+          </p>
+          <h3>Why PTET needs a projection before December 31</h3>
+          <p>
+            The PTET payment and TC-75 SALT Report are due through the Utah
+            Taxpayer Access Point by the last day of the tax year. The
+            election cannot be reversed, and it covers every individual
+            owner. We project the full year from current books in the fall,
+            then recommend the election only when the savings are real.
+          </p>
+        </Prose>
+        <InlineCta
+          text={`Not sure whether your S-Corp or partnership should elect PTET for ${YEAR}? We model it during the free review.`}
+        />
+      </Section>
+
+      <Section
+        id="multi-state"
+        heading="Multi-state tax compliance for Park City residents and second-home owners"
+        intro="Park City draws executives, remote workers, and second-home owners with ties to more than one state. Multi-state tax compliance makes sure each state taxes only what it should, and that credits prevent paying twice."
+      >
+        <FeatureGrid items={MULTI_STATE} columns={2} />
+        <div className="mt-10">
+          <Prose>
+            <p>
+              Complex personal returns are covered in depth on our{" "}
+              <TextLink href="/services/individual-high-earner-tax">
+                high-earner and multi-state individual tax
+              </TextLink>{" "}
+              page.
+            </p>
+          </Prose>
+        </div>
+      </Section>
+
+      <Section
         id="returns"
-        heading="The returns we prepare and file"
-        intro="Business and personal returns for owner-operated companies and the people who own them."
+        tone="stone"
+        heading="Business and personal returns we prepare and file"
+        intro="Utah tax planning ends with accurate returns. We prepare business and personal returns together, so K-1 numbers, owner pay, and the PTET credit all agree."
       >
         <FeatureGrid items={RETURNS} />
       </Section>
 
       <Section
-        id="utah-tax"
-        tone="stone"
-        heading={`Utah's ${UTAH_INCOME_TAX.rate} flat tax and the pass-through election`}
-        intro="Two Utah rules that matter most to owners of profitable S-Corps and partnerships."
-        aside={
-          <div className="rounded-2xl border border-t-4 border-line border-t-accent bg-paper p-6 shadow-sm sm:p-8">
-            <h3 className="mb-5 text-xl">
-              The Utah election (TC-75) at a glance
-            </h3>
-            <ItemList items={PTET_FACTS} variant="dot" />
-            <Link href={siteConfig.cta.href} className="btn-primary mt-8 w-full">
-              Ask Us to Check Your Eligibility
-            </Link>
-          </div>
-        }
-      >
-        <div className="space-y-8 leading-relaxed text-muted">
-          <div>
-            <h3 className="text-xl text-ink">One flat rate</h3>
-            <p className="mt-2">
-              {`For ${UTAH_INCOME_TAX.year}, Utah taxes income at a flat ${UTAH_INCOME_TAX.rate}, for individuals and corporations alike. Profit from an S-Corp or partnership normally passes through to the owners, who pay that tax on their personal returns.`}
-            </p>
-          </div>
-          <div>
-            <h3 className="text-xl text-ink">Why the election can help</h3>
-            <p className="mt-2">
-              Federal law caps the state and local tax (SALT) an individual can
-              deduct. For 2026 the cap is $40,400 for most filers, and it
-              shrinks for households with income above $505,000. With the Utah
-              pass-through entity tax (PTET) election, the business pays the
-              Utah tax instead, generally deducts it as a business expense, and
-              the owners claim a Utah credit for what was paid.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-xl text-ink">Why it needs a projection first</h3>
-            <p className="mt-2">
-              The election does not help everyone, and the amount is based on
-              an estimate of the full year. We run the numbers from your
-              current books before year end, then file only if the savings are
-              real.
-            </p>
-          </div>
-          <p>
-            Want the full picture? Read our{" "}
-            <Link
-              href="/resources/utah-business-tax-guide"
-              className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
-            >
-              {`${UTAH_INCOME_TAX.year} Utah Tax Guide`}
-            </Link>{" "}
-            for the PTET deadline, S-Corp savings, and a year-end calendar.
-          </p>
-        </div>
-      </Section>
-
-      <Section
         id="tax-calendar"
-        heading="A tax calendar that runs all year"
-        intro="Four checkpoints, one in each quarter, so decisions get made while they can still change your tax bill."
+        heading="A year-round Utah tax planning calendar"
+        intro="Utah tax planning runs on four quarterly checkpoints, so decisions are made while they can still change the tax bill."
         aside={<TaxCalendarCard />}
       >
-        <p className="mb-4 font-semibold text-ink">What this looks like in practice:</p>
-        <ItemList items={HOW_ITEMS} />
+        <Prose>
+          <p>
+            Each quarter, current books update your federal and Utah tax
+            projection and your estimated payments. In the fall, the PTET
+            model and S-Corp salary review set year-end moves. When a plan
+            involves cash timing, such as funding a large PTET payment in
+            December, our{" "}
+            <TextLink href="/services/business-accounting-advisory">
+              fractional CFO and cash flow advisory
+            </TextLink>{" "}
+            team forecasts the cash to cover it.
+          </p>
+        </Prose>
       </Section>
 
       <Section
-        id="year-round"
+        id="tax-pricing"
         tone="stone"
-        heading="What we do between filings"
-        intro="The return is the last step. The savings come from the work before it."
+        heading="Utah tax planning packages and starting prices"
+        intro={`Utah tax planning at ${siteConfig.name} is priced as a flat monthly or annual fee, never by the hour. ${ENGAGEMENT_PROMISE}`}
       >
-        <FeatureGrid items={YEAR_ROUND} />
+        <PricingCards tiers={[personalTier, businessTier]} />
+        <p className="mt-8 max-w-3xl text-muted">
+          See every package side by side, including bookkeeping and cleanup,
+          on our{" "}
+          <TextLink href="/pricing">transparent pricing and monthly packages</TextLink>{" "}
+          page.
+        </p>
       </Section>
 
       <Section
-        id="signs"
-        heading="Signs it is time for proactive tax planning"
-        intro="If any of these fit, a plan is likely to save more than it costs."
+        id="faq"
+        heading="Utah tax planning and PTET questions from Park City owners"
+        intro="Rates, deadlines, residency, and cost, answered plainly."
       >
         <div className="max-w-3xl">
-          <ItemList items={SIGNS} variant="dot" />
+          <FaqSection faqs={FAQS} />
         </div>
       </Section>
 
@@ -232,31 +309,19 @@ export default function TaxPlanningPage() {
         currentSlug={service.slug}
         reasons={{
           "individual-high-earner-tax":
-            "If you also have equity pay, rentals, or income in other states, we plan your personal return with the same care as the business.",
+            "Equity pay, rentals, and income in other states need a personal return planned with the same care as the business.",
           bookkeeping:
-            "Tax planning only works when profit is known. Our monthly books give us the real year-to-date numbers to plan from.",
+            "Tax planning only works when profit is known. Monthly books provide the year-to-date numbers to plan from.",
           "business-accounting-advisory":
-            "When the plan involves choosing between an LLC and an S-Corp, or forecasting the cash to pay the tax, advisory work puts numbers behind the decision.",
-          "payroll-compliance":
-            "Owner salary and payroll filings are central to S-Corp savings. We run payroll so the pay we plan is the pay that happens.",
+            "A fractional CFO forecasts the cash for estimated payments and PTET, so a tax plan never strains the bank account.",
         }}
       />
 
-      <Section
-        id="faq"
-        heading="Tax planning questions we hear from Park City owners"
-        intro="Plain answers about timing, estimates, and notices."
-      >
-        <div className="max-w-3xl">
-          <FaqSection faqs={FAQS} />
-        </div>
-      </Section>
-
       <CtaBanner
-        title="Find out what you will owe before the year ends"
-        description="Our Park City team reviews your prior-year return and current numbers, then shows you where tax planning could change the outcome. There is no cost and no obligation."
+        title={`Find out if PTET could lower your ${YEAR} tax`}
+        description="Our Park City team reviews your prior-year return and current books, models the Utah PTET election, and shows where planning could change the outcome. The review is free and carries no obligation."
       />
-      <JsonLd data={serviceSchema(service)} />
+      <JsonLd data={serviceSchema(service, [personalTier, businessTier])} />
     </>
   );
 }
