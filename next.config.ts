@@ -23,6 +23,10 @@ const nextConfig: NextConfig = {
       ["/it-services/:path*", "/services"],
       ["/bookkeeping-services", "/services/bookkeeping"],
       ["/tax-services", "/services/tax-planning-preparation"],
+      ["/park-city-cpa", "/locations/park-city"],
+      ["/services/accounting-services", "/services/business-accounting-advisory"],
+      ["/services/tax-preparation", "/services/tax-planning-preparation"],
+      ["/services/payroll", "/services/payroll-compliance"],
       // Short keyword slugs for existing pages. Each topic has one live URL,
       // so these never create a second page competing for the same search.
       ["/services/quickbooks-cleanup", "/services/bookkeeping-cleanup"],
