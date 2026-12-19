@@ -94,7 +94,7 @@ const DELIVERY_ROWS = [
     "Bank, card, loan, and payroll accounts reconciled in QuickBooks Online or Xero, with transactions coded to a chart of accounts built for your entities.",
     "Weekly or monthly coding, reviewed books every month",
     <TextLink key="p" href="/services/bookkeeping">
-      From {formatPrice(bookkeeping)}
+      Monthly bookkeeping from {formatPrice(bookkeeping)}
     </TextLink>,
   ],
   [
@@ -110,7 +110,7 @@ const DELIVERY_ROWS = [
     `Federal and Utah estimates projected from current books, S-Corp salary reviewed, and the Utah PTET election modeled at the ${RATE} rate.`,
     "Four planning check-ins a year, plus year-end returns and K-1s",
     <TextLink key="p" href="/services/tax-planning-preparation">
-      From {formatPrice(businessTax)}
+      Utah tax planning from {formatPrice(businessTax)}
     </TextLink>,
   ],
   [
@@ -118,7 +118,7 @@ const DELIVERY_ROWS = [
     "13-week rolling cash forecast, KPI dashboard, pricing and margin analysis, and lender or investor reporting.",
     "Monthly review meeting, with the forecast updated every week",
     <TextLink key="p" href="/services/business-accounting-advisory">
-      From {formatPrice(cfo)}
+      Fractional CFO advisory from {formatPrice(cfo)}
     </TextLink>,
   ],
   [
@@ -126,7 +126,7 @@ const DELIVERY_ROWS = [
     "Months of unreconciled accounts repaired, duplicates and undeposited funds cleared, and owner pay reclassified.",
     "One-time project with a written timeline, then a handoff to monthly books",
     <TextLink key="p" href="/services/bookkeeping-cleanup">
-      From {formatPrice(cleanup)}
+      QuickBooks cleanup from {formatPrice(cleanup)}
     </TextLink>,
   ],
 ];
@@ -229,7 +229,7 @@ export default function SaltLakeCityPage() {
               board, or a lender add quarterly tax strategy and then a
               fractional CFO once the decisions get bigger than the
               bookkeeping. The{" "}
-              <TextLink href="/pricing">pricing page</TextLink> lists every
+              <TextLink href="/pricing">transparent monthly accounting pricing</TextLink> page lists every
               package, and the free review tells you which one fits now.
             </p>
           </Prose>

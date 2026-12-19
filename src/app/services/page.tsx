@@ -145,7 +145,7 @@ function ServiceCards({ services }: { services: readonly Service[] }) {
             aria-hidden="true"
             className="mt-6 inline-flex items-center gap-2 font-semibold text-accent group-hover:text-accent-strong"
           >
-            Learn more
+            {service.cue}
             <ArrowRightIcon />
           </span>
         </li>
@@ -163,7 +163,7 @@ export default function ServicesPage() {
         title="Accounting services for Park City and Salt Lake Valley business owners"
         intro="Clean books, a tax plan, practical advice, and payroll done right. Start with the year-round support you need, or with one urgent project, and add the rest as the business grows."
         answerQuestion="What accounting services do we offer?"
-        secondaryCta={{ label: "See pricing", href: "/pricing" }}
+        secondaryCta={{ label: "See transparent monthly accounting pricing", href: "/pricing" }}
         answer="We offer monthly bookkeeping, Utah tax planning with PTET and multi-state compliance, fractional CFO and cash flow advisory, and payroll, all working from one set of numbers. We also take on two focused needs: QuickBooks cleanup for businesses that are behind, and multi-state tax for high-earning individuals."
       />
 

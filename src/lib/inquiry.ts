@@ -1,7 +1,14 @@
 /** Inquiry types and validation, shared by LeadForm and /api/inquiry. */
 
 export type InquiryContext = "free-review" | "contact";
-export type InquiryField = "name" | "email" | "phone" | "company" | "message";
+export type InquiryField =
+  | "name"
+  | "email"
+  | "phone"
+  | "company"
+  | "message"
+  | "heardAbout"
+  | "heardAboutDetail";
 export type InquiryErrors = Partial<Record<InquiryField, string>>;
 
 export interface Inquiry extends Record<InquiryField, string> {
@@ -23,6 +30,8 @@ export const INQUIRY_FIELDS: readonly InquiryField[] = [
   "phone",
   "company",
   "message",
+  "heardAbout",
+  "heardAboutDetail",
 ];
 
 export const MAX_LENGTH: Readonly<Record<InquiryField, number>> = {
@@ -31,7 +40,19 @@ export const MAX_LENGTH: Readonly<Record<InquiryField, number>> = {
   phone: 30,
   company: 120,
   message: 2000,
+  heardAbout: 60,
+  heardAboutDetail: 200,
 };
+
+/** Choices for "How did you hear about us?", used for lead attribution. */
+export const HEARD_ABOUT_OPTIONS: readonly string[] = [
+  "Google Search",
+  "Google Maps / Local Pack",
+  "ChatGPT, Perplexity, or AI Search",
+  "Referral from a colleague or client",
+  "LinkedIn or Social Media",
+  "Other",
+];
 
 /** Hidden field that people never see. Any value in it means a bot. */
 export const HONEYPOT_FIELD = "referral_code";
@@ -61,7 +82,11 @@ export function validateInquiry(
     phone: text("phone"),
     company: text("company"),
     message: text("message"),
+    heardAbout: text("heardAbout"),
+    heardAboutDetail: text("heardAboutDetail"),
   };
+  // Attribution is optional, so an unknown choice is dropped, never rejected.
+  if (!HEARD_ABOUT_OPTIONS.includes(inquiry.heardAbout)) inquiry.heardAbout = "";
   const errors: InquiryErrors = {};
 
   for (const field of INQUIRY_FIELDS) {

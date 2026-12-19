@@ -204,7 +204,7 @@ export default function IndustriesPage() {
         heading="Specialty industry accounting pages"
         intro="These three industries have their own pages, with the tax rules, bookkeeping methods, metrics, and pricing that apply to each one."
       >
-        <LinkCards items={siteConfig.industries} action="See the full industry page" />
+        <LinkCards items={siteConfig.industries} />
         <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
           <Link href={siteConfig.cta.href} className="btn-primary">
             Book Your Free Tax and Books Review
@@ -257,7 +257,7 @@ export default function IndustriesPage() {
         >
           {industry.related && (
             <p className="mb-8 text-lg text-muted">
-              Read more:{" "}
+              Full industry page:{" "}
               <Link
                 href={industry.related.href}
                 className="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong"

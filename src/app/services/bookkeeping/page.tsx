@@ -107,7 +107,7 @@ export default function BookkeepingPage() {
         intro="Most owners do not want to learn accounting. They want to know whether the business is making money, how much cash is safe to spend, and what the tax bill will be. We keep the records current every month so those answers are always close at hand."
         answerQuestion="What does monthly bookkeeping include?"
         answer="Monthly bookkeeping means every bank and credit card account is reconciled to its statement, every transaction is categorized, and you receive a Profit & Loss statement, Balance Sheet, and Cash Flow statement you can read and act on. Our Park City team does the work in QuickBooks or Xero, so your taxes and your decisions rest on numbers you can trust."
-        secondaryCta={{ label: "See all services", href: "/services" }}
+        secondaryCta={{ label: "See all Park City accounting services", href: "/services" }}
       />
 
       <Section

@@ -397,7 +397,7 @@ export default function UtahBusinessTaxGuidePage() {
                 href="/services/tax-planning-preparation"
                 className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
               >
-                tax planning service
+                Utah tax planning and PTET strategy service
               </Link>{" "}
               includes this review for S-Corp and partnership clients.
             </p>

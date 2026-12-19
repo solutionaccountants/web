@@ -11,6 +11,8 @@ export interface NavLink {
 }
 
 export interface Service {
+  /** Visible cue on cards that link to this page. */
+  cue: string;
   slug: string;
   href: string;
   name: string;
@@ -51,6 +53,8 @@ export interface PricingGroup {
 
 /** A local landing page under /locations. */
 export interface LocationPage {
+  /** Visible cue on cards that link to this page. */
+  cue: string;
   slug: string;
   href: string;
   /** Short place name used in the breadcrumb and schema. */
@@ -62,6 +66,8 @@ export interface LocationPage {
 
 /** An industry landing page under /industries. */
 export interface IndustryPage {
+  /** Visible cue on cards that link to this page. */
+  cue: string;
   slug: string;
   href: string;
   /** Short name used in the breadcrumb and schema. */
@@ -73,6 +79,8 @@ export interface IndustryPage {
 
 /** A long-form guide under /resources. */
 export interface Resource {
+  /** Visible cue on cards that link to this page. */
+  cue: string;
   href: string;
   label: string;
   summary: string;
@@ -321,6 +329,7 @@ export const SERVICE_OFFERS: readonly Service[] = [
   {
     slug: "bookkeeping",
     href: "/services/bookkeeping",
+    cue: "Explore monthly bookkeeping",
     name: "Monthly Bookkeeping & Financial Reporting",
     summary:
       "We keep your books accurate and current, then deliver clear monthly reports you can use to run the business.",
@@ -335,6 +344,7 @@ export const SERVICE_OFFERS: readonly Service[] = [
   {
     slug: "tax-planning-preparation",
     href: "/services/tax-planning-preparation",
+    cue: "Explore Utah tax planning and PTET",
     name: "Utah Tax Planning, PTET & Multi-State Compliance",
     summary:
       "We plan federal and Utah taxes during the year, model the Utah PTET election, and file business and multi-state returns from clean books.",
@@ -349,6 +359,7 @@ export const SERVICE_OFFERS: readonly Service[] = [
   {
     slug: "business-accounting-advisory",
     href: "/services/business-accounting-advisory",
+    cue: "Explore fractional CFO advisory",
     name: "Fractional CFO & Cash Flow Advisory",
     summary:
       "We act as your part-time CFO: 13-week cash flow forecasts, KPI dashboards, margin analysis, and lender-ready reporting.",
@@ -363,6 +374,7 @@ export const SERVICE_OFFERS: readonly Service[] = [
   {
     slug: "payroll-compliance",
     href: "/services/payroll-compliance",
+    cue: "Explore payroll and compliance",
     name: "Payroll & Compliance Solutions",
     summary:
       "We run payroll on schedule and keep federal and Utah filings on track.",
@@ -377,6 +389,7 @@ export const SERVICE_OFFERS: readonly Service[] = [
   {
     slug: "bookkeeping-cleanup",
     href: "/services/bookkeeping-cleanup",
+    cue: "Explore QuickBooks cleanup",
     name: "QuickBooks Cleanup & Catch-Up Bookkeeping",
     summary:
       "We repair messy QuickBooks or Xero files and catch up months of books to reconciled, tax-ready numbers for a fixed project fee.",
@@ -391,6 +404,7 @@ export const SERVICE_OFFERS: readonly Service[] = [
   {
     slug: "individual-high-earner-tax",
     href: "/services/individual-high-earner-tax",
+    cue: "Explore high-earner tax planning",
     name: "High-Earner & Multi-State Individual Tax",
     summary:
       "We plan and prepare complex personal returns for founders, executives, and investors with income from several states or entities.",
@@ -489,6 +503,7 @@ export const siteConfig: SiteConfig = {
     {
       slug: "park-city",
       href: "/locations/park-city",
+      cue: "Explore Park City accounting",
       name: "Park City",
       label: "Park City Accountant & Bookkeeping",
       summary:
@@ -497,6 +512,7 @@ export const siteConfig: SiteConfig = {
     {
       slug: "salt-lake-city",
       href: "/locations/salt-lake-city",
+      cue: "Explore Salt Lake City accounting",
       name: "Salt Lake City",
       label: "Salt Lake City Small Business Accounting",
       summary:
@@ -505,6 +521,7 @@ export const siteConfig: SiteConfig = {
     {
       slug: "heber-city-wasatch-back",
       href: "/locations/heber-city-wasatch-back",
+      cue: "Explore Wasatch Back accounting",
       name: "Heber City & Wasatch Back",
       label: "Heber City & Wasatch Back Accounting",
       summary:
@@ -516,6 +533,7 @@ export const siteConfig: SiteConfig = {
     {
       slug: "construction-contractors",
       href: "/industries/construction-contractors",
+      cue: "Explore contractor accounting",
       name: "Construction & Contractors",
       label: "Construction Accounting & Contractor Bookkeeping",
       summary:
@@ -524,6 +542,7 @@ export const siteConfig: SiteConfig = {
     {
       slug: "real-estate-short-term-rentals",
       href: "/industries/real-estate-short-term-rentals",
+      cue: "Explore rental property accounting",
       name: "Real Estate & Short-Term Rentals",
       label: "Short-Term Rental & Real Estate Investor Accounting",
       summary:
@@ -532,6 +551,7 @@ export const siteConfig: SiteConfig = {
     {
       slug: "tech-founders-saas",
       href: "/industries/tech-founders-saas",
+      cue: "Explore SaaS startup accounting",
       name: "Tech Founders & SaaS",
       label: "Tech Founder & SaaS Startup Accounting",
       summary:
@@ -542,6 +562,7 @@ export const siteConfig: SiteConfig = {
   resources: [
     {
       href: "/resources/utah-business-tax-guide",
+      cue: "Read the Utah tax guide",
       label: "Utah Small Business Tax & Bookkeeping Guide",
       summary: `The ${UTAH_INCOME_TAX.year} Utah flat income tax rate, the PTET election, S-Corp versus LLC, a quarterly tax and year-end close calendar, and five signs your QuickBooks or Xero file needs a cleanup.`,
     },

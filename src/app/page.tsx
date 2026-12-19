@@ -150,7 +150,7 @@ export default function HomePage() {
                 href="/services"
                 className="inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-2 underline-offset-4 hover:text-on-dark-accent"
               >
-                Explore Services
+                Explore Park City accounting services
                 <ArrowRightIcon />
               </Link>
             </div>
@@ -228,7 +228,7 @@ export default function HomePage() {
                   aria-hidden="true"
                   className="mt-6 inline-flex items-center gap-2 font-semibold text-accent group-hover:text-accent-strong"
                 >
-                  Learn more
+                  {service.cue}
                   <ArrowRightIcon />
                 </span>
               </li>
@@ -274,7 +274,7 @@ export default function HomePage() {
               href="/industries"
               className="inline-flex min-h-11 shrink-0 items-center gap-2 font-semibold text-accent underline decoration-2 underline-offset-4 hover:text-accent-strong"
             >
-              View all industries
+              Park City industry accounting specialties
               <ArrowRightIcon />
             </Link>
           </div>

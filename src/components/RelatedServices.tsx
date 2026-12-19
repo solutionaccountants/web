@@ -49,7 +49,7 @@ export function RelatedServices({ currentSlug, reasons }: RelatedServicesProps) 
               aria-hidden="true"
               className="mt-5 inline-flex items-center gap-2 font-semibold text-accent group-hover:text-accent-strong"
             >
-              Learn more
+              {service.cue}
               <ArrowRightIcon />
             </span>
           </li>

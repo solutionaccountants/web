@@ -265,7 +265,7 @@ export default function ParkCityPage() {
               both the personal and the business tax packages, planned
               together. The Free Tax and Books Review tells you which
               combination fits, and the{" "}
-              <TextLink href="/pricing">full pricing page</TextLink> shows
+              <TextLink href="/pricing">transparent monthly accounting pricing</TextLink> page shows
               every package side by side.
             </p>
           </Prose>

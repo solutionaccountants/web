@@ -36,7 +36,7 @@ const SECTIONS: readonly LegalSection[] = [
     heading: "What we collect",
     paragraphs: ["We collect only what we need to respond to you and run this website:"],
     items: [
-      "Details you enter in a form: your name, email address, phone number, business name, and message. Only fields marked required must be filled in.",
+      "Details you enter in a form: your name, email address, phone number, business name, message, and how you heard about us, including any details you add. Only fields marked required must be filled in.",
       "Details you give our scheduling provider if you book a meeting online.",
       "Basic technical records created by our hosting provider, such as IP address, browser type, and the time of a request, used for security and reliability.",
     ],
@@ -116,7 +116,7 @@ export default function PrivacyPolicyPage() {
         answer="We use the details you send through this website to respond to you and provide the services you ask for. We do not sell or rent your personal information. You can ask us to correct or delete it at any time."
         cta={{ label: "Contact Us", href: "/contact" }}
       />
-      <LegalSections updated="December 15, 2026" sections={SECTIONS} />
+      <LegalSections updated="December 18, 2026" sections={SECTIONS} />
     </>
   );
 }

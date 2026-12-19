@@ -63,11 +63,7 @@ export function LandingClose({
       <RelatedServices currentSlug="" reasons={serviceReasons} />
 
       <Section id="primary-links" heading={primaryLinks.heading} intro={primaryLinks.intro}>
-        <LinkCards
-          items={primary}
-          action={kind === "location" ? "See this industry" : "See this area"}
-          pin={kind === "industry"}
-        />
+        <LinkCards items={primary} pin={kind === "industry"} />
       </Section>
 
       <Section
@@ -78,7 +74,6 @@ export function LandingClose({
       >
         <LinkCards
           items={secondary}
-          action="Read more"
           columns={secondary.length === 4 ? 2 : 3}
         />
       </Section>

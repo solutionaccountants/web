@@ -72,6 +72,8 @@ async function deliver(inquiry: Inquiry): Promise<boolean> {
           `Email: ${inquiry.email}`,
           `Phone: ${inquiry.phone || "Not given"}`,
           `Business: ${inquiry.company || "Not given"}`,
+          `Heard about us: ${inquiry.heardAbout || "Not given"}`,
+          `Source details: ${inquiry.heardAboutDetail || "Not given"}`,
           "",
           inquiry.message || "No message.",
         ].join("\n"),

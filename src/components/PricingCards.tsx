@@ -63,8 +63,8 @@ export function PricingCards({ tiers }: { tiers: readonly PricingTier[] }) {
             href={getService(tier.serviceSlug).href}
             className="mt-2 inline-flex min-h-11 items-center justify-center font-semibold text-accent underline underline-offset-4 hover:text-accent-strong"
           >
-            See what is included
-            <span className="sr-only">{` in ${tier.name}`}</span>
+            {getService(tier.serviceSlug).cue}
+            <span className="sr-only">{` for ${tier.name}`}</span>
           </Link>
         </li>
       ))}

@@ -52,6 +52,13 @@ const BANNED: [label: string, pattern: RegExp][] = [
   ["networking", /\bnetworking\b/gi],
 ];
 
+// Link text has to name its destination. These phrases are rejected anywhere
+// inside a link, and as standalone copy such as a card cue or a label prop.
+const LINK_TAGS = ["Link", "TextLink", "a"];
+const GENERIC_PHRASES = /\b(click here|learn more|read more|view details|see more)\b/i;
+const GENERIC_ALONE =
+  /^(click here|learn more|read more|view details|see more|find out more|here|more)\s*[.:!]?$/i;
+
 // Everything else stays a server component, to keep client JavaScript small.
 const CLIENT_COMPONENTS = [
   "src/components/LeadForm.tsx",
@@ -99,6 +106,52 @@ function checkText(file: string) {
       );
     }
   }
+}
+
+const squash = (text: string) => text.replace(/\s+/g, " ").trim();
+
+/** All literal text rendered inside a node, including string expressions. */
+function literalText(node: ts.Node): string {
+  if (ts.isJsxText(node) || ts.isStringLiteralLike(node)) return node.text;
+  if (ts.isJsxAttributes(node) || ts.isJsxOpeningElement(node)) return "";
+  if (ts.isJsxClosingElement(node)) return "";
+  const parts: string[] = [];
+  ts.forEachChild(node, (child) => {
+    parts.push(literalText(child));
+  });
+  return parts.join(" ");
+}
+
+function checkAnchorText(file: string) {
+  const source = ts.createSourceFile(
+    file,
+    read(file),
+    ts.ScriptTarget.Latest,
+    true,
+    file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+  );
+  const report = (node: ts.Node, text: string) => {
+    const { line } = source.getLineAndCharacterOfPosition(node.getStart(source));
+    errors.push(`${file}:${line + 1} has generic anchor text "${text}"`);
+  };
+  const visit = (node: ts.Node) => {
+    if (
+      ts.isJsxElement(node) &&
+      LINK_TAGS.includes(node.openingElement.tagName.getText(source))
+    ) {
+      const text = squash(literalText(node));
+      if (GENERIC_PHRASES.test(text) || GENERIC_ALONE.test(text)) {
+        report(node, text);
+        return;
+      }
+    }
+    if (ts.isJsxText(node) || ts.isStringLiteralLike(node)) {
+      const text = squash(node.text);
+      if (GENERIC_ALONE.test(text)) report(node, text);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
 }
 
 function isExported(node: ts.Node): boolean {
@@ -221,6 +274,7 @@ if (pages.length === 0) errors.push("src/app has no page.tsx files");
 textFiles.forEach(checkText);
 tooling.forEach(checkPunctuation);
 pages.forEach(checkPage);
+textFiles.filter((file) => /\.tsx?$/.test(file)).forEach(checkAnchorText);
 
 // sitePages feeds the sitemap, llms.txt, and navigation, so it has to match
 // the pages that exist exactly: no dead links and no unlisted pages.

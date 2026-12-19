@@ -219,7 +219,7 @@ export default function ConstructionContractorsPage() {
           <p>
             For federal tax, contractors whose average annual gross receipts
             fall under the small business threshold, which is indexed for
-            inflation and was $31 million for tax years beginning in 2025, can
+            inflation and is $32 million for tax years beginning in 2026, can
             often use the completed-contract or another simplified method for
             contracts expected to finish within two years. Larger contractors
             generally must use the percentage-of-completion method. We review
@@ -264,9 +264,11 @@ export default function ConstructionContractorsPage() {
           <p>
             Federal law allows contractors to deduct the cost of qualifying
             equipment faster than its useful life. Section 179 lets a business
-            expense equipment in the year it is placed in service, up to an
-            annual limit that was raised to $2.5 million for 2025 and is
-            indexed for inflation, and it cannot create a loss. Bonus
+            expense equipment in the year it is placed in service, up to
+            $2,560,000 for tax years beginning in 2026. The limit phases out
+            dollar for dollar once qualifying property placed in service during
+            the year exceeds $4,090,000, and the deduction cannot create a
+            loss. Bonus
             depreciation was restored to 100 percent for qualifying property
             acquired after January 19, 2025, and it can create a loss. Heavy
             trucks and SUVs have their own rules.

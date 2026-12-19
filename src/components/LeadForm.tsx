@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState, type SubmitEvent } from "react";
 import { flushSync } from "react-dom";
 import {
+  HEARD_ABOUT_OPTIONS,
   HONEYPOT_FIELD,
   INQUIRY_FIELDS,
   MAX_LENGTH,
@@ -143,17 +144,27 @@ export function LeadForm({ context }: { context: InquiryContext }) {
     );
   }
 
-  const fieldProps = (field: InquiryField, required: boolean) => ({
+  const controlProps = (field: InquiryField, hintId?: string) => ({
     id: `${context}-${field}`,
     name: field,
-    required,
-    maxLength: MAX_LENGTH[field],
     "aria-invalid": errors[field] ? true : undefined,
-    "aria-describedby": errors[field] ? `${context}-${field}-error` : undefined,
+    "aria-describedby":
+      [hintId, errors[field] && `${context}-${field}-error`]
+        .filter(Boolean)
+        .join(" ") || undefined,
     onChange: () => clearError(field),
-    className: `mt-2 block w-full rounded-md border bg-paper px-3 py-2.5 text-base text-ink ${
+    className: `mt-2 block min-h-11 w-full rounded-md border bg-paper px-3 py-2.5 text-base text-ink ${
       errors[field] ? "border-red-800" : "border-muted"
     }`,
+  });
+  const fieldProps = (
+    field: InquiryField,
+    required: boolean,
+    hintId?: string,
+  ) => ({
+    ...controlProps(field, hintId),
+    required,
+    maxLength: MAX_LENGTH[field],
   });
 
   return (
@@ -198,6 +209,51 @@ export function LeadForm({ context }: { context: InquiryContext }) {
           <textarea {...fieldProps("message", copy.messageRequired)} rows={5} />
           <FieldError id={`${context}-message-error`} message={errors.message} />
         </div>
+        <div className="sm:col-span-2">
+          <Label
+            htmlFor={`${context}-heardAbout`}
+            text="How did you hear about us?"
+            required={false}
+          />
+          <select {...controlProps("heardAbout")} defaultValue="">
+            <option value="">Select one</option>
+            {HEARD_ABOUT_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+          <FieldError
+            id={`${context}-heardAbout-error`}
+            message={errors.heardAbout}
+          />
+        </div>
+        <div className="sm:col-span-2">
+          <Label
+            htmlFor={`${context}-heardAboutDetail`}
+            text="Any details?"
+            required={false}
+          />
+          <p
+            id={`${context}-heardAboutDetail-hint`}
+            className="mt-1 text-sm text-muted"
+          >
+            For example, what you searched or who referred you.
+          </p>
+          <input
+            {...fieldProps(
+              "heardAboutDetail",
+              false,
+              `${context}-heardAboutDetail-hint`,
+            )}
+            type="text"
+            autoComplete="off"
+          />
+          <FieldError
+            id={`${context}-heardAboutDetail-error`}
+            message={errors.heardAboutDetail}
+          />
+        </div>
       </div>
 
       <p className="mt-6 text-sm leading-relaxed text-muted">
@@ -212,8 +268,11 @@ export function LeadForm({ context }: { context: InquiryContext }) {
         explains how we use what you send.
       </p>
 
-      {/* Always mounted, so screen readers announce text added to it. */}
-      <div role="alert">
+      {/* Always mounted, so screen readers announce text added to them. */}
+      <p role="status" aria-live="polite" className="sr-only">
+        {pending ? "Sending your message." : ""}
+      </p>
+      <div role="alert" aria-live="assertive">
         {alert && (
           <p className="mt-6 rounded-md border border-red-300 bg-red-50 px-4 py-3 font-semibold text-red-800">
             {alert}

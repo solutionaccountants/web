@@ -108,7 +108,7 @@ export default function HighEarnerTaxPage() {
         answerQuestion="Who needs a high-earner tax specialist?"
         answer={`You likely do if you file in several states, receive RSUs or multiple K-1s, or own rental property. Our Park City team prepares federal, Utah, and other state returns, plans for Utah's flat ${UTAH_INCOME_TAX.rate} rate, and sets estimated payments before they are due. Fees start at ${startingPrice}.`}
         cta={{ label: "Get Your Free Tax Review", href: siteConfig.cta.href }}
-        secondaryCta={{ label: "See pricing", href: "/pricing" }}
+        secondaryCta={{ label: "See transparent monthly accounting pricing", href: "/pricing" }}
       />
 
       <Section

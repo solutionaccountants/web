@@ -6,12 +6,12 @@ export interface LinkCard {
   /** Descriptive anchor text. It is the card's h3 and its only link. */
   label: string;
   summary: string;
+  /** Visible cue under the summary. Hidden from screen readers. */
+  cue: string;
 }
 
 interface LinkCardsProps {
   items: readonly LinkCard[];
-  /** Visual cue under each card, such as "See this area". Hidden from screen readers. */
-  action: string;
   /** Shows a map pin beside each label, for location cards. */
   pin?: boolean;
   columns?: 2 | 3;
@@ -22,7 +22,7 @@ interface LinkCardsProps {
  * over the card, so keyboard and screen reader users hear one clear name.
  * Place inside a section that already has an h2.
  */
-export function LinkCards({ items, action, pin = false, columns = 3 }: LinkCardsProps) {
+export function LinkCards({ items, pin = false, columns = 3 }: LinkCardsProps) {
   return (
     <ul className={`grid gap-6 ${columns === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
       {items.map((item) => (
@@ -44,7 +44,7 @@ export function LinkCards({ items, action, pin = false, columns = 3 }: LinkCards
             aria-hidden="true"
             className="mt-5 inline-flex items-center gap-2 font-semibold text-accent group-hover:text-accent-strong"
           >
-            {action}
+            {item.cue}
             <ArrowRightIcon />
           </span>
         </li>
