@@ -403,12 +403,12 @@ export const SERVICE_OFFERS: readonly Service[] = [
     cue: "Explore QuickBooks cleanup",
     name: "QuickBooks Cleanup & Catch-Up Bookkeeping",
     summary:
-      "We repair messy QuickBooks or Xero files and catch up months of books to reconciled, tax-ready numbers for a fixed project fee.",
+      "We repair messy QuickBooks Online, QuickBooks Desktop, or Xero files and catch up months of books to reconciled, tax-ready numbers for a fixed project fee.",
     deliverables: [
-      "Six-step diagnostic with a fixed quote upfront",
-      "Month-by-month bank and credit card reconciliations",
-      "Duplicate, undeposited funds, and owner-draw corrections",
-      "CPA-ready year-end statements and a monthly close handoff",
+      "Free diagnostic and a fixed-scope cleanup proposal upfront",
+      "Month-by-month bank, credit card, and loan reconciliations",
+      "Chart of accounts restructuring, duplicate, and owner-draw corrections",
+      "Tax-ready statements and a monthly bookkeeping handoff",
     ],
     kind: "focused",
   },

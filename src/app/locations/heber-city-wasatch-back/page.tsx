@@ -246,7 +246,14 @@ export default function HeberCityWasatchBackPage() {
             bonus depreciation rules can lower the tax bill in a strong year.
             We track equipment, payroll, and subcontractor payments in the
             books monthly, so those decisions come from real numbers in the
-            fall rather than a guess in April.
+            fall rather than a guess in April. When a busy season has already
+            left the file behind, our{" "}
+            <TextLink href="/services/bookkeeping-cleanup">
+              QuickBooks cleanup and catch-up bookkeeping for Park City and
+              Wasatch Back businesses
+            </TextLink>{" "}
+            reconciles the missing months, sorts subcontractor payments for
+            1099s, and sets up job costing for a fixed fee.
           </p>
 
           <h3>Ranch, land, and real estate holdings in the Wasatch Back</h3>

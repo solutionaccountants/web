@@ -142,6 +142,15 @@ export default function BookkeepingPage() {
         <div className="mt-8">
           <Prose>
             <p>
+              If several of these signs apply and the file is months behind,
+              monthly bookkeeping starts with a one-time{" "}
+              <TextLink href="/services/bookkeeping-cleanup">
+                QuickBooks cleanup and catch-up bookkeeping project in Park City
+              </TextLink>
+              , priced as a fixed fee, so the first monthly close begins from
+              reconciled, tax-ready books.
+            </p>
+            <p>
               Some industries need more than a standard chart of accounts.
               Builders and trades need job costing, described on our{" "}
               <TextLink href="/industries/construction-contractors">

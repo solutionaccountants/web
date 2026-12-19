@@ -98,7 +98,7 @@ const COMPARISON = [
   {
     slug: "bookkeeping-cleanup",
     receive:
-      "Six-step QuickBooks diagnostic, reconciled prior months, corrected errors, and CPA-ready statements",
+      "Free QuickBooks diagnostic, reconciled prior months, corrected errors, and tax-ready statements",
     cadence: "One-time project with a fixed fee",
   },
   {
@@ -182,6 +182,17 @@ export default function ServicesPage() {
         intro="Need your books caught up before a deadline, or a personal return that covers several states? You can start here, without signing up for anything else."
       >
         <ServiceCards services={FOCUSED_SERVICES} />
+        <p className="mt-8 max-w-3xl text-muted">
+          If your file has fallen months behind, start with{" "}
+          <Link
+            href={getService("bookkeeping-cleanup").href}
+            className="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong"
+          >
+            QuickBooks cleanup and catch-up bookkeeping in Park City
+          </Link>
+          : a fixed-fee project that reconciles every past month and leaves
+          the books ready for your tax return.
+        </p>
       </Section>
 
       <Section

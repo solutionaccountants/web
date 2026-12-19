@@ -8,7 +8,6 @@ import { PricingCards } from "@/components/PricingCards";
 import { Prose, TextLink } from "@/components/Prose";
 import { RelatedServices } from "@/components/RelatedServices";
 import { Section } from "@/components/Section";
-import { BooksRescueCard } from "@/components/visuals/BooksRescueCard";
 import { CtaBanner } from "@/components/visuals/CtaBanner";
 import { FaqSection } from "@/components/visuals/FaqSection";
 import { InlineCta } from "@/components/visuals/InlineCta";
@@ -17,157 +16,198 @@ import {
   absoluteUrl,
   ENGAGEMENT_PROMISE,
   formatPrice,
+  getIndustry,
   getPricingTier,
   getService,
   siteConfig,
 } from "@/lib/site-config";
 
-// This page also answers /services/quickbooks-cleanup, which 301-redirects
-// here (next.config.ts), so the two never compete in search.
+// This is the one live page for QuickBooks cleanup. /services/quickbooks-cleanup
+// 301-redirects here (next.config.ts), so the two never compete in search.
 const service = getService("bookkeeping-cleanup");
 const tier = getPricingTier("cleanup-project");
 const monthly = getPricingTier("bookkeeping-essentials");
+const construction = getIndustry("construction-contractors");
+const rentals = getIndustry("real-estate-short-term-rentals");
 const startingPrice = formatPrice(tier).replace(" one-time", "");
 const monthlyPrice = formatPrice(monthly);
-const TITLE = "QuickBooks Cleanup & Catch-Up Bookkeeping | Park City, UT";
-const DESCRIPTION = `QuickBooks cleanup and catch-up bookkeeping in Park City and the Salt Lake Valley. Fixed fees from ${startingPrice}, quoted upfront after a free books review.`;
+const REVIEW = siteConfig.cta.label;
+
+// The layout template adds " | " and the firm name from site-config.
+const TITLE = "QuickBooks Cleanup Park City, UT";
+const DESCRIPTION = `Behind on your books? Get fixed-fee QuickBooks cleanup and tax-ready catch-up bookkeeping in Park City, UT. Book your ${REVIEW} today.`;
 
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
+  title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: absoluteUrl(service.href) },
   openGraph: {
     type: "website",
     url: absoluteUrl(service.href),
     siteName: siteConfig.name,
-    title: TITLE,
+    title: `${TITLE} | ${siteConfig.name}`,
     description: DESCRIPTION,
   },
 };
 
-const SITUATIONS: readonly Feature[] = [
+/** Symptoms an owner can spot without opening a single report. */
+const SIGNS: readonly Feature[] = [
   {
-    title: "Your QuickBooks file is 3 to 18 months behind",
-    body: "The bank feed kept running, but no one reviewed it. Uncategorized transactions pile up, reports stop making sense, and catching up alone feels impossible. A QuickBooks catch-up works month by month until every account agrees with its statement.",
+    title: "Broken or duplicated bank feeds",
+    body: "A bank connection dropped months ago, or it reconnected and imported the same transactions twice. Either way, the cash in QuickBooks no longer matches the cash in the bank.",
   },
   {
-    title: "A tax deadline is close and the books are not ready",
-    body: "A tax return is only as good as the books behind it. A cleanup puts the year being filed first. If more time is needed, an extension moves the filing date but not the payment date, so the cleanup also produces the numbers to estimate what to pay.",
+    title: "A Balance Sheet no one has reconciled",
+    body: "Bank, credit card, and loan balances in QuickBooks do not tie to the statements. Old items sit in Undeposited Funds, and the Opening Balance Equity account keeps growing.",
   },
   {
-    title: "A lender or buyer wants financial statements",
-    body: "Banks often ask for a current Profit & Loss, a Balance Sheet, and prior-year statements that match your filed returns. A catch-up bookkeeping project produces reconciled statements that hold up to a lender's follow-up questions.",
+    title: "Personal and business spending mixed together",
+    body: "Groceries, family travel, and personal card payments are coded as business expenses, or business costs were paid from a personal account and never recorded. Both distort profit and tax.",
   },
   {
-    title: "Your bookkeeper left or went quiet",
-    body: "Reports stopped arriving, questions go unanswered, or the QuickBooks file changed hands without notes. A cleanup takes the file as it is, finds what was left unfinished, and documents every correction.",
+    title: "Contractor payments that will not support 1099s",
+    body: "Subcontractors were paid without W-9s on file, or their payments are spread across vague expense accounts. In January there is no reliable total to report for each contractor.",
+  },
+  {
+    title: "A Profit and Loss report you do not believe",
+    body: "Revenue looks too high because transfers and loan proceeds were booked as income, or margins swing wildly month to month. Decisions and tax estimates built on it are guesses.",
+  },
+  {
+    title: "Months of uncategorized transactions",
+    body: "Hundreds of items wait in the bank feed or sit in Uncategorized Income and Expense. The longer they wait, the harder it is to remember what each one was.",
   },
 ];
 
-/** The 6-Step QuickBooks Cleanup Diagnostic, in the order the work happens. */
+/** DIY, standalone bookkeeper, and our cleanup, compared on four criteria. */
+const COMPARISON_ROWS = [
+  [
+    "Tax readiness",
+    "Usually not tax-ready. Owner draws, loan payments, and asset purchases often land in expense accounts, and the preparer has to rebuild the year.",
+    "Transactions are categorized, but the chart of accounts may not map to your return, and tax questions go back and forth with a separate preparer.",
+    "The chart of accounts is mapped to the lines on your federal and Utah return, and the same team that cleans the books plans and prepares the taxes.",
+  ],
+  [
+    "Reconciliation accuracy",
+    "Bank feeds are accepted as they arrive, often with no statement reconciliation, so duplicates and missing items go unnoticed.",
+    "Monthly reconciliations are common, but prior errors in opening balances or old periods are often carried forward rather than fixed.",
+    "Every account is reconciled month by month to its statements from the last provable balance, and every correction is documented.",
+  ],
+  [
+    "Utah compliance",
+    "Utah sales tax, payroll withholding, and transient room tax entries are frequently missed or posted to expense.",
+    "Sales tax and payroll entries are recorded, while Utah tax elections such as PTET and S-Corp salary planning are usually left to someone else.",
+    "Books are checked for Utah sales tax, withholding, and transient room tax, and current numbers feed Utah PTET and S-Corp salary planning.",
+  ],
+  [
+    "Typical turnaround",
+    "Open-ended. Catch-up work competes with running the business and often stalls before a deadline.",
+    "Varies with the bookkeeper's capacity and experience with cleanup, and is often billed by the hour.",
+    "A few weeks for a few months behind, longer for a year or more across several accounts, with the timeline and fixed fee set in writing.",
+  ],
+] as const;
+
+/** The four steps of every cleanup engagement, in order. */
+const PROCESS: readonly { title: string; body: string }[] = [
+  {
+    title: `${REVIEW} diagnostic`,
+    body: "We open your QuickBooks or Xero file, read your last tax return, and measure how many months and accounts are behind. You receive a written summary of what is wrong, whether or not you hire us.",
+  },
+  {
+    title: "Fixed-scope cleanup proposal",
+    body: `You get one fixed fee, a written scope, and a timeline before anything in the file changes. Projects start at ${startingPrice}, and work outside the agreed scope pauses until you approve it.`,
+  },
+  {
+    title: "Historical reconciliation and error correction",
+    body: "We restructure the chart of accounts, reconcile every bank, card, and loan account month by month, and correct duplicates, miscoded items, and owner draws. This covers QuickBooks Online and QuickBooks Desktop files, and migrations to or from Xero.",
+  },
+  {
+    title: "Tax-ready handoff or monthly bookkeeping",
+    body: "You receive tax-ready statements and a list of every correction. From there, the file goes to your tax return, or straight into a monthly close so it never falls behind again.",
+  },
+];
+
+/** The six areas the cleanup checks, and what each one produces. */
 const DIAGNOSTIC_ROWS = [
   [
-    "1. Chart of accounts audit",
+    "Chart of accounts",
     "Duplicate, unused, and vague accounts; accounts set to the wrong type; personal and business accounts mixed together.",
     "A clean chart of accounts mapped to the lines on your tax return.",
   ],
   [
-    "2. Bank and credit card reconciliation",
+    "Bank and credit card reconciliation",
     "Every bank, credit card, and loan account compared to its statements, month by month, starting from the last balance that can be proven.",
     "Reconciled accounts with reports that tie to each statement ending balance.",
   ],
   [
-    "3. Undeposited funds and duplicate cleanup",
+    "Undeposited funds and duplicates",
     "Old balances stuck in Undeposited Funds, payments recorded twice from the bank feed and from invoices, and transfers booked as income.",
     "Revenue that matches actual deposits, with duplicates removed.",
   ],
   [
-    "4. AR and AP aging cleanup",
+    "Receivables and payables",
     "Accounts receivable and accounts payable aging reports full of invoices and bills that were paid, voided, or never real.",
     "Aging reports that show only what customers truly owe you and what you truly owe vendors.",
   ],
   [
-    "5. Payroll and owner-draw reclassification",
-    "Payroll posted as one lump sum, owner salary mixed with draws, and personal spending coded as business expense.",
-    "Correct wage, payroll tax, and equity accounts, which matters most for S-Corp owners.",
+    "Payroll, owner draws, and 1099 vendors",
+    "Payroll posted as one lump sum, owner salary mixed with draws, personal spending coded as business expense, and contractors without W-9s.",
+    "Correct wage, payroll tax, equity, and contractor accounts, which matters most for S-Corp owners.",
   ],
   [
-    "6. CPA-ready year-end handoff",
-    "Final review of the Profit & Loss, Balance Sheet, and supporting schedules for each year in scope.",
-    "Tax-ready statements, a written list of corrections, and a plan to keep the file current.",
+    "Year-end review",
+    "Final review of the Profit and Loss, Balance Sheet, and supporting schedules for each year in scope.",
+    "Tax-ready statements and a written list of corrections.",
   ],
 ] as const;
 
-const COMPARISON_ROWS = [
-  [
-    "Purpose",
-    "Repair past months and bring the books current, one time.",
-    "Keep current books accurate every month, going forward.",
-  ],
-  [
-    "When you need it",
-    "The file is months behind, reports look wrong, or a tax return or loan is waiting.",
-    "The books are already current and you want them to stay that way.",
-  ],
-  [
-    "How it is priced",
-    `Fixed project fee from ${startingPrice}, quoted upfront.`,
-    `Flat monthly fee from ${monthlyPrice}.`,
-  ],
-  [
-    "Typical timeline",
-    "A few weeks for a few months behind; longer for a year or more across several accounts.",
-    "Ongoing, with each month closed in the following month.",
-  ],
-  [
-    "What you receive",
-    "Reconciled history, corrected errors, tax-ready statements, and a list of every fix.",
-    "Monthly reconciliations, a Profit & Loss, a Balance Sheet, and sales tax readiness.",
-  ],
-] as const;
+/** Eight things an owner can check before tax season. */
+const CHECKLIST: readonly string[] = [
+  "Every bank and credit card account is reconciled to its December statement",
+  "No transactions are waiting in the bank feed or sitting in Uncategorized accounts",
+  "Undeposited Funds is empty or holds only deposits that cleared in early January",
+  "Personal purchases are recorded as owner draws or distributions, not business expenses",
+  "A W-9 is on file for every contractor you paid, with totals ready for 1099 filing",
+  "Loan payments are split between principal and interest, and balances match lender statements",
+  "Utah sales tax, payroll withholding, and any transient room tax in the books match what was filed",
+  "The Profit and Loss and Balance Sheet make sense to you, and Opening Balance Equity is zero",
+];
 
 const SCOPE_FACTORS: readonly string[] = [
   "How many months are behind, counted from the last reconciled statement",
   "How many bank, credit card, loan, and merchant accounts need reconciling",
   "How many transactions run through those accounts each month",
-  "Whether payroll, sales tax, or Park City lodging tax entries also need correcting",
+  "Whether payroll, sales tax, or transient room tax entries also need correcting",
   "Whether more than one entity, property, or location shares the same file",
-];
-
-const PREPARE: readonly string[] = [
-  "Accountant access to your QuickBooks Online or Xero file",
-  "Bank, credit card, and loan statements for the months behind",
-  "Your last filed business tax return",
-  "Payroll reports, if you have employees",
 ];
 
 const FAQS: readonly Faq[] = [
   {
-    question: "How much does QuickBooks cleanup cost in Park City?",
-    answer: `QuickBooks cleanup projects at ${siteConfig.name} start at ${startingPrice} as a one-time fixed fee. The exact fee depends on how many months are behind and how many accounts need reconciling. It is quoted in writing after the Free Tax and Books Review, before any work begins.`,
-  },
-  {
-    question: "How long does a catch-up bookkeeping project take?",
+    question: "How long does a QuickBooks cleanup take in Park City?",
     answer:
-      "It depends on the number of months, accounts, and transactions, and on how quickly statements arrive. A few months on a handful of accounts moves much faster than 18 months across several entities. The timeline is part of the written quote, and periods tied to a tax or loan deadline are worked first.",
+      "Most cleanups take a few weeks when the file is a few months behind, and longer when a year or more is missing across several accounts or entities. How quickly statements arrive matters too. The timeline is part of the written proposal, and periods tied to a tax or loan deadline are finished first.",
   },
   {
-    question: "Can a messy QuickBooks file be repaired, or do we need to start over?",
+    question: "How many years back can catch-up bookkeeping go?",
     answer:
-      "Most QuickBooks Online and Xero files can be repaired in place, which keeps your history and saved settings. When a file is too damaged to fix sensibly, the diagnostic explains why and the quote covers a fresh file with correct opening balances. You keep ownership of the file either way.",
+      "Catch-up bookkeeping can go back several years when unfiled returns, a loan, or a sale require it, as long as bank and card statements are available. Most Park City and Salt Lake Valley projects cover 3 to 18 months. Work starts with the oldest period that affects your taxes and moves forward one month at a time.",
   },
   {
-    question: "What is the difference between bookkeeping cleanup and monthly bookkeeping?",
-    answer: `Cleanup is a one-time project that repairs past months for a fixed fee from ${startingPrice}. Monthly bookkeeping keeps current books accurate for a flat monthly fee from ${monthlyPrice}. Most businesses need cleanup once, then move to monthly bookkeeping so the books never fall behind again.`,
-  },
-  {
-    question: "How many years back can a QuickBooks catch-up go?",
+    question: "Do you clean up QuickBooks Online, QuickBooks Desktop, and Xero files?",
     answer:
-      "Cleanup projects are built for businesses 3 to 18 months behind, and they can reach back several years when unfiled returns or a loan require it, as long as bank and card statements are available. The work starts with the oldest period that affects your taxes.",
+      "Yes. We clean up QuickBooks Online, QuickBooks Desktop, and Xero files. Most files can be repaired in place, which keeps your history and settings. If you want to move from Desktop to QuickBooks Online, or between QuickBooks and Xero, the migration can be part of the same fixed-fee cleanup. You keep ownership of the file.",
   },
   {
-    question: "Is the cleanup fee fixed before work starts?",
-    answer: `Yes. ${ENGAGEMENT_PROMISE} If the cleanup uncovers something outside the written scope, work on that item pauses until you approve it.`,
+    question: "Will a cleanup prepare my books for a Utah S-Corp or LLC tax return?",
+    answer:
+      "Yes. The cleanup maps your chart of accounts to the federal and Utah return your entity files, separates owner salary from draws and distributions, and produces a reconciled Balance Sheet. That is what an S-Corp return, a partnership return, or a single-member LLC's Schedule C needs, and it supports a Utah PTET decision.",
+  },
+  {
+    question: "What does QuickBooks cleanup cost?",
+    answer: `QuickBooks cleanup starts at ${startingPrice} as a one-time fixed fee. The price depends on how many months are behind, how many accounts need reconciling, monthly transaction volume, and whether payroll, sales tax, or several entities are involved. ${ENGAGEMENT_PROMISE}`,
+  },
+  {
+    question: "What happens after the cleanup is finished?",
+    answer: `You receive tax-ready statements, a list of every correction, and a recommendation for keeping the file current. Many owners move straight into monthly bookkeeping from ${monthlyPrice}, so the same team closes each month and the file never needs another cleanup. Others keep the books themselves with our written notes.`,
   },
 ];
 
@@ -180,165 +220,192 @@ export default function BookkeepingCleanupPage() {
           { name: service.name, path: service.href },
         ]}
         eyebrow={service.name}
-        title="QuickBooks cleanup and catch-up bookkeeping for Park City and Salt Lake Valley businesses"
-        intro={`A QuickBooks cleanup is a fixed-fee project that reconciles past months, removes duplicates and errors, and leaves you with tax-ready books. We do it for owners in Park City, Heber City, and the Salt Lake Valley whose files have fallen behind. Projects start at ${startingPrice}, quoted upfront after a Free Tax and Books Review.`}
-        answerQuestion="What does QuickBooks cleanup cost, and how does it start?"
-        answer={`QuickBooks cleanup starts at ${startingPrice} as a one-time fixed fee. The price depends on how many months are behind and how many accounts need reconciling. It begins with a Free Tax and Books Review: we inspect your QuickBooks or Xero file, run a six-step diagnostic, and quote one fixed fee in writing before any work starts.`}
-        secondaryCta={{ label: "Compare cleanup and monthly pricing", href: "/pricing" }}
+        title="QuickBooks Cleanup and Catch-Up Bookkeeping in Park City, UT"
+        intro="Months behind, staring at hundreds of uncategorized transactions, with tax season getting closer? We catch up and repair QuickBooks files for business owners in Park City, Kimball Junction, Heber City, and the Salt Lake Valley, then hand back reconciled, tax-ready books."
+        answerQuestion="What is a QuickBooks cleanup?"
+        answer={`A QuickBooks cleanup is a fixed-fee project that reconciles every past month, corrects errors, and leaves your books ready for your tax return. Ours start at ${startingPrice}, quoted in writing after a ${REVIEW}.`}
+        cta={{ label: `Schedule Your ${REVIEW}`, href: siteConfig.cta.href }}
+        secondaryCta={{ label: "Compare cleanup and monthly bookkeeping pricing", href: "/pricing" }}
       />
 
       <Section
-        id="situations"
-        heading="When Park City businesses need a QuickBooks cleanup"
-        intro="These are the four most common reasons owners in Summit County, Wasatch County, and the Salt Lake Valley ask for catch-up bookkeeping. Each one gets harder and more expensive to fix the longer it waits."
+        id="signs"
+        heading="Signs your QuickBooks file needs a professional cleanup"
+        intro="Any one of these means the reports in your QuickBooks file cannot be trusted for taxes, a loan, or a decision. Two or more usually means the file is months behind."
       >
-        <FeatureGrid items={SITUATIONS} columns={2} />
+        <FeatureGrid items={SIGNS} />
       </Section>
 
       <Section
-        id="diagnostic"
+        id="comparison"
         tone="stone"
-        heading="The 6-Step QuickBooks Cleanup Diagnostic"
-        intro="Every QuickBooks cleanup at Solution Accountants follows the same six steps, in the same order. The diagnostic during your free review shows which steps your file needs and how much work each one involves."
+        heading="DIY bookkeeping vs. a standalone bookkeeper vs. a tax-integrated QuickBooks cleanup"
+        intro="Three common ways Park City owners try to catch up their books, compared on the four things that decide whether the result holds up at tax time."
       >
         <DataTable
-          caption="6-Step QuickBooks Cleanup Diagnostic: what each step checks and what it produces"
-          columns={["Diagnostic step", "What we check and fix", "What you get"]}
-          rows={DIAGNOSTIC_ROWS}
-        />
-        <div className="mt-10">
-          <Prose>
-            <h3>Why the cleanup steps run in this order</h3>
-            <p>
-              A QuickBooks cleanup starts with the chart of accounts because
-              every later correction depends on it. Reconciling a bank account
-              into the wrong category only moves the error. Once the accounts
-              are right, bank and credit card reconciliations prove the cash.
-              Undeposited funds and duplicates come next, because they inflate
-              revenue until the deposits are matched. Receivables, payables,
-              and payroll follow, and the year-end handoff comes last, when
-              every balance can be tied to a statement.
-            </p>
-            <h3>What the diagnostic tells you before you commit</h3>
-            <p>
-              The diagnostic during the Free Tax and Books Review measures
-              how far behind the QuickBooks file is, how many accounts need
-              reconciling, and which of the six steps carry the most work.
-              That measurement sets the fixed fee. You see the scope, the
-              price, and the timeline in writing, and nothing in the file
-              changes until you approve them.
-            </p>
-          </Prose>
-        </div>
-        <InlineCta
-          text="Find out how far behind your QuickBooks file really is. The diagnostic is part of the free review, and you keep the written summary either way."
-        />
-      </Section>
-
-      <Section
-        id="cleanup-vs-monthly"
-        heading="When you need cleanup vs. monthly bookkeeping"
-        intro="QuickBooks cleanup and monthly bookkeeping solve different problems. Cleanup repairs the past once. Monthly bookkeeping keeps the present accurate. This table shows which one fits your situation."
-      >
-        <DataTable
-          caption="QuickBooks cleanup compared with monthly bookkeeping"
-          columns={["Question", "QuickBooks cleanup and catch-up", "Monthly bookkeeping"]}
+          caption="DIY bookkeeping, a standalone bookkeeper, and a tax-integrated QuickBooks cleanup compared on tax readiness, reconciliation accuracy, Utah compliance, and typical turnaround"
+          columns={[
+            "Criteria",
+            "DIY bookkeeping",
+            "Standalone bookkeeper",
+            `QuickBooks cleanup with ${siteConfig.name}`,
+          ]}
           rows={COMPARISON_ROWS}
+          minWidth="min-w-[56rem]"
         />
-        <div className="mt-10">
-          <Prose>
-            <p>
-              Most businesses need a cleanup once, then move straight into{" "}
-              <TextLink href="/services/bookkeeping">
-                monthly bookkeeping and financial reporting
-              </TextLink>{" "}
-              so the file never falls behind again. When the same team that
-              cleaned the books also closes them each month, the cleanup
-              never has to be repeated, and your tax preparer receives books
-              that already tie out. You can see both fees side by side on our{" "}
-              <TextLink href="/pricing">
-                transparent pricing and monthly packages page
-              </TextLink>
-              .
-            </p>
-          </Prose>
-        </div>
       </Section>
 
       <Section
-        id="fixed-fee"
+        id="process"
+        heading="Our 4-step QuickBooks cleanup process"
+        intro="Every catch-up bookkeeping project follows the same four steps. You know the scope, the fee, and the timeline before a single transaction changes."
+      >
+        <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {PROCESS.map((step, index) => (
+            <li key={step.title} className="rounded-2xl border border-line bg-paper p-6">
+              <span
+                aria-hidden="true"
+                className="flex size-9 items-center justify-center rounded-full bg-accent font-bold text-paper"
+              >
+                {index + 1}
+              </span>
+              <h3 className="mt-4 text-lg">
+                <span className="sr-only">{`Step ${index + 1}: `}</span>
+                {step.title}
+              </h3>
+              <p className="mt-2 leading-relaxed text-muted">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-12">
+          <DataTable
+            caption="The six areas every QuickBooks cleanup checks in step 3, and what each one produces"
+            columns={["Cleanup area", "What we check and fix", "What you get"]}
+            rows={DIAGNOSTIC_ROWS}
+          />
+        </div>
+        <InlineCta text="Find out how far behind your QuickBooks file really is. The diagnostic is part of the free review, and you keep the written summary either way." />
+      </Section>
+
+      <Section
+        id="checklist"
+        tone="stone"
+        heading="QuickBooks cleanup readiness checklist"
+        intro="Check these eight items before tax season. Every box you cannot tick is something your tax preparer will ask about, and a sign the file needs a cleanup."
+      >
+        <div className="max-w-3xl">
+          <fieldset
+            aria-describedby="checklist-note"
+            className="rounded-2xl border border-line bg-paper p-6 sm:p-8">
+            <legend className="px-2 font-heading text-lg font-bold text-ink">
+              Before tax season, confirm that:
+            </legend>
+            <ul className="mt-2 space-y-4">
+              {CHECKLIST.map((item, index) => (
+                <li key={item}>
+                  <label
+                    htmlFor={`checklist-${index}`}
+                    className="flex min-h-11 cursor-pointer items-start gap-3 text-ink"
+                  >
+                    <input
+                      id={`checklist-${index}`}
+                      type="checkbox"
+                      className="mt-1 size-5 shrink-0 cursor-pointer accent-accent"
+                    />
+                    <span>{item}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </fieldset>
+          <p id="checklist-note" className="mt-4 text-sm text-muted">
+            Your answers stay in your browser and are not sent anywhere.
+          </p>
+        </div>
+        <InlineCta text="Left two or more boxes unchecked? The free review confirms what needs fixing and quotes one fixed fee to fix it." />
+      </Section>
+
+      <Section
+        id="industries"
+        heading="QuickBooks cleanup for Park City industries"
+        intro="Local industries break QuickBooks files in predictable ways. These are the three we clean up most often in Summit County, the Wasatch Back, and the Salt Lake Valley."
+      >
+        <Prose>
+          <h3>Construction and contractors: job costing and WIP</h3>
+          <p>
+            Park City and Heber City builders often run every home or project
+            through one income account, so no one can tell which job made
+            money. A contractor cleanup sets up each job in QuickBooks,
+            reassigns materials, labor, and subcontractor costs to the right
+            job, tracks retainage, and rebuilds the work-in-progress schedule
+            that shows over and under billings for lenders and sureties. Our{" "}
+            <TextLink href={construction.href}>
+              construction accounting and contractor bookkeeping
+            </TextLink>{" "}
+            page covers the monthly method that follows.
+          </p>
+          <h3>Short-term rentals: Airbnb and Vrbo payouts and Utah transient room tax</h3>
+          <p>
+            Airbnb and Vrbo deposit a net payout after fees, cleaning charges,
+            and taxes, so a deposit rarely matches a booking. A short-term
+            rental cleanup grosses up each payout, records platform fees and
+            cleaning costs by property, and separates rental income from
+            personal use. It also checks which Utah sales and transient room
+            taxes the platform remitted and which you owe on direct or
+            property manager bookings. Our{" "}
+            <TextLink href={rentals.href}>
+              short-term rental and real estate investor accounting
+            </TextLink>{" "}
+            page explains the rules in more detail.
+          </p>
+          <h3>Hospitality and professional services</h3>
+          <p>
+            Main Street restaurants, lodges, and retailers earn most of their
+            year between December and March, and tips, gift cards, and
+            merchant processor deposits make winter books hard to reconcile.
+            Professional service firms in Kimball Junction and the Salt Lake
+            Valley more often struggle with retainers, unbilled time, and
+            owner expenses mixed into the business. A cleanup ties every
+            processor and payroll deposit to the bank, so you can see whether
+            a strong season was truly profitable.
+          </p>
+        </Prose>
+      </Section>
+
+      <Section
+        id="pricing"
         tone="stone"
         heading="How fixed-fee QuickBooks cleanup pricing is scoped"
-        intro={`QuickBooks cleanup at Solution Accountants is priced as one fixed project fee, starting at ${startingPrice}, never by the hour. The fee is quoted after the free review and approved by you in writing before work begins.`}
+        intro={`QuickBooks cleanup is priced as one fixed project fee, starting at ${startingPrice}, never by the hour. The fee is quoted after the free review and approved by you in writing before work begins.`}
         aside={<PricingCards tiers={[tier]} />}
       >
         <p className="mb-4 font-semibold text-ink">What sets a cleanup quote:</p>
         <ItemList items={SCOPE_FACTORS} variant="dot" />
         <div className="mt-8">
           <Prose>
-            <h3>Why a fixed cleanup fee protects you</h3>
             <p>
-              Hourly cleanup billing rewards slow work and leaves you
-              guessing at the final bill. A fixed QuickBooks cleanup fee puts
-              the risk on the bookkeeper: if a month takes longer than
-              expected, the price does not change. If the work uncovers
-              something genuinely outside the written scope, such as an
-              extra bank account no one mentioned, work on that item pauses
-              until you approve it.
+              Hourly cleanup billing rewards slow work and leaves you guessing
+              at the final bill. With a fixed fee, if a month takes longer than
+              expected, the price does not change. Once the books are current,
+              most owners move into{" "}
+              <TextLink href="/services/bookkeeping">
+                monthly bookkeeping and financial reporting
+              </TextLink>{" "}
+              from {monthlyPrice}, so the cleanup never has to be repeated. See
+              both fees side by side on our{" "}
+              <TextLink href="/pricing">
+                transparent pricing and monthly packages
+              </TextLink>{" "}
+              page.
             </p>
           </Prose>
         </div>
       </Section>
 
       <Section
-        id="process"
-        heading="How a QuickBooks catch-up project runs from start to finish"
-        intro="A catch-up bookkeeping project moves through three phases: review, repair, and handoff. You know the scope and the price before a single transaction changes."
-        aside={<BooksRescueCard />}
-      >
-        <Prose>
-          <h3>Phase one: free review and fixed quote</h3>
-          <p>
-            The Free Tax and Books Review inspects your QuickBooks or Xero
-            file, your last tax return, and your bank and card statements.
-            You receive a written summary of what needs fixing and a fixed
-            cleanup fee.
-          </p>
-          <h3>Phase two: month-by-month repair</h3>
-          <p>
-            Each month in scope is reconciled and corrected in order, so
-            every month starts from a proven balance. Periods tied to a tax
-            return or a loan application are completed first.
-          </p>
-          <h3>Phase three: CPA-ready handoff</h3>
-          <p>
-            You receive tax-ready statements, a list of every correction, and
-            a recommendation for keeping the file current, whether you keep
-            the books yourself or hand the monthly close to us.
-          </p>
-          <p>
-            Contractors can also set up job costing during the cleanup, as
-            described on our{" "}
-            <TextLink href="/industries/construction-contractors">
-              construction accounting and contractor bookkeeping
-            </TextLink>{" "}
-            page. Builders and trades east of Park City often start here, and
-            our{" "}
-            <TextLink href="/locations/heber-city-wasatch-back">
-              Heber City and Wasatch Back accounting
-            </TextLink>{" "}
-            page covers the most common local bottlenecks.
-          </p>
-        </Prose>
-        <p className="mt-8 mb-4 font-semibold text-ink">What helps a cleanup start quickly:</p>
-        <ItemList items={PREPARE} />
-      </Section>
-
-      <Section
         id="faq"
-        tone="stone"
         heading="QuickBooks cleanup questions from Park City and Salt Lake Valley owners"
-        intro="Cost, timing, software, and scope for catch-up bookkeeping, answered plainly."
+        intro="Timing, software, taxes, cost, and what comes next, answered plainly."
       >
         <div className="max-w-3xl">
           <FaqSection faqs={FAQS} />
@@ -359,7 +426,8 @@ export default function BookkeepingCleanupPage() {
 
       <CtaBanner
         title="Get a fixed quote for your QuickBooks cleanup"
-        description="Our Park City team reviews your file, runs the six-step diagnostic, and quotes one fixed fee in writing. The review is free and carries no obligation."
+        description={`Our Park City team reviews your file, measures how far behind it is, and quotes one fixed fee in writing. The ${REVIEW} carries no cost and no obligation.`}
+        label={`Schedule Your ${REVIEW}`}
       />
       <JsonLd data={serviceSchema(service, [tier])} />
     </>
