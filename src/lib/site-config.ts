@@ -148,7 +148,8 @@ export interface SiteConfig {
  * JSON-LD business and service nodes, so every node points at one file.
  * Social share cards are separate: src/app/opengraph-image.tsx and
  * twitter-image.tsx render 1200x630 PNGs, with page-specific versions beside
- * the PTET guide and the PTET calculator. They embed this logo.
+ * the PTET guide, the PTET calculator, and the S-Corp calculator. They embed
+ * this logo.
  */
 export const BRAND_IMAGE_PATH = "/logo.png";
 
@@ -593,6 +594,13 @@ export const siteConfig: SiteConfig = {
       label: "2026 Utah PTET & SALT Cap Savings Calculator",
       summary:
         "Enter your filing status, MAGI, K-1 income, and federal bracket to estimate your 2026 SALT cap, the 4.45% Utah PTET payment due by December 31, and the federal tax it could save.",
+    },
+    {
+      href: "/tools/utah-s-corp-tax-calculator",
+      cue: "Open the S-Corp savings calculator",
+      label: "2026 Utah S-Corp Tax Savings Calculator",
+      summary:
+        "Enter your projected net profit, a reasonable owner salary, and your filing status to compare 2026 self-employment tax as an LLC with S-Corp payroll tax, net of payroll and 1120-S costs.",
     },
   ],
 

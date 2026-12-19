@@ -67,6 +67,8 @@ const CLIENT_COMPONENTS = [
   // The interactive 2026 Utah PTET and SALT cap calculator widget only. Its
   // page, educational copy, and benchmark tables stay server components.
   "src/components/UtahPtetCalculator.tsx",
+  // The interactive 2026 Utah S-Corp tax savings calculator widget only.
+  "src/components/UtahSCorpCalculator.tsx",
 ];
 
 const errors: string[] = [];

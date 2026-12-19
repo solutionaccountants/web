@@ -506,7 +506,11 @@ export default function UtahPtetSaltGuide2026Page() {
             <li>
               <strong>Confirm the owner salary.</strong> A reasonable W-2
               salary supports the S-Corp election and changes how much profit
-              flows to the K-1.
+              flows to the K-1. Test it in our{" "}
+              <TextLink href="/tools/utah-s-corp-tax-calculator">
+                2026 Utah S-Corp tax savings calculator
+              </TextLink>
+              .
             </li>
             <li>
               <strong>Pay through TAP before December 31.</strong> Leave time

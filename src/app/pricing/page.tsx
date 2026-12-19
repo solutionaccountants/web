@@ -294,6 +294,14 @@ export default function PricingPage() {
               </TextLink>
               .
             </p>
+            <p>
+              Deciding whether S-Corp payroll and a Form 1120-S are worth the
+              fee? Our free{" "}
+              <TextLink href="/tools/utah-s-corp-tax-calculator">
+                2026 Utah S-Corp tax savings calculator
+              </TextLink>{" "}
+              nets those costs against the self-employment tax you would save.
+            </p>
           </Prose>
         </div>
       </Section>

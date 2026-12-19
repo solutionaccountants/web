@@ -7,6 +7,7 @@ import { ArrowRightIcon } from "@/components/visuals/icons";
 import {
   absoluteUrl,
   getService,
+  getTool,
   siteConfig,
   type Service,
 } from "@/lib/site-config";
@@ -305,6 +306,14 @@ export default function ServicesPage() {
             className="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong"
           >
             the industries we serve in Park City and the Salt Lake Valley
+          </Link>
+          . Weighing an S-Corp election? Estimate the payroll tax savings
+          with our{" "}
+          <Link
+            href={getTool("/tools/utah-s-corp-tax-calculator").href}
+            className="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong"
+          >
+            {getTool("/tools/utah-s-corp-tax-calculator").label}
           </Link>
           .
         </p>
