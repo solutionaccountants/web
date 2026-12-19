@@ -142,6 +142,12 @@ export interface SiteConfig {
 }
 
 /**
+ * The brand image served from /public. It is the logo and image in the
+ * JSON-LD business and service nodes, so every node points at one file.
+ */
+export const BRAND_IMAGE_PATH = "/logo.png";
+
+/**
  * Utah's flat income tax rate. It is the same for individuals, corporations,
  * and the pass-through entity (TC-75) election. Source: 2026 S.B. 60, which
  * applies to tax years beginning on or after January 1, 2026.

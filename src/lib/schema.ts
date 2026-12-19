@@ -8,6 +8,7 @@ import type {
 } from "schema-dts";
 import {
   absoluteUrl,
+  BRAND_IMAGE_PATH,
   siteConfig,
   type PricingTier,
   type Service,
@@ -15,6 +16,22 @@ import {
 
 const CONTEXT = "https://schema.org";
 const BUSINESS_ID = `${siteConfig.url}/#business`;
+const BRAND_IMAGE = absoluteUrl(BRAND_IMAGE_PATH);
+/** Relative price level for LocalBusiness rich results. */
+const PRICE_RANGE = "$$";
+
+/**
+ * The firm as provider of a page's Service node. It points at the full
+ * business node by @id and repeats its image and price range, so the
+ * AccountingService on each page carries the fields search engines check.
+ */
+const provider = {
+  "@type": "AccountingService" as const,
+  "@id": BUSINESS_ID,
+  name: siteConfig.name,
+  image: BRAND_IMAGE,
+  priceRange: PRICE_RANGE,
+};
 
 const areaServed = siteConfig.areaServed.map((area) => ({
   "@type": area.type,
@@ -50,8 +67,9 @@ export function accountingServiceSchema(): MultiTypeNode {
     name: siteConfig.name,
     legalName: siteConfig.name,
     url: siteConfig.url,
-    logo: absoluteUrl("/logo.png"),
-    image: absoluteUrl("/logo.png"),
+    logo: BRAND_IMAGE,
+    image: BRAND_IMAGE,
+    priceRange: PRICE_RANGE,
     description: siteConfig.description,
     disambiguatingDescription: `${siteConfig.name} is a bookkeeping, tax, and advisory firm at ${address.streetAddress}, ${address.city}, Utah, in the United States.`,
     email: siteConfig.email,
@@ -130,7 +148,8 @@ export function serviceSchema(
     serviceType: service.name,
     description: service.summary,
     url: absoluteUrl(service.href),
-    provider: { "@type": "AccountingService", "@id": BUSINESS_ID },
+    image: BRAND_IMAGE,
+    provider,
     areaServed,
     ...(offers.length > 0 ? { offers } : {}),
   };
@@ -208,7 +227,8 @@ export function pageServiceSchema(
     serviceType: [...input.serviceType],
     description: input.description,
     url: absoluteUrl(input.path),
-    provider: { "@type": "AccountingService", "@id": BUSINESS_ID },
+    image: BRAND_IMAGE,
+    provider,
     areaServed: input.areas
       ? input.areas.map((area) => ({
           "@type": area.type ?? "City",
@@ -251,7 +271,7 @@ export function articleSchema(
       "@type": "Organization",
       "@id": BUSINESS_ID,
       name: siteConfig.name,
-      logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png") },
+      logo: { "@type": "ImageObject", url: BRAND_IMAGE },
     },
     about: ["Utah small business tax", "Bookkeeping", "Pass-through entity tax"],
   };
