@@ -315,6 +315,19 @@ export default function FractionalCfoPage() {
               . Every package and starting rate is listed on our{" "}
               <TextLink href="/pricing">transparent pricing page</TextLink>.
             </p>
+            <p>
+              Venture-backed and SaaS companies can read how runway models and
+              deferred revenue fit together on our{" "}
+              <TextLink href="/industries/tech-founders-saas">
+                tech founder and SaaS startup accounting
+              </TextLink>{" "}
+              page, and growing companies in the valley can see how we work
+              with them on our{" "}
+              <TextLink href="/locations/salt-lake-city">
+                Salt Lake City small business accounting
+              </TextLink>{" "}
+              page.
+            </p>
           </Prose>
         </div>
       </Section>

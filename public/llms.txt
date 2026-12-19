@@ -19,7 +19,10 @@
 - Snyderville
 - Deer Valley
 - Heber City
+- Midway
+- Kamas
 - Summit County
+- Wasatch County
 - Salt Lake City
 - Draper
 - Lehi
@@ -92,9 +95,17 @@ We plan and prepare complex personal returns for founders, executives, and inves
 
 Our office is in Park City, Utah. These pages cover how we serve each part of our region.
 
-- [Park City & Summit County](https://solutionaccountants.com/locations/park-city): Bookkeeping, tax, and advisory for seasonal hospitality, short-term rentals, local service businesses, and multi-state high earners in Park City, Old Town, Kimball Junction, the Snyderville Basin, and Deer Valley.
-- [Heber City & Midway](https://solutionaccountants.com/locations/heber-city): Job costing, contractor 1099 compliance, payroll, and tax planning for trades, custom home builders, and family-owned businesses in Heber City, Midway, and Wasatch County.
-- [Salt Lake City & the Wasatch Front](https://solutionaccountants.com/locations/salt-lake-city): Multi-entity LLC and S-Corp accounting, Utah PTET planning, equity compensation tax, and cloud-first QuickBooks and Xero advisory for Salt Lake City, Sugar House, Millcreek, Holladay, Draper, and Sandy.
+- [Park City Accountant & Bookkeeping](https://solutionaccountants.com/locations/park-city): Bookkeeping, tax planning, and advisory from our Kimball Junction office for seasonal hospitality businesses, second-home and short-term rental owners, and multi-state residents in Old Town, Deer Valley, Snyderville, Prospector, Silver Springs, and Park Meadows.
+- [Salt Lake City Small Business Accounting](https://solutionaccountants.com/locations/salt-lake-city): Monthly close, QuickBooks cleanup, fractional CFO support, and multi-entity S-Corp tax planning for growing companies in Downtown Salt Lake City, Sugar House, Murray, Sandy, Draper, and the Lehi tech corridor.
+- [Heber City & Wasatch Back Accounting](https://solutionaccountants.com/locations/heber-city-wasatch-back): QuickBooks cleanup, job costing, and S-Corp and PTET tax planning for custom home builders, trades, ranch and land owners, and local service businesses in Heber City, Midway, Daniel, Charleston, Kamas, and Coalville.
+
+## Industry pages
+
+Dedicated pages for the industries we serve most, with their tax rules, bookkeeping methods, and pricing.
+
+- [Construction Accounting & Contractor Bookkeeping](https://solutionaccountants.com/industries/construction-contractors): QuickBooks job costing, WIP schedules, progress billing, subcontractor 1099 compliance, and Section 179 equipment planning for Utah builders and trades.
+- [Short-Term Rental & Real Estate Investor Accounting](https://solutionaccountants.com/industries/real-estate-short-term-rentals): Property-level Airbnb and VRBO bookkeeping, transient room and sales tax readiness, cost segregation coordination, material participation records, and multi-property K-1 accounting.
+- [Tech Founder & SaaS Startup Accounting](https://solutionaccountants.com/industries/tech-founders-saas): RSU, ISO, and NSO tax planning, 83(b) awareness, multi-state remote payroll, SaaS deferred revenue bookkeeping, R&D credit coordination, and 13-week runway models.
 
 ## Resources
 
@@ -150,9 +161,12 @@ Our Park City team reviews last year's tax return, QuickBooks or Xero ledger hea
 - [Payroll & Compliance Solutions](https://solutionaccountants.com/services/payroll-compliance)
 - [QuickBooks Cleanup & Catch-Up Bookkeeping](https://solutionaccountants.com/services/bookkeeping-cleanup)
 - [High-Earner & Multi-State Individual Tax](https://solutionaccountants.com/services/individual-high-earner-tax)
-- [Park City & Summit County](https://solutionaccountants.com/locations/park-city)
-- [Heber City & Midway](https://solutionaccountants.com/locations/heber-city)
-- [Salt Lake City & the Wasatch Front](https://solutionaccountants.com/locations/salt-lake-city)
+- [Park City Accountant & Bookkeeping](https://solutionaccountants.com/locations/park-city)
+- [Salt Lake City Small Business Accounting](https://solutionaccountants.com/locations/salt-lake-city)
+- [Heber City & Wasatch Back Accounting](https://solutionaccountants.com/locations/heber-city-wasatch-back)
+- [Construction Accounting & Contractor Bookkeeping](https://solutionaccountants.com/industries/construction-contractors)
+- [Short-Term Rental & Real Estate Investor Accounting](https://solutionaccountants.com/industries/real-estate-short-term-rentals)
+- [Tech Founder & SaaS Startup Accounting](https://solutionaccountants.com/industries/tech-founders-saas)
 - [Utah Small Business Tax & Bookkeeping Guide](https://solutionaccountants.com/resources/utah-business-tax-guide)
 - [Privacy Policy](https://solutionaccountants.com/privacy-policy)
 - [Terms of Service](https://solutionaccountants.com/terms)

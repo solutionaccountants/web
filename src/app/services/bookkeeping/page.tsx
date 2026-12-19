@@ -3,6 +3,7 @@ import { FeatureGrid, type Feature } from "@/components/FeatureGrid";
 import { ItemList } from "@/components/ItemList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { Prose, TextLink } from "@/components/Prose";
 import { RelatedServices } from "@/components/RelatedServices";
 import { Section } from "@/components/Section";
 import { CtaBanner } from "@/components/visuals/CtaBanner";
@@ -137,6 +138,23 @@ export default function BookkeepingPage() {
       >
         <div className="max-w-3xl">
           <ItemList items={SIGNS} variant="dot" />
+        </div>
+        <div className="mt-8">
+          <Prose>
+            <p>
+              Some industries need more than a standard chart of accounts.
+              Builders and trades need job costing, described on our{" "}
+              <TextLink href="/industries/construction-contractors">
+                construction accounting and contractor bookkeeping
+              </TextLink>{" "}
+              page, and rental owners need books kept by property, described
+              on our{" "}
+              <TextLink href="/industries/real-estate-short-term-rentals">
+                short-term rental and real estate investor accounting
+              </TextLink>{" "}
+              page.
+            </p>
+          </Prose>
         </div>
       </Section>
 

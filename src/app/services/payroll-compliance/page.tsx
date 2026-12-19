@@ -3,6 +3,7 @@ import { FeatureGrid, type Feature } from "@/components/FeatureGrid";
 import { ItemList } from "@/components/ItemList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { Prose, TextLink } from "@/components/Prose";
 import { RelatedServices } from "@/components/RelatedServices";
 import { Section } from "@/components/Section";
 import { CtaBanner } from "@/components/visuals/CtaBanner";
@@ -135,6 +136,23 @@ export default function PayrollCompliancePage() {
       >
         <div className="max-w-3xl">
           <ItemList items={SIGNS} variant="dot" />
+        </div>
+        <div className="mt-8">
+          <Prose>
+            <p>
+              Contractors who pay crews and subcontractors can see how payroll
+              and 1099s fit into job costing on our{" "}
+              <TextLink href="/industries/construction-contractors">
+                construction accounting and contractor bookkeeping
+              </TextLink>{" "}
+              page. Employers with remote staff outside Utah can read about
+              multi-state registrations on our{" "}
+              <TextLink href="/locations/salt-lake-city">
+                Salt Lake City small business accounting
+              </TextLink>{" "}
+              page.
+            </p>
+          </Prose>
         </div>
       </Section>
 

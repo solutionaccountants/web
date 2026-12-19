@@ -140,6 +140,23 @@ export default function HighEarnerTaxPage() {
           </Link>
           {" may also reduce your federal tax, and it has to be made before the entity's year ends."}
         </p>
+        <p className="mt-4 leading-relaxed text-muted">
+          {"Paid in RSUs or stock options? Our "}
+          <Link
+            href="/industries/tech-founders-saas"
+            className="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong"
+          >
+            tech founder and SaaS startup accounting
+          </Link>
+          {" page explains how each type of equity is taxed. Second-home owners can read about residency and rental rules on our "}
+          <Link
+            href="/locations/park-city"
+            className="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong"
+          >
+            Park City accountant and bookkeeping
+          </Link>
+          {" page."}
+        </p>
       </Section>
 
       <Section

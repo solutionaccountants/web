@@ -1,147 +1,159 @@
 import type { Metadata } from "next";
-import type { Feature } from "@/components/FeatureGrid";
-import { LocationBody } from "@/components/LocationBody";
+import { DataTable } from "@/components/DataTable";
+import { FeatureGrid, type Feature } from "@/components/FeatureGrid";
+import { LandingClose } from "@/components/LandingClose";
 import { PageHero } from "@/components/PageHero";
-import type { Faq, LocationSchemaInput } from "@/lib/schema";
+import { Prose, TextLink } from "@/components/Prose";
+import { Section } from "@/components/Section";
+import { InlineCta } from "@/components/visuals/InlineCta";
+import type { Faq, PageServiceInput } from "@/lib/schema";
 import {
   absoluteUrl,
+  formatPrice,
   getLocation,
+  getPricingTier,
   siteConfig,
   UTAH_INCOME_TAX,
 } from "@/lib/site-config";
 
 const place = getLocation("salt-lake-city");
-const TITLE = "Salt Lake City Accountants for Multi-Entity Owners & Founders";
+const { rate: RATE, year: YEAR } = UTAH_INCOME_TAX;
+const { address } = siteConfig;
+
+const cleanup = getPricingTier("cleanup-project");
+const bookkeeping = getPricingTier("bookkeeping-essentials");
+const growth = getPricingTier("bookkeeping-growth");
+const businessTax = getPricingTier("business-tax-planning");
+const cfo = getPricingTier("fractional-cfo");
+
+const TITLE = "Salt Lake City Small Business Accountant & Fractional CFO";
 const DESCRIPTION =
-  "Salt Lake City accounting for multi-entity LLCs and S-Corps, professional firms, and tech founders: Utah PTET planning, equity pay tax, and QuickBooks or Xero advisory.";
+  "Small business accounting for Salt Lake City, Sugar House, Draper, and Lehi: QuickBooks cleanup, monthly close, fractional CFO, and multi-entity tax planning.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: absoluteUrl(place.href) },
   openGraph: {
     type: "website",
     url: absoluteUrl(place.href),
     siteName: siteConfig.name,
-    title: `${TITLE} | ${siteConfig.name}`,
+    title: TITLE,
     description: DESCRIPTION,
   },
 };
 
-const SCHEMA: LocationSchemaInput = {
+const SCHEMA: PageServiceInput = {
   path: place.href,
-  name: place.name,
+  name: "Salt Lake City small business accounting and fractional CFO services",
+  serviceType: ["Bookkeeping", "Fractional CFO", "Tax planning", "QuickBooks cleanup"],
   description: DESCRIPTION,
   areas: [
     { name: "Salt Lake City" },
     { name: "Sugar House", type: "AdministrativeArea" },
-    { name: "Millcreek" },
-    { name: "Holladay" },
-    { name: "Draper" },
+    { name: "Murray" },
     { name: "Sandy" },
+    { name: "Draper" },
+    { name: "Lehi" },
     { name: "Salt Lake County", type: "AdministrativeArea" },
-    { name: "Wasatch Front", type: "AdministrativeArea" },
+    { name: "Utah County", type: "AdministrativeArea" },
   ],
+  tiers: [bookkeeping, growth, cleanup, businessTax, cfo],
 };
 
-const AREAS: readonly Feature[] = [
+const NEIGHBORHOODS: readonly Feature[] = [
   {
-    title: "Salt Lake City and downtown",
-    body: "Law firms, medical groups, design studios, startups, and restaurants fill the downtown core and the neighborhoods around it. These owners usually need clean monthly reporting for partners, investors, or lenders, not just a year-end return.",
+    title: "Downtown Salt Lake City",
+    body: "Law firms, agencies, medical groups, and venture-backed startups in the downtown core usually report to partners, a board, or a lender. They need a monthly close that lands on a fixed date and financial statements that hold up to questions.",
   },
   {
     title: "Sugar House",
-    body: "Independent restaurants, retailers, creative studios, and wellness businesses give Sugar House its character. Point-of-sale data, tips, inventory, and thin margins make accurate monthly books the best way to see whether a good-looking month was a profitable one.",
+    body: "Independent restaurants, retailers, studios, and wellness businesses give Sugar House its character. Point-of-sale exports, tips, inventory, and thin margins mean accurate monthly books are the only way to see whether a busy month made money.",
   },
   {
-    title: "Millcreek and Holladay",
-    body: "Consultants, physicians, financial professionals, and owners of established companies often run their businesses from these neighborhoods. Profit is strong, so entity structure, retirement contributions, and owner pay get most of our attention.",
+    title: "Murray",
+    body: "Murray's central location draws medical and dental practices, distributors, and family-owned service companies. Many have grown from one entity into several, with a building held in its own LLC, so intercompany rent and clean entity books matter.",
   },
   {
-    title: "Draper and the south end of the valley",
-    body: "Draper sits close to the tech and life sciences companies of the Silicon Slopes corridor. We work with founders and executives here whose personal returns involve stock options, restricted stock units, and income from companies based in other states.",
+    title: "Sandy",
+    body: "Sandy owners run trades, franchises, fitness and recreation businesses, and professional offices along the south end of the valley. Payroll for growing teams and S-Corp owner pay are the most common places we start.",
   },
   {
-    title: "Sandy and the South Valley",
-    body: "Dental and medical practices, auto and home services, builders, and growing retailers anchor Sandy's business community. Payroll, equipment purchases, and a second location are the common reasons owners call us.",
+    title: "Draper",
+    body: "Draper is home to software, fintech, and healthcare companies as well as established service firms. Founders here often hold equity, run multi-state payroll, and need a fractional CFO before they need a full-time one.",
   },
   {
-    title: "The Wasatch Front corridor",
-    body: "From Murray and Midvale to Lehi and Ogden, many clients work with us entirely online. Cloud accounting, secure document sharing, and video meetings mean distance along I-15 never slows your close.",
+    title: "Lehi and the Silicon Slopes corridor",
+    body: "From Lehi to Thanksgiving Point, the Silicon Slopes corridor is full of SaaS companies, startups, and employees paid partly in RSUs or options. Deferred revenue, equity tax, and remote employees in other states shape most of the work here.",
   },
 ];
 
-const INDUSTRIES: readonly Feature[] = [
-  {
-    title: "Growing multi-entity LLCs and S-Corps",
-    body: "An operating company, a holding company, and a real estate LLC each need their own books, and money that moves between them needs a paper trail. We keep separate files, record intercompany loans correctly, track each owner's basis, and report across entities so you see the whole group.",
-  },
-  {
-    title: "Professional service firms",
-    body: "Law, medical, dental, engineering, marketing, and advisory firms have partners to pay, client money to protect, and billing to track. We handle trust and retainer accounting, partner and owner compensation, retirement plan timing, and reporting on work in progress and receivables.",
-  },
-  {
-    title: "Remote tech founders and executives with equity pay",
-    body: "Incentive and nonqualified stock options, restricted stock units, 83(b) elections, and company sales create large, uneven tax bills. We project each vest or exercise, compare withholding with the real tax, and prepare Utah and other-state returns for people who live here and work for companies elsewhere.",
-  },
-  {
-    title: "Cloud-first QuickBooks and Xero advisory",
-    body: "Many Salt Lake companies run on payment, payroll, expense, and billing tools that feed their books automatically. We review every connection, reconcile what flows in, set a monthly close schedule, and build dashboards that answer the questions your investors and managers ask.",
-  },
-];
-
-const LOCAL_NOTES: readonly Feature[] = [
-  {
-    title: "Utah PTET planning for S-Corps and partnerships",
-    body: `Utah taxes income at a flat ${UTAH_INCOME_TAX.rate} for ${UTAH_INCOME_TAX.year}. An S-Corp or partnership that elects pass-through entity tax (PTET) pays that tax at the entity level, which can turn a state tax capped on personal returns into a business deduction. The election needs both a projection and a payment before December 31, so Salt Lake owners should review it in the fall.`,
-  },
-  {
-    title: "Several entities, several Utah filings",
-    body: "Each entity files its own Utah return, and each owner's personal return depends on the K-1s from all of them. When one entity is late or wrong, every owner's return waits. We prepare the whole family of returns together, so basis, distributions, and the PTET credit agree across them.",
-  },
-  {
-    title: "Equity pay and state tax for remote workers",
-    body: "Utah taxes residents on income from all sources and gives credit for tax paid to another state on the same income. Founders and executives who live in Draper or Holladay and work for a company elsewhere should confirm where each vest or exercise is taxed, and whether the employer's default withholding is enough.",
-  },
-  {
-    title: "Sales tax for online and multi-location sellers",
-    body: "Remote sellers can create Utah sales tax obligations once their sales into the state pass its economic nexus threshold, and Salt Lake County locations can carry different local rates. We set up the filing calendar and reconcile each return to your sales records.",
-  },
-];
-
-const SIGNALS: readonly string[] = [
-  "You own two or more entities and they share a bank account or a credit card",
-  "Your equity vests with default withholding and no projection of the real tax",
-  "No one has compared your S-Corp salary with what is reasonable for the work",
-  "Connected apps feed your QuickBooks or Xero file and no one reconciles them",
-  "The Utah PTET election was never discussed before December 31",
+const DELIVERY_ROWS = [
+  [
+    "Cloud bookkeeping",
+    "Bank, card, loan, and payroll accounts reconciled in QuickBooks Online or Xero, with transactions coded to a chart of accounts built for your entities.",
+    "Weekly or monthly coding, reviewed books every month",
+    <TextLink key="p" href="/services/bookkeeping">
+      From {formatPrice(bookkeeping)}
+    </TextLink>,
+  ],
+  [
+    "Monthly financial close",
+    "Accruals, deferred revenue, payroll, and intercompany entries posted; Profit & Loss, Balance Sheet, and Cash Flow statement delivered on a fixed date.",
+    "Closed by a set business day each month, with a short variance note",
+    <TextLink key="p" href="/pricing">
+      Growth Bookkeeping from {formatPrice(growth)}
+    </TextLink>,
+  ],
+  [
+    "Quarterly tax strategy",
+    `Federal and Utah estimates projected from current books, S-Corp salary reviewed, and the Utah PTET election modeled at the ${RATE} rate.`,
+    "Four planning check-ins a year, plus year-end returns and K-1s",
+    <TextLink key="p" href="/services/tax-planning-preparation">
+      From {formatPrice(businessTax)}
+    </TextLink>,
+  ],
+  [
+    "Fractional CFO",
+    "13-week rolling cash forecast, KPI dashboard, pricing and margin analysis, and lender or investor reporting.",
+    "Monthly review meeting, with the forecast updated every week",
+    <TextLink key="p" href="/services/business-accounting-advisory">
+      From {formatPrice(cfo)}
+    </TextLink>,
+  ],
+  [
+    "QuickBooks cleanup",
+    "Months of unreconciled accounts repaired, duplicates and undeposited funds cleared, and owner pay reclassified.",
+    "One-time project with a written timeline, then a handoff to monthly books",
+    <TextLink key="p" href="/services/bookkeeping-cleanup">
+      From {formatPrice(cleanup)}
+    </TextLink>,
+  ],
 ];
 
 const FAQS: readonly Faq[] = [
   {
-    question: "Do you work with Salt Lake clients in person or remotely?",
-    answer:
-      "Our office is in Park City, about a 35-minute drive down I-80 from downtown Salt Lake. Most Salt Lake clients work with us through cloud accounting, secure document sharing, and video meetings, and we are glad to meet at our Park City office when that suits you better.",
+    question: "Do you have a Salt Lake City office?",
+    answer: `No. Our only office is in Park City at ${address.streetAddress}, about 25 to 30 minutes up I-80 from downtown Salt Lake City. Most Salt Lake Valley clients work with us by video and shared cloud books, and many visit the Kimball Junction office for year-end and planning meetings.`,
   },
   {
-    question: "Should my Salt Lake S-Corp or partnership elect the Utah PTET?",
+    question: "What does a fractional CFO do for a Salt Lake City company?",
     answer:
-      "It depends on how much Utah tax the entity pays, how much of the state tax your owners could already deduct on their personal returns, and your cash position. We project the year in the fall, compare the election with and without, and tell you plainly whether it saves money. If it does, the election and payment are due by December 31.",
+      "A fractional CFO gives you senior financial leadership for part of the month. We build and update a 13-week cash forecast, set up a KPI dashboard, analyze pricing and margins, and prepare the reports a lender, board, or investor expects. It fits companies that have outgrown basic bookkeeping but do not yet need a full-time CFO.",
   },
   {
-    question: "How are RSUs and stock options taxed for Utah residents who work for out-of-state companies?",
-    answer:
-      "The federal tax follows the type of equity and the timing of the vest or exercise. Utah taxes residents on all income, with a credit for tax paid to another state on the same income, and your employer may also have withheld for another state. We project each event, compare the withholding to the real tax, and prepare every return involved.",
+    question: "How much does QuickBooks cleanup cost for a Salt Lake Valley business?",
+    answer: `QuickBooks cleanup starts at ${formatPrice(cleanup)} as a fixed project fee. The quote depends on how many months are behind, how many accounts need reconciling, and whether several entities share the file. You see the fee in writing after the Free Tax and Books Review, before any work starts.`,
   },
   {
-    question: "How do you manage the books for several related entities?",
+    question: "Can you help with payroll for remote employees who live outside Utah?",
     answer:
-      "Each entity gets its own file in QuickBooks or Xero with a consistent chart of accounts, so results can be compared and combined. We record loans and transfers between entities as they happen, reconcile them every month, and give you a combined view alongside each entity's own statements.",
+      "Yes. When an employee works from another state, the company usually needs to register in that state for withholding and unemployment insurance, and the employee's presence can create income tax filing duties for the business. We identify each registration, coordinate with your payroll platform, and keep payroll reconciled in the books.",
   },
   {
-    question: "Which accounting integrations and tools can you support?",
+    question: "How do you handle a Salt Lake City owner with several LLCs and an S-Corp?",
     answer:
-      "We work in QuickBooks and Xero and connect them to the payroll, payment, expense, and billing tools most Salt Lake companies use. During your free review we look at what is connected, how each feed reaches the books, and where a reconciliation step is missing.",
+      "Each entity gets its own books, its own bank accounts, and a clear record of intercompany charges such as rent or management fees. We close all of them on the same monthly schedule, prepare consolidated reporting when you need the whole picture, and plan the returns and K-1s together so nothing is taxed twice or missed.",
   },
 ];
 
@@ -149,43 +161,175 @@ export default function SaltLakeCityPage() {
   return (
     <>
       <PageHero
-        trail={[{ name: "Salt Lake City", path: place.href }]}
-        eyebrow="Salt Lake City and the Wasatch Front"
-        title="Salt Lake City accountants for multi-entity owners, professional firms, and tech founders"
-        intro="Salt Lake owners are building companies with more entities, more employees, and more complicated pay than a basic tax preparer can handle. Our Park City team works with them online and in person, with the same year-round planning every client receives."
-        answerQuestion="Who provides tax and bookkeeping for growing businesses in Salt Lake City, Utah?"
-        answer="Solution Accountants LLC serves Salt Lake City, Sugar House, Millcreek, Holladay, Draper, Sandy, and the Wasatch Front from our Park City office. Our team handles multi-entity LLC and S-Corp accounting, Utah pass-through entity tax planning, equity compensation tax for founders and executives, and cloud-based QuickBooks and Xero advisory."
-        secondaryCta={{ label: "See our pricing", href: "/pricing" }}
+        trail={[{ name: place.name, path: place.href }]}
+        eyebrow="Salt Lake City and the Salt Lake Valley"
+        title="Salt Lake City small business accountant and fractional CFO for growing companies"
+        intro={`${siteConfig.name} serves Salt Lake City small business owners from our Park City office, 25 to 30 minutes up I-80. We work with multi-entity LLCs and S-Corps, tech and SaaS companies, and professional firms in Downtown Salt Lake City, Sugar House, Murray, Sandy, Draper, and the Lehi and Silicon Slopes corridor. We deliver cloud bookkeeping, a monthly financial close, QuickBooks cleanup, quarterly tax strategy, and fractional CFO support for flat fees. Every engagement starts with a Free Tax and Books Review and a written, fixed quote.`}
+        answerQuestion="Who provides fractional CFO and small business accounting in Salt Lake City?"
+        answer={`${siteConfig.name} provides cloud bookkeeping, monthly close, QuickBooks cleanup, quarterly tax planning, and fractional CFO services to Salt Lake Valley businesses from its Park City office. Clients work with us virtually or at our Kimball Junction office. Every engagement begins with a Free Tax and Books Review and a fixed fee in writing.`}
+        secondaryCta={{ label: "Compare monthly packages", href: "/pricing" }}
       />
-      <LocationBody
-        slug={place.slug}
+
+      <Section
+        id="hybrid-access"
+        heading="How Salt Lake Valley businesses work with our Kimball Junction office"
+        intro="Salt Lake City clients get the same team and the same fixed fees as our Park City clients, with most of the work done virtually and in-person meetings when they help."
+      >
+        <Prose>
+          <p>
+            Our only office is at {address.streetAddress} in Kimball Junction,
+            about 25 to 30 minutes up I-80 from downtown Salt Lake City and a
+            little longer from Sandy, Draper, and Lehi. We do not claim a Salt
+            Lake City office, because we do not have one, and most valley
+            clients never need it. Books live in QuickBooks Online or Xero,
+            bank feeds and documents arrive digitally, and monthly reviews
+            happen by video on a fixed schedule.
+          </p>
+          <p>
+            Many Salt Lake Valley owners still like to meet in person for the
+            things that deserve a table: a year-end planning session, a
+            lender package, or a decision about adding an entity. Those
+            meetings happen at the Kimball Junction office, which is an easy
+            drive for anyone who already spends weekends in Park City. Office
+            hours are {siteConfig.hours}.
+          </p>
+        </Prose>
+      </Section>
+
+      <Section
+        id="neighborhoods"
+        tone="stone"
+        heading="Salt Lake Valley neighborhoods and cities we serve"
+        intro="From the downtown core to the Lehi tech corridor, each part of the valley brings its own mix of companies and accounting questions."
+      >
+        <FeatureGrid items={NEIGHBORHOODS} />
+      </Section>
+
+      <Section
+        id="service-delivery"
+        heading="How we deliver accounting to Salt Lake City businesses"
+        intro="This table compares the five services Salt Lake Valley companies use most: what each one covers, how often it happens, and where pricing starts."
+      >
+        <DataTable
+          caption="Salt Lake City service delivery: cloud bookkeeping, monthly close, quarterly tax strategy, fractional CFO, and QuickBooks cleanup"
+          columns={["Service", "What it covers", "Cadence and deliverable", "Starting price"]}
+          rows={DELIVERY_ROWS}
+          minWidth="min-w-[52rem]"
+        />
+        <div className="mt-10">
+          <Prose>
+            <h3>Which Salt Lake City service to start with</h3>
+            <p>
+              A Salt Lake City company with books more than a few months
+              behind should start with a QuickBooks cleanup, because a monthly
+              close, a tax projection, or a cash forecast built on unreconciled
+              numbers will be wrong. A company with current books but no
+              regular reporting usually starts with cloud bookkeeping and adds
+              the monthly close as it grows. Owners with several entities, a
+              board, or a lender add quarterly tax strategy and then a
+              fractional CFO once the decisions get bigger than the
+              bookkeeping. The{" "}
+              <TextLink href="/pricing">pricing page</TextLink> lists every
+              package, and the free review tells you which one fits now.
+            </p>
+          </Prose>
+        </div>
+        <InlineCta text="Get a straight answer on whether your Salt Lake City business needs a cleanup, a monthly close, or a fractional CFO first." />
+      </Section>
+
+      <Section
+        id="valley-realities"
+        tone="stone"
+        heading="Accounting challenges specific to Salt Lake Valley companies"
+        intro="Salt Lake Valley businesses grow fast, add entities, and hire across state lines. These four issues drive most of our Salt Lake City engagements."
+      >
+        <Prose>
+          <h3>Scaling multi-entity LLCs and S-Corps in Salt Lake City</h3>
+          <p>
+            Growing Salt Lake City companies often split into several
+            entities: an S-Corp that operates the business, an LLC that owns
+            the building, and sometimes a second operating company for a new
+            location or product line. Each entity needs its own books, its own
+            bank accounts, and documented intercompany charges. We close every
+            entity on the same calendar, keep intercompany balances in agreement,
+            and prepare consolidated reports when owners or lenders need the
+            full picture. At tax time, the returns and owner K-1s are planned
+            together, including whether the Utah PTET election at the {RATE}{" "}
+            {YEAR} rate helps each owner.
+          </p>
+
+          <h3>Tech and SaaS equity compensation along the Silicon Slopes corridor</h3>
+          <p>
+            Employees and founders in Lehi, Draper, and downtown Salt Lake City
+            are often paid partly in restricted stock units, incentive stock
+            options, or nonqualified options. Each one is taxed differently:
+            RSUs are wages when they vest, NSOs create wage income when you
+            exercise, and ISOs can trigger the alternative minimum tax in the
+            year of exercise even with no sale. Employer withholding on equity
+            is often lower than the real tax. Our{" "}
+            <TextLink href="/industries/tech-founders-saas">
+              tech founder and SaaS startup accounting
+            </TextLink>{" "}
+            page explains how we project and plan for each type.
+          </p>
+
+          <h3>Multi-state remote payroll for Salt Lake City employers</h3>
+          <p>
+            A Salt Lake City company that hires a remote employee in another
+            state usually has to register there for state income tax
+            withholding and unemployment insurance, and that employee&apos;s
+            work can create a filing obligation for the business itself. These
+            registrations are easy to miss until a notice arrives. We map where
+            each employee works, confirm the registrations with your payroll
+            platform, and keep the payroll accounts reconciled so the books
+            match every filing.
+          </p>
+
+          <h3>QuickBooks cleanup for Salt Lake Valley businesses that outgrew their books</h3>
+          <p>
+            Fast growth is the most common reason a Salt Lake Valley QuickBooks
+            file falls behind. Owners hire before they hire a bookkeeper, bank
+            feeds keep importing, and a year later the reports no longer match
+            the bank. A{" "}
+            <TextLink href="/services/bookkeeping-cleanup">
+              QuickBooks cleanup and catch-up project
+            </TextLink>{" "}
+            reconciles each month in order, fixes duplicates and miscoded
+            payroll, and hands off a file that a monthly close can keep
+            current.
+          </p>
+        </Prose>
+      </Section>
+
+      <LandingClose
+        kind="location"
+        currentHref={place.href}
         schema={SCHEMA}
-        areasHeading="Where we work in the Salt Lake Valley and along the Wasatch Front"
-        areasIntro="Each part of the valley has its own mix of owners, industries, and accounting needs."
-        areas={AREAS}
-        industriesHeading="The businesses and owners we work with in Salt Lake"
-        industriesIntro="Our Salt Lake clients tend to be growing, with more entities, more staff, and more complicated pay each year."
-        industries={INDUSTRIES}
-        localHeading="Utah tax and entity details that matter in Salt Lake"
-        localIntro="Owners in a growing market face more elections, more filings, and more cross-state questions."
-        localNotes={LOCAL_NOTES}
-        signalsTitle="Signs a Salt Lake owner has outgrown the current setup"
-        signals={SIGNALS}
         serviceReasons={{
           bookkeeping:
-            "Separate, reconciled books for each entity, with a monthly close schedule, give owners and investors numbers they can trust.",
-          "business-accounting-advisory":
-            "Dashboards, forecasting, and a review of every connected app turn a QuickBooks or Xero file into a management tool.",
+            "Cloud bookkeeping and a dependable monthly close give Salt Lake City owners, boards, and lenders numbers on a fixed date.",
+          "bookkeeping-cleanup":
+            "When growth outran the books, a fixed-fee cleanup brings every entity current before planning starts.",
           "tax-planning-preparation":
-            "We project the year each fall, review the Utah PTET election, and prepare the full family of entity and owner returns together.",
-          "individual-high-earner-tax":
-            "Stock options, RSUs, K-1s, and multi-state income get projected before the event, not explained after it.",
+            "Quarterly projections, S-Corp salary reviews, and PTET modeling across every entity you own.",
+          "business-accounting-advisory":
+            "A fractional CFO adds cash forecasting, KPIs, and investor reporting without a full-time hire.",
         }}
-        faqHeading="Questions we hear from Salt Lake owners"
-        faqIntro="Straight answers about entities, the PTET election, and equity pay."
+        primaryLinks={{
+          heading: "Industries we serve across the Salt Lake Valley",
+          intro:
+            "Salt Lake City clients come from every industry, and three of them have their own detailed pages.",
+        }}
+        secondaryLinks={{
+          heading: "Other areas served by the same Park City team",
+          intro:
+            "Our Kimball Junction office also serves Park City and the Wasatch Back, and publishes a free Utah tax guide.",
+        }}
+        faqHeading="Questions Salt Lake City business owners ask before switching accountants"
+        faqIntro="Office access, fractional CFO work, cleanup pricing, remote payroll, and multiple entities."
         faqs={FAQS}
-        ctaTitle="See how your entities, books, and taxes fit together"
-        ctaDescription="Our Park City team reviews your prior-year returns, your QuickBooks or Xero file, and your entity structure, then walks you through the results in plain English. There is no cost and no obligation."
+        ctaTitle="See where your Salt Lake City books and taxes stand"
+        ctaDescription="We review your prior-year return, your QuickBooks or Xero file, and your entity structure, then walk you through the findings by video or at our Kimball Junction office. There is no cost and no obligation."
       />
     </>
   );

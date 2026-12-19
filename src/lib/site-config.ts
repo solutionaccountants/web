@@ -60,6 +60,17 @@ export interface LocationPage {
   summary: string;
 }
 
+/** An industry landing page under /industries. */
+export interface IndustryPage {
+  slug: string;
+  href: string;
+  /** Short name used in the breadcrumb and schema. */
+  name: string;
+  /** Keyword-specific link text for the hub, footer, llms.txt, and cross-links. */
+  label: string;
+  summary: string;
+}
+
 /** A long-form guide under /resources. */
 export interface Resource {
   href: string;
@@ -118,6 +129,7 @@ export interface SiteConfig {
   services: readonly Service[];
   pricingTiers: readonly PricingGroup[];
   locations: readonly LocationPage[];
+  industries: readonly IndustryPage[];
   resources: readonly Resource[];
 }
 
@@ -429,7 +441,10 @@ export const siteConfig: SiteConfig = {
     "Snyderville",
     "Deer Valley",
     "Heber City",
+    "Midway",
+    "Kamas",
     "Summit County",
+    "Wasatch County",
     "Salt Lake City",
     "Draper",
     "Lehi",
@@ -439,6 +454,7 @@ export const siteConfig: SiteConfig = {
   areaServed: [
     { name: "Park City", type: "City" },
     { name: "Heber City", type: "City" },
+    { name: "Midway", type: "City" },
     { name: "Salt Lake City", type: "City" },
     { name: "Summit County", type: "AdministrativeArea" },
     { name: "Wasatch County", type: "AdministrativeArea" },
@@ -474,25 +490,52 @@ export const siteConfig: SiteConfig = {
       slug: "park-city",
       href: "/locations/park-city",
       name: "Park City",
-      label: "Park City & Summit County",
+      label: "Park City Accountant & Bookkeeping",
       summary:
-        "Bookkeeping, tax, and advisory for seasonal hospitality, short-term rentals, local service businesses, and multi-state high earners in Park City, Old Town, Kimball Junction, the Snyderville Basin, and Deer Valley.",
-    },
-    {
-      slug: "heber-city",
-      href: "/locations/heber-city",
-      name: "Heber City",
-      label: "Heber City & Midway",
-      summary:
-        "Job costing, contractor 1099 compliance, payroll, and tax planning for trades, custom home builders, and family-owned businesses in Heber City, Midway, and Wasatch County.",
+        "Bookkeeping, tax planning, and advisory from our Kimball Junction office for seasonal hospitality businesses, second-home and short-term rental owners, and multi-state residents in Old Town, Deer Valley, Snyderville, Prospector, Silver Springs, and Park Meadows.",
     },
     {
       slug: "salt-lake-city",
       href: "/locations/salt-lake-city",
       name: "Salt Lake City",
-      label: "Salt Lake City & the Wasatch Front",
+      label: "Salt Lake City Small Business Accounting",
       summary:
-        "Multi-entity LLC and S-Corp accounting, Utah PTET planning, equity compensation tax, and cloud-first QuickBooks and Xero advisory for Salt Lake City, Sugar House, Millcreek, Holladay, Draper, and Sandy.",
+        "Monthly close, QuickBooks cleanup, fractional CFO support, and multi-entity S-Corp tax planning for growing companies in Downtown Salt Lake City, Sugar House, Murray, Sandy, Draper, and the Lehi tech corridor.",
+    },
+    {
+      slug: "heber-city-wasatch-back",
+      href: "/locations/heber-city-wasatch-back",
+      name: "Heber City & Wasatch Back",
+      label: "Heber City & Wasatch Back Accounting",
+      summary:
+        "QuickBooks cleanup, job costing, and S-Corp and PTET tax planning for custom home builders, trades, ranch and land owners, and local service businesses in Heber City, Midway, Daniel, Charleston, Kamas, and Coalville.",
+    },
+  ],
+
+  industries: [
+    {
+      slug: "construction-contractors",
+      href: "/industries/construction-contractors",
+      name: "Construction & Contractors",
+      label: "Construction Accounting & Contractor Bookkeeping",
+      summary:
+        "QuickBooks job costing, WIP schedules, progress billing, subcontractor 1099 compliance, and Section 179 equipment planning for Utah builders and trades.",
+    },
+    {
+      slug: "real-estate-short-term-rentals",
+      href: "/industries/real-estate-short-term-rentals",
+      name: "Real Estate & Short-Term Rentals",
+      label: "Short-Term Rental & Real Estate Investor Accounting",
+      summary:
+        "Property-level Airbnb and VRBO bookkeeping, transient room and sales tax readiness, cost segregation coordination, material participation records, and multi-property K-1 accounting.",
+    },
+    {
+      slug: "tech-founders-saas",
+      href: "/industries/tech-founders-saas",
+      name: "Tech Founders & SaaS",
+      label: "Tech Founder & SaaS Startup Accounting",
+      summary:
+        "RSU, ISO, and NSO tax planning, 83(b) awareness, multi-state remote payroll, SaaS deferred revenue bookkeeping, R&D credit coordination, and 13-week runway models.",
     },
   ],
 
@@ -518,6 +561,7 @@ export const sitePages: readonly NavLink[] = [
   ...siteConfig.nav,
   ...siteConfig.services.map(({ name, href }) => ({ label: name, href })),
   ...siteConfig.locations.map(({ label, href }) => ({ label, href })),
+  ...siteConfig.industries.map(({ label, href }) => ({ label, href })),
   ...siteConfig.resources.map(({ label, href }) => ({ label, href })),
   ...siteConfig.legal,
 ];
@@ -543,6 +587,13 @@ export function getLocation(slug: string): LocationPage {
   const place = siteConfig.locations.find((item) => item.slug === slug);
   if (!place) throw new Error(`Unknown location slug: ${slug}`);
   return place;
+}
+
+/** Looks up an industry page by slug. Throws on a typo. */
+export function getIndustry(slug: string): IndustryPage {
+  const industry = siteConfig.industries.find((item) => item.slug === slug);
+  if (!industry) throw new Error(`Unknown industry slug: ${slug}`);
+  return industry;
 }
 
 /** Looks up a pricing tier by id, across all groups. Throws on a typo. */

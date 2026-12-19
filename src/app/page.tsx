@@ -44,28 +44,32 @@ const TRUST_ITEMS = [
 
 const INDUSTRIES = [
   {
-    name: "Hospitality & Short-Term Rentals",
+    name: "Construction & Contractors",
     description:
-      "Seasonal revenue, platform payouts, and lodging and sales tax filings, organized so owners see what each property earns.",
-    link: "See how we support hospitality and rentals",
+      "QuickBooks job costing, WIP schedules, progress billing, and subcontractor 1099s for builders and trades working across many projects.",
+    link: "Construction accounting and contractor bookkeeping",
+    href: "/industries/construction-contractors",
   },
   {
-    name: "Real Estate & Construction",
+    name: "Real Estate & Short-Term Rentals",
     description:
-      "Job costing, progress billing, and entity planning for builders, investors, and agents working across many projects.",
-    link: "See how we support real estate and construction",
+      "Property-level books, platform payouts, transient room tax readiness, and cost segregation planning for rental owners and investors.",
+    link: "Short-term rental and real estate investor accounting",
+    href: "/industries/real-estate-short-term-rentals",
   },
   {
-    name: "Local Service Businesses",
+    name: "Tech Founders & SaaS",
     description:
-      "Clean monthly books, payroll, and estimated tax planning for the shops, studios, and trades that keep the valley running.",
-    link: "See how we support local service businesses",
+      "RSU and stock option tax planning, SaaS deferred revenue, multi-state payroll, and 13-week runway models for founders and startups.",
+    link: "Tech founder and SaaS startup accounting",
+    href: "/industries/tech-founders-saas",
   },
   {
-    name: "High-Earning Individuals",
+    name: "Hospitality & Local Service Businesses",
     description:
-      "Proactive federal and Utah tax planning for executives, self-employed professionals, and investors with more than one income source.",
-    link: "See how we support high-earning individuals",
+      "Clean monthly books, seasonal cash planning, payroll, and estimated tax planning for the lodges, restaurants, shops, and trades that keep the region running.",
+    link: "Hospitality and local service accounting",
+    href: "/industries#hospitality",
   },
 ] as const;
 
@@ -242,7 +246,28 @@ export default function HomePage() {
               </h2>
               <p className="mt-4 text-lg text-muted">
                 We focus on the kinds of businesses and households that make
-                this region work.
+                this region work, from our{" "}
+                <Link
+                  href="/locations/park-city"
+                  className="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong"
+                >
+                  Park City accounting office in Kimball Junction
+                </Link>{" "}
+                to clients in{" "}
+                <Link
+                  href="/locations/salt-lake-city"
+                  className="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong"
+                >
+                  Salt Lake City and the Salt Lake Valley
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/locations/heber-city-wasatch-back"
+                  className="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong"
+                >
+                  Heber City and the Wasatch Back
+                </Link>
+                .
               </p>
             </div>
             <Link
@@ -262,7 +287,7 @@ export default function HomePage() {
                 <h3 className="text-lg">{industry.name}</h3>
                 <p className="mt-3 flex-1 text-muted">{industry.description}</p>
                 <Link
-                  href="/industries"
+                  href={industry.href}
                   className="mt-5 inline-flex items-center gap-2 font-semibold text-accent after:absolute after:inset-0 after:content-[''] group-hover:text-accent-strong focus-visible:outline-offset-8"
                 >
                   {industry.link}

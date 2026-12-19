@@ -17,7 +17,7 @@ export function Footer() {
 
   return (
     <footer data-surface="dark" className="bg-accent-strong text-on-dark">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-3">
+      <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <h2 className="text-lg">{siteConfig.name}</h2>
           <address className="mt-4 text-on-dark-muted not-italic">
@@ -66,12 +66,48 @@ export function Footer() {
           </ul>
         </nav>
 
+        <div className="space-y-10">
+          <nav aria-labelledby="footer-locations">
+            <h2 id="footer-locations" className="text-lg">
+              Locations
+            </h2>
+            <ul className="mt-4 space-y-1">
+              {siteConfig.locations.map((place) => (
+                <li key={place.href}>
+                  <Link href={place.href} className={linkClass}>
+                    {place.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-labelledby="footer-industries">
+            <h2 id="footer-industries" className="text-lg">
+              Industries
+            </h2>
+            <ul className="mt-4 space-y-1">
+              {siteConfig.industries.map((industry) => (
+                <li key={industry.href}>
+                  <Link href={industry.href} className={linkClass}>
+                    {industry.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
         <nav aria-labelledby="footer-firm">
           <h2 id="footer-firm" className="text-lg">
             Our Firm
           </h2>
           <ul className="mt-4 space-y-1">
-            {[...siteConfig.nav, siteConfig.cta].map((link) => (
+            {[
+              ...siteConfig.nav,
+              siteConfig.cta,
+              ...siteConfig.resources.map(({ label, href }) => ({ label, href })),
+            ].map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={linkClass}>
                   {link.label}
@@ -81,37 +117,6 @@ export function Footer() {
           </ul>
         </nav>
       </div>
-
-      <nav
-        aria-labelledby="footer-areas"
-        className="border-t border-white/15"
-      >
-        <div className="container-page flex flex-col gap-4 py-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-6">
-            <h2 id="footer-areas" className="text-base">
-              Areas We Serve
-            </h2>
-            <ul className="flex flex-wrap gap-x-6 gap-y-1">
-              {siteConfig.locations.map((place) => (
-                <li key={place.slug}>
-                  <Link href={place.href} className={linkClass}>
-                    {place.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <ul className="flex flex-wrap gap-x-6 gap-y-1">
-            {siteConfig.resources.map((resource) => (
-              <li key={resource.href}>
-                <Link href={resource.href} className={linkClass}>
-                  Utah Tax Guide
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </nav>
 
       <div className="border-t border-white/15">
         <div className="container-page flex flex-col gap-3 py-6 text-sm text-on-dark-muted md:flex-row md:items-center md:justify-between">

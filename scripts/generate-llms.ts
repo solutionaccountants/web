@@ -11,6 +11,7 @@ import {
 const {
   address,
   cta,
+  industries,
   locations,
   pricingTiers,
   resources,
@@ -48,6 +49,12 @@ const sections = [
     .map(
       (place) =>
         `- [${place.label}](${absoluteUrl(place.href)}): ${place.summary}`,
+    )
+    .join("\n")}`,
+  `## Industry pages\n\nDedicated pages for the industries we serve most, with their tax rules, bookkeeping methods, and pricing.\n\n${industries
+    .map(
+      (industry) =>
+        `- [${industry.label}](${absoluteUrl(industry.href)}): ${industry.summary}`,
     )
     .join("\n")}`,
   `## Resources\n\n${resources

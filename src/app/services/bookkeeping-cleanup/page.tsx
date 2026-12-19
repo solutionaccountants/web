@@ -316,6 +316,19 @@ export default function BookkeepingCleanupPage() {
             a recommendation for keeping the file current, whether you keep
             the books yourself or hand the monthly close to us.
           </p>
+          <p>
+            Contractors can also set up job costing during the cleanup, as
+            described on our{" "}
+            <TextLink href="/industries/construction-contractors">
+              construction accounting and contractor bookkeeping
+            </TextLink>{" "}
+            page. Builders and trades east of Park City often start here, and
+            our{" "}
+            <TextLink href="/locations/heber-city-wasatch-back">
+              Heber City and Wasatch Back accounting
+            </TextLink>{" "}
+            page covers the most common local bottlenecks.
+          </p>
         </Prose>
         <p className="mt-8 mb-4 font-semibold text-ink">What helps a cleanup start quickly:</p>
         <ItemList items={PREPARE} />

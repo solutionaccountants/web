@@ -175,51 +175,50 @@ export function faqSchema(faqs: readonly Faq[]): WithContext<FAQPage> {
   };
 }
 
-export interface LocationSchemaInput {
-  /** Site path of the location page. */
+export interface PageServiceInput {
+  /** Site path of the landing page. */
   path: string;
-  /** Short place name, such as "Heber City". */
+  /** Name of the service as offered on this page. */
   name: string;
+  /** One or more plain service types, such as "Bookkeeping". */
+  serviceType: readonly string[];
   description: string;
-  /** Places served from this page. Counties and regions use "AdministrativeArea". */
-  areas: readonly { name: string; type?: "City" | "AdministrativeArea" }[];
+  /** Places this page serves. Leave out to use the firm-wide list. */
+  areas?: readonly { name: string; type?: "City" | "AdministrativeArea" }[];
+  /** Who the page is for, such as "Construction contractors". */
+  audience?: string;
+  /** Pricing tiers linked from the page, added as starting-price offers. */
+  tiers?: readonly PricingTier[];
 }
 
 /**
- * A location page's own AccountingService node. It points at the firm's main
- * node as its parent and uses the real Park City office address, because we
- * serve these areas from that office and do not claim one elsewhere.
+ * A location or industry landing page's Service node. Its provider is the
+ * firm's main AccountingService node, by @id, so search engines see one
+ * business at one Park City address offering this service to these places.
  */
-export function locationSchema(
-  input: LocationSchemaInput,
-): WithContext<AccountingService> {
-  const { address } = siteConfig;
-
+export function pageServiceSchema(
+  input: PageServiceInput,
+): WithContext<ServiceSchema> {
+  const offers = (input.tiers ?? []).flatMap(offerOf);
   return {
     "@context": CONTEXT,
-    "@type": "AccountingService",
+    "@type": "Service",
     "@id": `${absoluteUrl(input.path)}#service`,
-    name: `${siteConfig.name} in ${input.name}, ${address.state}`,
-    url: absoluteUrl(input.path),
+    name: input.name,
+    serviceType: [...input.serviceType],
     description: input.description,
-    email: siteConfig.email,
-    telephone: siteConfig.phoneSchema,
-    openingHours: siteConfig.openingHours,
-    hasMap: siteConfig.googleBusinessProfileUrl,
-    parentOrganization: { "@type": "AccountingService", "@id": BUSINESS_ID },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: address.streetAddress,
-      addressLocality: address.city,
-      addressRegion: address.state,
-      postalCode: address.postalCode,
-      addressCountry: address.country,
-    },
-    geo,
-    areaServed: input.areas.map((area) => ({
-      "@type": area.type ?? "City",
-      name: `${area.name}, ${address.state}`,
-    })),
+    url: absoluteUrl(input.path),
+    provider: { "@type": "AccountingService", "@id": BUSINESS_ID },
+    areaServed: input.areas
+      ? input.areas.map((area) => ({
+          "@type": area.type ?? "City",
+          name: `${area.name}, ${siteConfig.address.state}`,
+        }))
+      : areaServed,
+    ...(input.audience
+      ? { audience: { "@type": "BusinessAudience", audienceType: input.audience } }
+      : {}),
+    ...(offers.length > 0 ? { offers } : {}),
   };
 }
 

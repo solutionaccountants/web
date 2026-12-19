@@ -244,6 +244,16 @@ export default function TaxPlanningPage() {
               <TextLink href="/services/individual-high-earner-tax">
                 high-earner and multi-state individual tax
               </TextLink>{" "}
+              page. Second-home owners will find residency and rental rules on
+              our{" "}
+              <TextLink href="/locations/park-city">
+                Park City accountant and bookkeeping
+              </TextLink>{" "}
+              page, and rental investors can see every tax lever and deadline on
+              our{" "}
+              <TextLink href="/industries/real-estate-short-term-rentals">
+                short-term rental and real estate investor accounting
+              </TextLink>{" "}
               page.
             </p>
           </Prose>

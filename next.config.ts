@@ -29,6 +29,8 @@ const nextConfig: NextConfig = {
       ["/services/fractional-cfo", "/services/business-accounting-advisory"],
       ["/services/tax-planning", "/services/tax-planning-preparation"],
       ["/services/utah-tax-planning", "/services/tax-planning-preparation"],
+      // The Heber City page moved when it grew to cover the whole Wasatch Back.
+      ["/locations/heber-city", "/locations/heber-city-wasatch-back"],
     ];
     return [
       // One canonical host: https://solutionaccountants.com. Vercel already
