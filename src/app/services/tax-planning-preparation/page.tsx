@@ -225,6 +225,14 @@ export default function TaxPlanningPage() {
             owner. We project the full year from current books in the fall,
             then recommend the election only when the savings are real.
           </p>
+          <p>
+            For the full set of figures, including the SALT phase-out table and
+            the year-end compliance calendar, read our{" "}
+            <TextLink href="/resources/2026-utah-small-business-tax-ptet-guide">
+              2026 Utah PTET election and SALT cap phase-out guide
+            </TextLink>
+            .
+          </p>
         </Prose>
         <InlineCta
           text={`Not sure whether your S-Corp or partnership should elect PTET for ${YEAR}? We model it during the free review.`}

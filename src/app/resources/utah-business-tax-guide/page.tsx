@@ -256,7 +256,10 @@ export default function UtahBusinessTaxGuidePage() {
   return (
     <>
       <PageHero
-        trail={[{ name: "Utah Business Tax Guide", path: guide.href }]}
+        trail={[
+          { name: "Resources", path: "/resources" },
+          { name: "Utah Business Tax Guide", path: guide.href },
+        ]}
         eyebrow={`Guide for ${YEAR}`}
         title={FULL_TITLE}
         intro="Clear answers to the Utah tax and bookkeeping questions Park City and Salt Lake business owners ask us most, with the numbers and dates to act on."

@@ -566,6 +566,13 @@ export const siteConfig: SiteConfig = {
       label: "Utah Small Business Tax & Bookkeeping Guide",
       summary: `The ${UTAH_INCOME_TAX.year} Utah flat income tax rate, the PTET election, S-Corp versus LLC, a quarterly tax and year-end close calendar, and five signs your QuickBooks or Xero file needs a cleanup.`,
     },
+    {
+      href: "/resources/2026-utah-small-business-tax-ptet-guide",
+      cue: "Read the 2026 PTET and SALT guide",
+      label: "2026 Utah Small Business Tax Rates, PTET Deadline & SALT Cap Guide",
+      summary:
+        "Utah's 4.45% flat rate history, the PTET election that no longer expires under 2026 H.B. 77, the December 31 payment rule, and the federal SALT cap phase-out between $505,000 and $606,333 of income.",
+    },
   ],
 
   // Starting rates live in PRICING_TIERS, above.
@@ -583,6 +590,7 @@ export const sitePages: readonly NavLink[] = [
   ...siteConfig.services.map(({ name, href }) => ({ label: name, href })),
   ...siteConfig.locations.map(({ label, href }) => ({ label, href })),
   ...siteConfig.industries.map(({ label, href }) => ({ label, href })),
+  { label: "Utah Small Business Tax Guides & Resources", href: "/resources" },
   ...siteConfig.resources.map(({ label, href }) => ({ label, href })),
   ...siteConfig.legal,
 ];
@@ -601,6 +609,13 @@ export function getService(slug: string): Service {
   const service = siteConfig.services.find((item) => item.slug === slug);
   if (!service) throw new Error(`Unknown service slug: ${slug}`);
   return service;
+}
+
+/** Looks up a resource guide by its path. Throws on a typo. */
+export function getResource(href: string): Resource {
+  const resource = siteConfig.resources.find((item) => item.href === href);
+  if (!resource) throw new Error(`Unknown resource path: ${href}`);
+  return resource;
 }
 
 /** Looks up a location page by slug. Throws on a typo. */

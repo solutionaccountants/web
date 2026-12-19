@@ -305,7 +305,7 @@ export default function ParkCityPage() {
             deductions you can take. When the average guest stay is seven days
             or less, the rental is not treated as a rental activity under the
             passive loss rules, so your own hours on the property matter. A
-            second home also does not receive Utah's 45 percent primary
+            second home also does not receive Utah&apos;s 45 percent primary
             residential property tax exemption. Our{" "}
             <TextLink href="/industries/real-estate-short-term-rentals">
               short-term rental and real estate investor accounting
@@ -340,7 +340,12 @@ export default function ParkCityPage() {
             <TextLink href="/services/tax-planning-preparation">
               Utah tax planning and PTET service
             </TextLink>{" "}
-            models the election for each owner before December 31.
+            models the election for each owner before December 31. For the
+            numbers in one place, see our{" "}
+            <TextLink href="/resources/2026-utah-small-business-tax-ptet-guide">
+              Park City S-Corp guide to 2026 Utah tax rates, PTET, and the SALT cap
+            </TextLink>
+            .
           </p>
         </Prose>
         <InlineCta text="Find out whether the PTET election, a rental day count, or a second state return applies to you this year. The review is free and the summary is yours to keep." />

@@ -255,7 +255,12 @@ export default function SaltLakeCityPage() {
             and prepare consolidated reports when owners or lenders need the
             full picture. At tax time, the returns and owner K-1s are planned
             together, including whether the Utah PTET election at the {RATE}{" "}
-            {YEAR} rate helps each owner.
+            {YEAR} rate helps each owner. Our{" "}
+            <TextLink href="/resources/2026-utah-small-business-tax-ptet-guide">
+              2026 Utah tax rates, PTET deadline, and SALT cap guide
+            </TextLink>{" "}
+            shows the rate history, the December 31 payment rule, and the SALT
+            phase-out figures behind that decision.
           </p>
 
           <h3>Tech and SaaS equity compensation along the Silicon Slopes corridor</h3>
