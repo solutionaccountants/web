@@ -295,6 +295,14 @@ export default function PricingPage() {
               .
             </p>
             <p>
+              Weighing a standalone bookkeeper, an in-house hire, or one firm
+              for books and tax? Our guide to{" "}
+              <TextLink href="/resources/cpa-vs-bookkeeper-utah">
+                CPA vs. bookkeeper costs in Utah and when to switch
+              </TextLink>{" "}
+              compares all three and walks through a clean handoff.
+            </p>
+            <p>
               Deciding whether S-Corp payroll and a Form 1120-S are worth the
               fee? Our free{" "}
               <TextLink href="/tools/utah-s-corp-tax-calculator">

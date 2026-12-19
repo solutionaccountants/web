@@ -592,6 +592,13 @@ export const siteConfig: SiteConfig = {
       summary:
         "The 2026 lodging tax layers on a Park City, Deer Valley, or Canyons Village nightly rental, what Airbnb and Vrbo remit for you, nightly rental licensing, the seven-day STR tax rule, cost segregation, and Utah nonresident returns.",
     },
+    {
+      href: "/resources/cpa-vs-bookkeeper-utah",
+      cue: "Read the CPA vs. bookkeeper guide",
+      label: "CPA vs. Bookkeeper in Utah: Costs and When to Switch",
+      summary:
+        "A standalone bookkeeper, an in-house hire, and a bundled Utah CPA firm compared on 2026 cost, IRS representation, S-Corp and PTET planning, and cleanup risk, plus a 4-step checklist for switching firms without missing a Utah deadline.",
+    },
   ],
 
   tools: [

@@ -41,6 +41,7 @@ const nextConfig: NextConfig = {
         "/guides/park-city-short-term-rental-tax-guide-2026",
         "/resources/park-city-short-term-rental-tax-guide-2026",
       ],
+      ["/guides/cpa-vs-bookkeeper-utah", "/resources/cpa-vs-bookkeeper-utah"],
     ];
     return [
       // One canonical host: https://solutionaccountants.com. Vercel already

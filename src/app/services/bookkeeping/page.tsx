@@ -151,6 +151,15 @@ export default function BookkeepingPage() {
               reconciled, tax-ready books.
             </p>
             <p>
+              Still deciding between a bookkeeper on their own and one team for
+              books and tax? Our{" "}
+              <TextLink href="/resources/cpa-vs-bookkeeper-utah">
+                CPA vs. bookkeeper in Utah comparison guide
+              </TextLink>{" "}
+              lays out the costs, the cleanup risk, and how to switch firms
+              without missing a deadline.
+            </p>
+            <p>
               Some industries need more than a standard chart of accounts.
               Builders and trades need job costing, described on our{" "}
               <TextLink href="/industries/construction-contractors">

@@ -36,7 +36,7 @@ export default function ResourcesPage() {
 
       <Section
         id="guides"
-        heading="Utah tax, bookkeeping, and short-term rental guides"
+        heading="Utah tax, bookkeeping, CPA comparison, and short-term rental guides"
         intro={`Each guide is written and reviewed by our Park City team and updated when Utah or federal rules change. Figures apply to tax year ${UTAH_INCOME_TAX.year}.`}
       >
         <LinkCards items={siteConfig.resources} />
