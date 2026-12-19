@@ -16,6 +16,7 @@ const {
   pricingTiers,
   resources,
   serviceAreas,
+  tools,
   services,
   targetClients,
 } = siteConfig;
@@ -62,6 +63,9 @@ const sections = [
       (resource) =>
         `- [${resource.label}](${absoluteUrl(resource.href)}): ${resource.summary}`,
     )
+    .join("\n")}`,
+  `## Free tools\n\nInteractive calculators. Each page also lists pre-calculated benchmark tables in plain HTML.\n\n${tools
+    .map((tool) => `- [${tool.label}](${absoluteUrl(tool.href)}): ${tool.summary}`)
     .join("\n")}`,
   `## Pricing\n\nWe charge flat fees agreed in writing before work begins. There are no hourly invoices for quick questions. Full details: ${absoluteUrl("/pricing")}`,
   ...pricingTiers.map(

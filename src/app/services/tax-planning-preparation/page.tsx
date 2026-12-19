@@ -231,6 +231,11 @@ export default function TaxPlanningPage() {
             <TextLink href="/resources/2026-utah-small-business-tax-ptet-guide">
               2026 Utah PTET election and SALT cap phase-out guide
             </TextLink>
+            . To estimate your own SALT cap, PTET payment, and federal savings
+            in a minute, try our free{" "}
+            <TextLink href="/tools/utah-ptet-calculator">
+              2026 Utah PTET and SALT cap savings calculator
+            </TextLink>
             .
           </p>
         </Prose>

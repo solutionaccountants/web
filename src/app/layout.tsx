@@ -20,6 +20,8 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 // Canonical URLs are set per page. Setting one here would leak to every route.
+// Share images come from opengraph-image.tsx and twitter-image.tsx files,
+// which Next.js adds to every route below them, resolved against metadataBase.
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: siteConfig.name,
   },
-  twitter: { card: "summary" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

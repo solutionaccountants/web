@@ -42,13 +42,26 @@ export default function ResourcesPage() {
         <LinkCards items={siteConfig.resources} columns={2} />
       </Section>
 
-      <Section id="about-these-guides" tone="stone" heading="How to use these guides">
+      <Section
+        id="tools"
+        tone="stone"
+        heading="Free Utah tax calculators"
+        intro={`Interactive estimates built on the same ${UTAH_INCOME_TAX.year} figures as our guides. The benchmark tables on each tool page are readable without running the calculator.`}
+      >
+        <LinkCards items={siteConfig.tools} columns={2} />
+      </Section>
+
+      <Section id="about-these-guides" heading="How to use these guides">
         <Prose>
           <p>
             These guides are general information, not tax, legal, or
             accounting advice. They explain how the rules work so you can ask
             better questions. Your own result depends on your income, entity,
-            and timing. For a review of your own numbers, see our{" "}
+            and timing. For a quick estimate of the PTET election, try the{" "}
+            <TextLink href="/tools/utah-ptet-calculator">
+              Utah PTET and SALT cap savings calculator
+            </TextLink>
+            . For a review of your own numbers, see our{" "}
             <TextLink href="/services/tax-planning-preparation">
               Utah tax planning and preparation service
             </TextLink>

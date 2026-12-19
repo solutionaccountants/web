@@ -139,11 +139,16 @@ export interface SiteConfig {
   locations: readonly LocationPage[];
   industries: readonly IndustryPage[];
   resources: readonly Resource[];
+  /** Free interactive tools under /tools. */
+  tools: readonly Resource[];
 }
 
 /**
  * The brand image served from /public. It is the logo and image in the
  * JSON-LD business and service nodes, so every node points at one file.
+ * Social share cards are separate: src/app/opengraph-image.tsx and
+ * twitter-image.tsx render 1200x630 PNGs, with page-specific versions beside
+ * the PTET guide and the PTET calculator. They embed this logo.
  */
 export const BRAND_IMAGE_PATH = "/logo.png";
 
@@ -581,6 +586,16 @@ export const siteConfig: SiteConfig = {
     },
   ],
 
+  tools: [
+    {
+      href: "/tools/utah-ptet-calculator",
+      cue: "Open the PTET savings calculator",
+      label: "2026 Utah PTET & SALT Cap Savings Calculator",
+      summary:
+        "Enter your filing status, MAGI, K-1 income, and federal bracket to estimate your 2026 SALT cap, the 4.45% Utah PTET payment due by December 31, and the federal tax it could save.",
+    },
+  ],
+
   // Starting rates live in PRICING_TIERS, above.
   pricingTiers: PRICING_TIERS,
 };
@@ -598,6 +613,7 @@ export const sitePages: readonly NavLink[] = [
   ...siteConfig.industries.map(({ label, href }) => ({ label, href })),
   { label: "Utah Small Business Tax Guides & Resources", href: "/resources" },
   ...siteConfig.resources.map(({ label, href }) => ({ label, href })),
+  ...siteConfig.tools.map(({ label, href }) => ({ label, href })),
   ...siteConfig.legal,
 ];
 
@@ -622,6 +638,13 @@ export function getResource(href: string): Resource {
   const resource = siteConfig.resources.find((item) => item.href === href);
   if (!resource) throw new Error(`Unknown resource path: ${href}`);
   return resource;
+}
+
+/** Looks up a free tool by its path. Throws on a typo. */
+export function getTool(href: string): Resource {
+  const tool = siteConfig.tools.find((item) => item.href === href);
+  if (!tool) throw new Error(`Unknown tool path: ${href}`);
+  return tool;
 }
 
 /** Looks up a location page by slug. Throws on a typo. */

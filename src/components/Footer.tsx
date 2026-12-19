@@ -107,6 +107,7 @@ export function Footer() {
               ...siteConfig.nav,
               siteConfig.cta,
               ...siteConfig.resources.map(({ label, href }) => ({ label, href })),
+              ...siteConfig.tools.map(({ label, href }) => ({ label, href })),
             ].map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={linkClass}>

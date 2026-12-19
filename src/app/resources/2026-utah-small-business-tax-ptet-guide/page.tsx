@@ -444,7 +444,12 @@ export default function UtahPtetSaltGuide2026Page() {
           <p>
             This is an illustration only. It ignores Utah&apos;s own addition
             and credit calculations, the qualified business income deduction,
-            and other items that affect real returns.
+            and other items that affect real returns. To run the same math on
+            your own filing status, income, and bracket, use our free{" "}
+            <TextLink href="/tools/utah-ptet-calculator">
+              2026 Utah PTET and SALT cap savings calculator
+            </TextLink>
+            .
           </p>
         </Prose>
       </Section>

@@ -345,6 +345,10 @@ export default function ParkCityPage() {
             <TextLink href="/resources/2026-utah-small-business-tax-ptet-guide">
               Park City S-Corp guide to 2026 Utah tax rates, PTET, and the SALT cap
             </TextLink>
+            , or run your own figures through our free{" "}
+            <TextLink href="/tools/utah-ptet-calculator">
+              Park City PTET and SALT cap savings calculator
+            </TextLink>
             .
           </p>
         </Prose>

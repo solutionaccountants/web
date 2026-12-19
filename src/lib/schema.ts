@@ -4,6 +4,7 @@ import type {
   BreadcrumbList,
   FAQPage,
   Service as ServiceSchema,
+  WebApplication,
   WithContext,
 } from "schema-dts";
 import {
@@ -274,5 +275,37 @@ export function articleSchema(
       logo: { "@type": "ImageObject", url: BRAND_IMAGE },
     },
     about: ["Utah small business tax", "Bookkeeping", "Pass-through entity tax"],
+  };
+}
+
+export interface WebApplicationSchemaInput {
+  path: string;
+  name: string;
+  description: string;
+  /** Short features list, shown to search engines as featureList. */
+  features: readonly string[];
+}
+
+/** A free browser tool published by the firm, such as a tax calculator. */
+export function webApplicationSchema(
+  input: WebApplicationSchemaInput,
+): WithContext<WebApplication> {
+  return {
+    "@context": CONTEXT,
+    "@type": "WebApplication",
+    "@id": `${absoluteUrl(input.path)}#app`,
+    name: input.name,
+    url: absoluteUrl(input.path),
+    description: input.description,
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "All",
+    browserRequirements: "Requires JavaScript for live results. Benchmarks are readable without it.",
+    isAccessibleForFree: true,
+    inLanguage: "en-US",
+    image: BRAND_IMAGE,
+    featureList: [...input.features],
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    provider,
+    publisher: { "@type": "Organization", "@id": BUSINESS_ID, name: siteConfig.name },
   };
 }

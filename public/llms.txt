@@ -112,6 +112,12 @@ Dedicated pages for the industries we serve most, with their tax rules, bookkeep
 - [Utah Small Business Tax & Bookkeeping Guide](https://solutionaccountants.com/resources/utah-business-tax-guide): The 2026 Utah flat income tax rate, the PTET election, S-Corp versus LLC, a quarterly tax and year-end close calendar, and five signs your QuickBooks or Xero file needs a cleanup.
 - [2026 Utah Small Business Tax Rates, PTET Deadline & SALT Cap Guide](https://solutionaccountants.com/resources/2026-utah-small-business-tax-ptet-guide): Utah's 4.45% flat rate history, the PTET election that no longer expires under 2026 H.B. 77, the December 31 payment rule, and the federal SALT cap phase-out between $505,000 and $606,333 of income.
 
+## Free tools
+
+Interactive calculators. Each page also lists pre-calculated benchmark tables in plain HTML.
+
+- [2026 Utah PTET & SALT Cap Savings Calculator](https://solutionaccountants.com/tools/utah-ptet-calculator): Enter your filing status, MAGI, K-1 income, and federal bracket to estimate your 2026 SALT cap, the 4.45% Utah PTET payment due by December 31, and the federal tax it could save.
+
 ## Pricing
 
 We charge flat fees agreed in writing before work begins. There are no hourly invoices for quick questions. Full details: https://solutionaccountants.com/pricing
@@ -171,5 +177,6 @@ Our Park City team reviews last year's tax return, QuickBooks or Xero ledger hea
 - [Utah Small Business Tax Guides & Resources](https://solutionaccountants.com/resources)
 - [Utah Small Business Tax & Bookkeeping Guide](https://solutionaccountants.com/resources/utah-business-tax-guide)
 - [2026 Utah Small Business Tax Rates, PTET Deadline & SALT Cap Guide](https://solutionaccountants.com/resources/2026-utah-small-business-tax-ptet-guide)
+- [2026 Utah PTET & SALT Cap Savings Calculator](https://solutionaccountants.com/tools/utah-ptet-calculator)
 - [Privacy Policy](https://solutionaccountants.com/privacy-policy)
 - [Terms of Service](https://solutionaccountants.com/terms)
