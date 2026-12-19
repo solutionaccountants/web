@@ -250,6 +250,8 @@ export interface ArticleSchemaInput {
   /** ISO dates, for example "2026-12-15". */
   datePublished: string;
   dateModified: string;
+  /** Topics the article covers. Defaults to the Utah business tax topics. */
+  about?: readonly string[];
 }
 
 /** Article written and published by the firm, as shown on the page. */
@@ -274,7 +276,9 @@ export function articleSchema(
       name: siteConfig.name,
       logo: { "@type": "ImageObject", url: BRAND_IMAGE },
     },
-    about: ["Utah small business tax", "Bookkeeping", "Pass-through entity tax"],
+    about: [
+      ...(input.about ?? ["Utah small business tax", "Bookkeeping", "Pass-through entity tax"]),
+    ],
   };
 }
 

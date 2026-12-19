@@ -266,7 +266,12 @@ export default function HeberCityWasatchBackPage() {
             has to keep meeting agricultural use and production standards, and
             a change in use can bring a rollback tax. We keep the records that
             support each holding and coordinate structure questions with your
-            attorney.
+            attorney. Owners who rent a Jordanelle, Midway, or Deer Valley home
+            by the night can compare licensing and lodging tax rules in our{" "}
+            <TextLink href="/resources/park-city-short-term-rental-tax-guide-2026">
+              Park City short-term rental tax guide for 2026
+            </TextLink>
+            .
           </p>
 
           <h3>Clean QuickBooks and S-Corp and PTET planning for growing service businesses</h3>

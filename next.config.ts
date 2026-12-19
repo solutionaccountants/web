@@ -35,6 +35,12 @@ const nextConfig: NextConfig = {
       ["/services/utah-tax-planning", "/services/tax-planning-preparation"],
       // The Heber City page moved when it grew to cover the whole Wasatch Back.
       ["/locations/heber-city", "/locations/heber-city-wasatch-back"],
+      // Guides live under /resources. These catch links to the /guides path.
+      ["/guides", "/resources"],
+      [
+        "/guides/park-city-short-term-rental-tax-guide-2026",
+        "/resources/park-city-short-term-rental-tax-guide-2026",
+      ],
     ];
     return [
       // One canonical host: https://solutionaccountants.com. Vercel already

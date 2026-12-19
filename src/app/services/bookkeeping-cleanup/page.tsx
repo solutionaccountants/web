@@ -356,7 +356,11 @@ export default function BookkeepingCleanupPage() {
             <TextLink href={rentals.href}>
               short-term rental and real estate investor accounting
             </TextLink>{" "}
-            page explains the rules in more detail.
+            page explains the rules in more detail, and our{" "}
+            <TextLink href="/resources/park-city-short-term-rental-tax-guide-2026">
+              Park City short-term rental tax guide for 2026
+            </TextLink>{" "}
+            lists every lodging tax layer and filing form.
           </p>
           <h3>Hospitality and professional services</h3>
           <p>

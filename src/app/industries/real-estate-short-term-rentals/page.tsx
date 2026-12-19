@@ -220,7 +220,12 @@ export default function RealEstateShortTermRentalsPage() {
             needed, reconcile platform tax reports against bookings, and file
             returns for the bookings no platform covers. Park City and Summit
             County generally require a local license for nightly rentals as
-            well, and we ask about it during the review.
+            well, and we ask about it during the review. For every {YEAR} rate
+            layer, the TC-62 forms, and the licensing steps, read our{" "}
+            <TextLink href="/resources/park-city-short-term-rental-tax-guide-2026">
+              Park City short-term rental tax rates and licensing guide
+            </TextLink>
+            .
           </p>
         </Prose>
       </Section>

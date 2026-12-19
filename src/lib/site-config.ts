@@ -585,6 +585,13 @@ export const siteConfig: SiteConfig = {
       summary:
         "Utah's 4.45% flat rate history, the PTET election that no longer expires under 2026 H.B. 77, the December 31 payment rule, and the federal SALT cap phase-out between $505,000 and $606,333 of income.",
     },
+    {
+      href: "/resources/park-city-short-term-rental-tax-guide-2026",
+      cue: "Read the Park City STR tax guide",
+      label: "Park City Short-Term Rental Tax Guide for 2026",
+      summary:
+        "The 2026 lodging tax layers on a Park City, Deer Valley, or Canyons Village nightly rental, what Airbnb and Vrbo remit for you, nightly rental licensing, the seven-day STR tax rule, cost segregation, and Utah nonresident returns.",
+    },
   ],
 
   tools: [
