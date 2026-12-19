@@ -271,7 +271,7 @@ export default function UtahBusinessTaxGuidePage() {
       <Section
         id="overview"
         heading="In this guide"
-        intro={`Written by our Park City accounting team and last reviewed in December ${YEAR}. Figures apply to tax year ${YEAR}.`}
+        intro={`Written by the Utah CPAs on our Park City team and last reviewed in December ${YEAR}. Figures apply to tax year ${YEAR}.`}
       >
         <div className="grid gap-8 lg:grid-cols-2">
           <nav aria-label="Guide sections">

@@ -135,8 +135,8 @@ export default function HomePage() {
             </h1>
             <p className="mt-6 max-w-xl text-lg">
               We keep your books current and plan your taxes during the year, so
-              you stop guessing what you owe. Our team works with business
-              owners and high-earning individuals who want clear numbers and a
+              you stop guessing what you owe. Our Utah CPAs and bookkeepers work
+              with business owners and high-earning individuals who want clear numbers and a
               plan, not a surprise in April.
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">

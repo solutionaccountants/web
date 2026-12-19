@@ -177,7 +177,7 @@ const FAQS: readonly Faq[] = [
   {
     question: "Do I need a CPA or accountant for my Park City Airbnb?",
     answer:
-      "Not legally, but most owners benefit. A Park City Airbnb usually involves platform tax reconciliations, a nightly rental license, depreciation or cost segregation, and often a nonresident Utah return. Whether you hire a Utah CPA or our Park City accounting team, the work starts with property-level books that tie to every payout.",
+      "Not legally, but most owners benefit. A Park City Airbnb usually involves platform tax reconciliations, a nightly rental license, depreciation or cost segregation, and often a nonresident Utah return. Our Park City CPAs start with property-level books that tie to every payout, then plan the return around them.",
   },
   {
     question: "What is the short-term rental tax loophole?",
@@ -205,7 +205,7 @@ export default function ParkCityShortTermRentalTaxGuidePage() {
         ]}
         eyebrow={`Short-term rental tax data for ${YEAR}`}
         title={H1}
-        intro={`Prepared by our Park City accounting team for nightly rental owners in Park City, Deer Valley, Canyons Village, Kimball Junction, Summit County, and Heber City and the Wasatch Back. Rates reflect Utah State Tax Commission tables effective July 1, ${YEAR}.`}
+        intro={`Prepared by the Utah CPAs on our Park City team for nightly rental owners in Park City, Deer Valley, Canyons Village, Kimball Junction, Summit County, and Heber City and the Wasatch Back. Rates reflect Utah State Tax Commission tables effective July 1, ${YEAR}.`}
         answerQuestion={`What must a Park City short-term rental owner collect and file in ${YEAR}?`}
         answer={`Stays under 30 days inside Park City carry about ${RATES.total} in sales and transient room taxes. Airbnb and Vrbo remit them on their bookings; you file TC-62S or TC-62M and TC-62T returns for direct bookings, after getting a city or Summit County nightly rental license. Accountant-led planning, using the seven-day STR rule, material participation, and cost segregation, then lowers federal and Utah ${RATE} income tax.`}
         cta={{ label: "Schedule Your Free Tax and Books Review", href: siteConfig.cta.href }}

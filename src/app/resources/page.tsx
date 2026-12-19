@@ -7,7 +7,7 @@ import { CtaBanner } from "@/components/visuals/CtaBanner";
 import { absoluteUrl, siteConfig, UTAH_INCOME_TAX } from "@/lib/site-config";
 
 const TITLE = "Utah Small Business Tax Guides & Resources";
-const DESCRIPTION = `Free guides from our Park City accounting team: Utah's ${UTAH_INCOME_TAX.rate} flat income tax, the PTET election, the SALT cap, and Park City short-term rental tax.`;
+const DESCRIPTION = `Free guides from our Park City CPAs: Utah's ${UTAH_INCOME_TAX.rate} flat income tax, the PTET election, the SALT cap, and Park City short-term rental tax.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -37,7 +37,7 @@ export default function ResourcesPage() {
       <Section
         id="guides"
         heading="Utah tax, bookkeeping, CPA comparison, and short-term rental guides"
-        intro={`Each guide is written and reviewed by our Park City team and updated when Utah or federal rules change. Figures apply to tax year ${UTAH_INCOME_TAX.year}.`}
+        intro={`Each guide is written and reviewed by the CPAs on our Park City team and updated when Utah or federal rules change. Figures apply to tax year ${UTAH_INCOME_TAX.year}.`}
       >
         <LinkCards items={siteConfig.resources} />
       </Section>

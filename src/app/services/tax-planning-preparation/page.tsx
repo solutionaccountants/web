@@ -169,7 +169,7 @@ export default function TaxPlanningPage() {
         title="Utah tax planning, PTET elections, and multi-state compliance for Park City owners and high earners"
         intro={`Utah tax planning estimates your federal and Utah tax during the year, while there is still time to change it. We model the ${RATE} Utah PTET election, plan around the ${YEAR} SALT cap, and file multi-state returns for S-Corps, partnerships, executives, and investors in Park City and the Salt Lake Valley. Plans start at ${personalPrice} after a Free Tax and Books Review.`}
         answerQuestion="What does Utah tax planning cost, and how does it start?"
-        answer={`Personal Tax Filing & Planning starts at ${personalPrice}, and Business Tax Compliance & Year-Round Strategy starts at ${businessPrice}, with an annual option for each. It starts with a Free Tax and Books Review of your last return and current books, followed by a fixed, written scope.`}
+        answer={`Personal Tax Filing & Planning starts at ${personalPrice}, and Business Tax Compliance & Year-Round Strategy starts at ${businessPrice}, with an annual option for each. It starts with a Free Tax and Books Review of your last return and current books, followed by a fixed, written scope. Our Utah CPAs prepare and sign every return and answer IRS and Utah State Tax Commission notices.`}
         secondaryCta={{ label: "Compare tax planning packages", href: "/pricing" }}
       />
 
@@ -277,7 +277,7 @@ export default function TaxPlanningPage() {
         id="returns"
         tone="stone"
         heading="Business and personal returns we prepare and file"
-        intro="Utah tax planning ends with accurate returns. We prepare business and personal returns together, so K-1 numbers, owner pay, and the PTET credit all agree."
+        intro="Utah tax planning ends with accurate returns. Our CPAs prepare business and personal returns together, so K-1 numbers, owner pay, and the PTET credit all agree."
       >
         <FeatureGrid items={RETURNS} />
       </Section>

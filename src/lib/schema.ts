@@ -72,7 +72,7 @@ export function accountingServiceSchema(): MultiTypeNode {
     image: BRAND_IMAGE,
     priceRange: PRICE_RANGE,
     description: siteConfig.description,
-    disambiguatingDescription: `${siteConfig.name} is a bookkeeping, tax, and advisory firm at ${address.streetAddress}, ${address.city}, Utah, in the United States.`,
+    disambiguatingDescription: `${siteConfig.name} is a CPA firm offering bookkeeping, tax, and advisory services at ${address.streetAddress}, ${address.city}, Utah, in the United States.`,
     email: siteConfig.email,
     telephone: siteConfig.phoneSchema,
     openingHours: siteConfig.openingHours,

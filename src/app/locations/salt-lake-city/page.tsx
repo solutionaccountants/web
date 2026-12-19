@@ -173,7 +173,7 @@ export default function SaltLakeCityPage() {
       <Section
         id="hybrid-access"
         heading="How Salt Lake Valley businesses work with our Kimball Junction office"
-        intro="Salt Lake City clients get the same team and the same fixed fees as our Park City clients, with most of the work done virtually and in-person meetings when they help."
+        intro="Salt Lake City clients get the same CPAs, the same bookkeepers, and the same fixed fees as our Park City clients, with most of the work done virtually and in-person meetings when they help."
       >
         <Prose>
           <p>

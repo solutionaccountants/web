@@ -142,7 +142,7 @@ const FAQS: readonly Faq[] = [
   {
     question: "Do I need a CPA or accountant to make an S-Corp election in Utah?",
     answer:
-      "Not legally. Any owner can file Form 2553 with the IRS. Most owners still get help, because the election only pays off with a defensible salary, working payroll, and clean books for the 1120-S. Whether you hire a Utah CPA or our Park City accounting team, document reasonable compensation before the first paycheck.",
+      "Not legally. Any owner can file Form 2553 with the IRS. Most owners still get help, because the election only pays off with a defensible salary, working payroll, and clean books for the 1120-S. Our Park City CPAs document reasonable compensation before the first paycheck, so the salary holds up if the IRS asks.",
   },
 ];
 

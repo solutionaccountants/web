@@ -435,7 +435,7 @@ export const siteConfig: SiteConfig = {
   url: "https://solutionaccountants.com",
   tagline: "Park City bookkeeping, tax, and advisory",
   description:
-    "Our Park City, Utah accounting team handles monthly bookkeeping, tax planning, advisory, and payroll for businesses across Summit County, the Wasatch Back, and the Salt Lake Valley.",
+    "Our Park City, Utah CPA firm handles monthly bookkeeping, tax planning, advisory, and payroll for businesses across Summit County, the Wasatch Back, and the Salt Lake Valley.",
 
   address: {
     streetAddress: "1090 Center Dr",

@@ -213,7 +213,7 @@ export default function UtahPtetSaltGuide2026Page() {
       <Section
         id="overview"
         heading={`${YEAR} figures at a glance`}
-        intro={`Prepared by our Park City accounting team for owners in Park City, Summit County, Wasatch County, Heber City, and the Salt Lake Valley. Last reviewed December ${YEAR}.`}
+        intro={`Prepared by the Utah CPAs on our Park City team for owners in Park City, Summit County, Wasatch County, Heber City, and the Salt Lake Valley. Last reviewed December ${YEAR}.`}
       >
         <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {KEY_FIGURES.map((item) => (
