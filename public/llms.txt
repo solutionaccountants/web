@@ -16,7 +16,7 @@
 
 - Park City
 - Kimball Junction
-- Snyderville
+- Snyderville Basin
 - Deer Valley
 - Heber City
 - Midway
@@ -110,7 +110,7 @@ Dedicated pages for the industries we serve most, with their tax rules, bookkeep
 ## Resources
 
 - [Utah Small Business Tax & Bookkeeping Guide](https://solutionaccountants.com/resources/utah-business-tax-guide): The 2026 Utah flat income tax rate, the PTET election, S-Corp versus LLC, a quarterly tax and year-end close calendar, and five signs your QuickBooks or Xero file needs a cleanup.
-- [2026 Utah Small Business Tax Rates, PTET Deadline & SALT Cap Guide](https://solutionaccountants.com/resources/2026-utah-small-business-tax-ptet-guide): Utah's 4.45% flat rate history, the PTET election that no longer expires under 2026 H.B. 77, the December 31 payment rule, and the federal SALT cap phase-out between $505,000 and $606,333 of income.
+- [2026 Utah Small Business Tax Rates, PTET Deadline & SALT Cap Guide](https://solutionaccountants.com/resources/2026-utah-small-business-tax-ptet-guide): Utah's 4.45% flat rate history, the PTET election that no longer expires under 2026 H.B. 77, the December 31 payment rule, the federal SALT cap phase-out between $505,000 and $606,333 of income, and how the $40,000 SALT cap changes the PTET math for owners above $500,000 of MAGI.
 - [Park City Short-Term Rental Tax Guide for 2026](https://solutionaccountants.com/resources/park-city-short-term-rental-tax-guide-2026): The 2026 lodging tax layers on a Park City, Deer Valley, or Canyons Village nightly rental, what Airbnb and Vrbo remit for you, nightly rental licensing, the seven-day STR tax rule, cost segregation, and Utah nonresident returns.
 - [CPA vs. Bookkeeper in Utah: Costs and When to Switch](https://solutionaccountants.com/resources/cpa-vs-bookkeeper-utah): A standalone bookkeeper, an in-house hire, and a bundled Utah CPA firm compared on 2026 cost, IRS representation, S-Corp and PTET planning, and cleanup risk, plus a 4-step checklist for switching firms without missing a Utah deadline.
 

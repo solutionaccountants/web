@@ -86,10 +86,13 @@ export interface Resource {
   summary: string;
 }
 
-/** A place named in the JSON-LD areaServed list. */
+/**
+ * A place named in the JSON-LD areaServed list. Use "Place" for an
+ * unincorporated community such as Kimball Junction, which is not a city.
+ */
 export interface ServedArea {
   name: string;
-  type: "City" | "AdministrativeArea";
+  type: "City" | "AdministrativeArea" | "Place";
 }
 
 export interface SiteConfig {
@@ -464,7 +467,7 @@ export const siteConfig: SiteConfig = {
   serviceAreas: [
     "Park City",
     "Kimball Junction",
-    "Snyderville",
+    "Snyderville Basin",
     "Deer Valley",
     "Heber City",
     "Midway",
@@ -479,6 +482,7 @@ export const siteConfig: SiteConfig = {
 
   areaServed: [
     { name: "Park City", type: "City" },
+    { name: "Kimball Junction", type: "Place" },
     { name: "Heber City", type: "City" },
     { name: "Midway", type: "City" },
     { name: "Salt Lake City", type: "City" },
@@ -583,7 +587,7 @@ export const siteConfig: SiteConfig = {
       cue: "Read the 2026 PTET and SALT guide",
       label: "2026 Utah Small Business Tax Rates, PTET Deadline & SALT Cap Guide",
       summary:
-        "Utah's 4.45% flat rate history, the PTET election that no longer expires under 2026 H.B. 77, the December 31 payment rule, and the federal SALT cap phase-out between $505,000 and $606,333 of income.",
+        "Utah's 4.45% flat rate history, the PTET election that no longer expires under 2026 H.B. 77, the December 31 payment rule, the federal SALT cap phase-out between $505,000 and $606,333 of income, and how the $40,000 SALT cap changes the PTET math for owners above $500,000 of MAGI.",
     },
     {
       href: "/resources/park-city-short-term-rental-tax-guide-2026",

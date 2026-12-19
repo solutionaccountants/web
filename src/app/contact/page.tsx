@@ -48,7 +48,7 @@ export default function ContactPage() {
         title="Contact our Park City CPA and accounting team"
         intro="Ask a question, tell us what you need help with, or start with a free review. A member of our team will follow up with you."
         answerQuestion="How can you reach Solution Accountants?"
-        answer={`Send a message with the form on this page or email ${email}, or call ${phone}. Our team is based in Park City, Utah, and works with clients in Summit County, Heber City, and the Salt Lake Valley.`}
+        answer={`Send a message with the form on this page, email ${email}, or call ${phone}. Our office is at ${address.streetAddress} in Kimball Junction, ${address.city}, Utah, right off I-80 and SR-224, and we work with clients across Park City, the Snyderville Basin, Deer Valley, Heber City, and the Greater Salt Lake Valley.`}
         cta={{ label: "Send Us a Message", href: "#message" }}
         secondaryCta={{ label: siteConfig.cta.label, href: siteConfig.cta.href }}
       />
@@ -109,11 +109,25 @@ export default function ContactPage() {
       <Section
         id="service-area"
         tone="stone"
-        heading="Serving Park City and the surrounding region"
+        heading="Serving Park City from our Kimball Junction office"
         intro="Not sure whether we are the right fit? Our free review is a simple way to find out, with a written summary you keep either way."
         aside={<ServiceAreaCard />}
       >
-        <Link href={siteConfig.cta.href} className="btn-primary">
+        <div className="max-w-2xl space-y-4 leading-relaxed text-muted">
+          <p>
+            Our office is at {address.streetAddress} in Kimball Junction, the
+            Park City gateway at the I-80 and SR-224 interchange. The drive is
+            about 10 minutes from Old Town and Deer Valley, 25 minutes from
+            Heber City, and 30 minutes from downtown Salt Lake City.
+          </p>
+          <p>
+            We meet clients in person across Park City, the Snyderville Basin,
+            Deer Valley, Heber City, and the rest of Summit and Wasatch
+            counties, and we work remotely with businesses throughout the
+            Greater Salt Lake Valley.
+          </p>
+        </div>
+        <Link href={siteConfig.cta.href} className="btn-primary mt-8">
           Get Your Free Tax &amp; Books Review
         </Link>
       </Section>

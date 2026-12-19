@@ -3,6 +3,7 @@ import { DataTable } from "@/components/DataTable";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Prose, TextLink } from "@/components/Prose";
+import { SaltCapPtetSection } from "@/components/SaltCapPtetSection";
 import { Section } from "@/components/Section";
 import { CtaBanner } from "@/components/visuals/CtaBanner";
 import { FaqSection } from "@/components/visuals/FaqSection";
@@ -55,6 +56,7 @@ const KEY_FIGURES = [
 const TOC = [
   { id: "utah-rate-history", label: "Utah income tax rate history, 2023 to 2026" },
   { id: "salt-cliff", label: "The 2026 SALT cap phase-out and the $505,000 cliff" },
+  { id: "salt-cap-ptet", label: "How the $40,000 SALT cap affects Utah PTET elections" },
   { id: "ptet-rules", label: "Utah PTET election rules after H.B. 77" },
   { id: "illustrative-math", label: "Illustrative math for a Park City S-Corp" },
   { id: "compliance-calendar", label: "2026 federal and Utah compliance calendar" },
@@ -204,7 +206,7 @@ export default function UtahPtetSaltGuide2026Page() {
         ]}
         eyebrow={`Tax data for ${YEAR}`}
         title={FULL_TITLE}
-        intro={`Executive summary: Utah taxes ${YEAR} income at a flat ${RATE}. H.B. 77 made the pass-through entity tax (PTET) election permanent, and calendar-year S-Corps and partnerships must pay it through TAP by December 31, ${YEAR}. Federally, the $40,400 SALT cap starts shrinking at $505,000 of modified AGI and bottoms out at $10,000 near $606,333.`}
+        intro={`For ${YEAR}, Utah taxes income at a flat ${RATE}, down from 4.50%, and H.B. 77 made the PTET election permanent. The federal SALT cap is $40,400 but shrinks by 30% of MAGI above $505,000, to a $10,000 floor. Electing PTET and paying through TAP by December 31 moves Utah tax outside that cap, lowering federal tax for owners at the cap.`}
         answerQuestion={`What changed for Utah small business taxes in ${YEAR}?`}
         answer={`S.B. 60 cut Utah's flat rate from 4.50% to ${RATE}, retroactive to January 1, ${YEAR}. H.B. 77 removed the 2025 end date on the PTET election. Owners whose income sits between $505,000 and $606,333 lose 30 cents of SALT deduction for each extra dollar, which makes the entity-level PTET deduction more valuable.`}
         cta={{ label: "Book Your Free Tax and Books Review", href: siteConfig.cta.href }}
@@ -356,9 +358,10 @@ export default function UtahPtetSaltGuide2026Page() {
         </Prose>
       </Section>
 
+      <SaltCapPtetSection tone="stone" />
+
       <Section
         id="ptet-rules"
-        tone="stone"
         heading="Utah PTET election rules for 2026 after H.B. 77"
         intro="The pass-through entity tax lets an S-Corp or partnership pay Utah income tax at the entity level, where the federal SALT cap does not apply."
       >
@@ -404,6 +407,7 @@ export default function UtahPtetSaltGuide2026Page() {
 
       <Section
         id="illustrative-math"
+        tone="stone"
         heading="Illustrative math: PTET for a Park City S-Corp above the cliff"
         intro="A simplified example with round numbers. It shows the mechanics, not your result."
       >
@@ -456,7 +460,6 @@ export default function UtahPtetSaltGuide2026Page() {
 
       <Section
         id="compliance-calendar"
-        tone="stone"
         heading="Key 2026 federal and Utah small business compliance calendar"
         intro="The dates that matter most for closing tax year 2026, for calendar-year businesses."
       >
@@ -485,6 +488,7 @@ export default function UtahPtetSaltGuide2026Page() {
 
       <Section
         id="planning-checklist"
+        tone="stone"
         heading="Park City S-Corp tax planning checklist for 2026"
       >
         <Prose>
@@ -549,7 +553,6 @@ export default function UtahPtetSaltGuide2026Page() {
 
       <Section
         id="sources"
-        tone="stone"
         heading="Key sources and official references"
         intro="Utah figures come from the enrolled bills, the Utah Code, and the Utah State Tax Commission. Federal figures come from the Internal Revenue Code and IRS guidance for 2026."
       >
@@ -607,7 +610,7 @@ export default function UtahPtetSaltGuide2026Page() {
         </Prose>
       </Section>
 
-      <Section id="faq" heading="Frequently asked questions">
+      <Section id="faq" tone="stone" heading="Frequently asked questions">
         <div className="max-w-3xl">
           <FaqSection faqs={FAQS} />
         </div>

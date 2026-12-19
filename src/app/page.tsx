@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 const TRUST_ITEMS = [
   {
     icon: PinIcon,
-    text: "Park City, Summit County, Heber City & Salt Lake Valley",
+    text: "Kimball Junction office serving Park City, Heber City & Salt Lake Valley",
   },
   { icon: BookIcon, text: "QuickBooks & Xero support" },
   { icon: CalendarIcon, text: "Year-round proactive service" },
@@ -73,6 +73,8 @@ const INDUSTRIES = [
   },
 ] as const;
 
+const { address } = siteConfig;
+
 const FAQS: readonly Faq[] = [
   {
     question: "Can a business switch accountants in the middle of the year?",
@@ -96,8 +98,7 @@ const FAQS: readonly Faq[] = [
   },
   {
     question: "Do you work with Park City and Salt Lake Valley businesses?",
-    answer:
-      "Yes. Our team is based in Park City and serves Summit County, Heber City, and the Salt Lake Valley. We understand the seasonal income, short-term rental activity, and project-based work common across the region, and we handle both federal and Utah filings.",
+    answer: `Yes. Our office is at ${address.streetAddress} in Kimball Junction, ${address.city}, right off I-80 and SR-224, so we are a short drive from Park City, the Snyderville Basin, Deer Valley, Heber City, and the Greater Salt Lake Valley. We understand the seasonal income, short-term rental activity, and project-based work common across Summit County and the Wasatch Back, and we handle both federal and Utah filings.`,
   },
 ];
 
@@ -246,7 +247,8 @@ export default function HomePage() {
               </h2>
               <p className="mt-4 text-lg text-muted">
                 We focus on the kinds of businesses and households that make
-                this region work, from our{" "}
+                this region work, from the Snyderville Basin and Deer Valley to
+                Heber City, starting at our{" "}
                 <Link
                   href="/locations/park-city"
                   className="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong"

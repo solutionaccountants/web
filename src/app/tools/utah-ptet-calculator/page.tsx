@@ -3,6 +3,7 @@ import { DataTable } from "@/components/DataTable";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Prose, TextLink } from "@/components/Prose";
+import { SaltCapPtetSection } from "@/components/SaltCapPtetSection";
 import { Section } from "@/components/Section";
 import { UtahPtetCalculator } from "@/components/UtahPtetCalculator";
 import { CtaBanner } from "@/components/visuals/CtaBanner";
@@ -269,9 +270,10 @@ export default function UtahPtetCalculatorPage() {
         <InlineCta text="Your numbers will differ from these benchmarks. We project full-year profit from your books, model the election, and tell you exactly what to pay through TAP before December 31." />
       </Section>
 
+      <SaltCapPtetSection tone="stone" />
+
       <Section
         id="deadline"
-        tone="stone"
         heading={`The December 31, ${YEAR} PTET payment deadline`}
       >
         <Prose>
@@ -315,7 +317,7 @@ export default function UtahPtetCalculatorPage() {
         </Prose>
       </Section>
 
-      <Section id="faq" heading="Utah PTET calculator questions">
+      <Section id="faq" tone="stone" heading="Utah PTET calculator questions">
         <div className="max-w-3xl">
           <FaqSection faqs={FAQS} />
         </div>
